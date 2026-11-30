@@ -687,6 +687,13 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
 @media screen { .srcprint { display: none !important; } }
 @media print {
   .srcprint { position: static !important; visibility: visible !important; left: auto !important; }
+    .srcprint .unfold { margin: 32px 0; }
+  .srcprint .unfold + .unfold { margin-top: -16px; }
+  .srcprint .foldhead { font: 500 var(--s2)/1.4 var(--mono); color: var(--ink); margin: 0 0 12px; break-after: avoid; }
+  .srcprint .cards.one { margin: 0; }
+  .srcprint .cards.one:first-of-type { margin-top: 24px; }
+  .srcprint .cards h4 .site { display: block; font: 400 var(--s1)/1.3 var(--mono); letter-spacing: 0; color: var(--muted); }
+  .srcprint h2 .chnum { display: block; font: 500 var(--s4)/1.1 var(--mono); letter-spacing: -.04em; color: var(--ink); margin: 0 0 16px; }
   .src, .stage, .rail, .switch { display: none !important; }
 }
 
@@ -786,8 +793,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 </figure></div><nav class="btoc" data-newpage aria-label="Contents"><p class="k kick">Contents</p><ol><li><a href="#intro"><span class="n">00</span>Frontier biotech in first-class mail</a></li><li><a href="#map"><span class="n">01</span>Each peptide’s effect begins at its own address in the cell</a></li><li><a href="#glp1"><span class="n">02</span>GLP-1 drugs worked in people, and the money followed</a></li><li><a href="#motsc"><span class="n">03</span>Mitochondria write a hormone, MOTS-c; only a copy reached a human trial</a></li><li><a href="#bpc157"><span class="n">04</span>BPC-157 is a stomach-protein fragment tested almost only in rats</a></li><li><a href="#doors"><span class="n">05</span>On the skin or up the nose, a peptide is read only where it lands</a></li><li><a href="#matrix"><span class="n">06</span>The best-proven peptides all had an owner who paid for trials</a></li><li><a href="#supply"><span class="n">07</span>Made in days, a peptide chain leaves the factory in different envelopes</a></li><li><a href="#evidence"><span class="n">08</span>Most claims here hold in a rat, in one lab, for a molecule, not a vial</a></li><li><a href="#appendix"><span class="n">A</span>Appendix</a></li><li><a href="#refs"><span class="n">R</span>References</a></li></ol></nav></div><section class="ch chap" id="intro" data-num="00" data-name="Frontier biotech in first-class mail"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="intro"><b>00</b><span class="vh">Frontier biotech<br>in first&#8209;class mail</span></button></div>
- <h2>Frontier biotech<br>in first&#8209;class mail</h2>
+ <h2><span class="chnum">00</span>Frontier biotech<br>in first&#8209;class mail</h2>
  <p><span data-p style="--c:var(--glp)">Semaglutide</span> was tested in thousands of people before any pharmacy could sell it.<sup class="ref"><a href="#r98">98</a></sup> A vial of copper peptide powder skips that step: it comes in the post for $54 to $74, labelled &#8220;research use only&#8221;.<sup class="ref"><a href="#r78">78</a></sup> Both are peptides, short chains of amino acids, the kind of molecule the body uses to send messages: insulin is one, and so are glucagon-like peptide-1 (<span data-p style="--c:var(--glp)">GLP-1</span>) and oxytocin.<sup class="ref"><a href="#r1">1</a></sup> Each message works like a key. It fits a receptor on a cell, turns it on at nanomolar concentrations, then falls apart into plain amino acids. That last step is the catch. Native <span data-p style="--c:var(--glp)">GLP-1</span> is half gone in about 1.5 minutes,<sup class="ref"><a href="#r95">95</a></sup> and a bare chain is digested in the gut, so chemists hung a fatty tail on <span data-p style="--c:var(--glp)">semaglutide</span> to park it on albumin, the blood&#8217;s own carrier protein; 1.5 minutes became a week, bought with a threefold drop in how tightly the drug grips its receptor.<sup class="ref"><a href="#r18">18</a></sup> Nobody ran trials like that on the vial in the post. So this page asks two questions of every peptide it follows: does it work in people, and how would you know?</p>
  <div class="read"><h3>A peptide fits a receptor the way the body&#8217;s own hormone does</h3>
  <p>Why a peptide at all? Most drugs are small molecules, built to sit in a pocket; many of the body&#8217;s most important switches have no pocket to sit in. GLP-1&#8217;s receptor holds its hormone along a groove that runs the length of the contact, resolved to 2.1&#8239;&#197; by cryo-electron microscopy,<sup class="ref"><a href="#r111">111</a></sup> and other targets are flat, wide faces where one protein meets another. Peptides fit because they <i>are</i> the messages those switches evolved to hold<sup class="ref"><a href="#r1">1</a>,<a href="#r19">19</a></sup> and because they hold tight, <span data-p style="--c:var(--glp)">semaglutide</span> sitting on that receptor at 0.38&#8239;nM.<sup class="ref"><a href="#r18">18</a></sup></p></div>
@@ -1006,8 +1012,7 @@ want=true; say(); arm();
  <p>Digestion cuts one kind of link, the one every peptide is built from. Join the acid end of one amino acid to the amine end of the next and a water molecule leaves; that link is the peptide bond. Each amino acid is now a residue, a bead on a string (bond and term: standard chemistry, not retrieved here). Chemists use <i>peptide</i> loosely for any short chain, while the FDA draws its line at 40 residues: one more and the same kind of molecule is a biological product, under a different law.<sup class="ref"><a href="#r2">2</a></sup> With twenty kinds of bead, a 15-bead chain like <span data-p style="--c:var(--bpc)">BPC-157</span> is one of <math display="inline"><msup><mn>20</mn><mn>15</mn></msup><mo>≈</mo><mn>3.3</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></math> possible messages.</p>
  </div>
  </div></section><section class="ch chap" id="map" data-num="01" data-name="Each peptide’s effect begins at its own address in the cell"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="map"><b>01</b><span class="vh">Each peptide&#8217;s effect begins<br>at its own address in the cell</span></button></div>
- <h2>Each peptide&#8217;s effect begins<br>at its own address in the cell</h2>
+ <h2><span class="chnum">01</span>Each peptide&#8217;s effect begins<br>at its own address in the cell</h2>
  <p>Each of those messages needs an address. Picture every cell as a house, every door an address with its own lock, and peptides as keys the body cuts itself. Some knock at the door, as <span data-p style="--c:var(--glp)">GLP-1</span> does at its receptor. Instead of knocking, some hold the furniture still: thymosin &#946;4 grips actin, the cell&#8217;s scaffolding,<sup class="ref"><a href="#r94">94</a></sup> and <span data-p style="--c:var(--ela)">elamipretide</span> sticks to cardiolipin, a fat in the mitochondrial membrane. Some walk right in: <span data-p style="--c:var(--mots)">MOTS-c</span>, which the mitochondria write themselves, gets as far as the kitchen (the mitochondrion), then the office (the nucleus), and it needs four greasy residues to pass that second door, because swapping them for alanines leaves it stuck outside.<sup class="ref"><a href="#r36">36</a></sup> And some catch a bus, the blood protein albumin, and stay in town for a week. However it gets in, every visit starts a mechanism of action: the chain from where a drug binds to the change a body shows. <span data-p style="--c:var(--glp)">Semaglutide</span>&#8217;s chain ends in a long programme of randomised trials, <span data-p style="--c:var(--bpc)">BPC-157</span>&#8217;s runs mostly through rats, and <span data-p style="--c:var(--mots)">MOTS-c</span>&#8217;s rests on a single trial of a close copy, in 20 adults. Every one of them starts at an address on this cell.</p>
  <figure class="fig" id="fig6" style="--capw:93.6%">
  <div class="scroll">
@@ -1192,8 +1197,7 @@ want=true; say(); arm();
  </div>
 </figure>
  </div></section><section class="ch chap" id="glp1" data-num="02" data-name="GLP-1 drugs worked in people, and the money followed"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="glp1"><b>02</b><span class="vh">GLP-1 drugs worked in people, <br class="w">and the&nbsp;money followed</span></button></div>
- <h2>GLP-1 drugs worked in people, <br class="w">and the&nbsp;money followed</h2>
+ <h2><span class="chnum">02</span>GLP-1 drugs worked in people, <br class="w">and the&nbsp;money followed</h2>
  <p>Start with <span data-p style="--c:var(--glp)">semaglutide</span>&#8217;s class, the one that worked. After a meal, your gut texts &#8220;enough&#8221;. That text is <span data-p style="--c:var(--glp)">GLP-1</span>, a hormone that slows the stomach and makes you feel full, and tells the pancreas to release insulin only when blood sugar is high.<sup class="ref"><a href="#r19">19</a></sup> Then it self-deletes: an enzyme called dipeptidyl peptidase 4 (DPP-4) clips the chain two residues in, and half the hormone is gone in about 1.5 minutes.<sup class="ref"><a href="#r95">95</a></sup> Chemists made two moves. They swapped the residue DPP-4 cuts beside for one the enzyme cannot read, and they hung the fatty tail from the opening on a lysine, so the chain rides albumin instead of clearing; 1.5 minutes became a week, and 46 hours of half-life in a mini-pig.<sup class="ref"><a href="#r18">18</a></sup> First came a drug from a Gila-monster venom peptide (1992);<sup class="ref"><a href="#r25">25</a></sup> <span data-p style="--c:var(--glp)">semaglutide</span> and <span data-p style="--c:var(--tzp)">tirzepatide</span> followed, and in 2026 <span data-p style="--c:var(--glp)">retatrutide</span> took off 19.0 to 28.3% of body weight across its dose groups at 80 weeks, against 2.2% on placebo, in 2,339 people.<sup class="ref"><a href="#r24">24</a>,<a href="#r28">28</a></sup> Money came with them: in 2025 the class earned Novo 206 bn Danish kroner (DKK) and Lilly $36.5 bn.<sup class="ref"><a href="#r6">6</a>,<a href="#r7">7</a></sup> Researchers followed this chain all the way into people, and every chapter here is measured against that.</p>
  <figure class="fig" id="fig12" style="--capw:93.6%">
  <div class="scroll"><svg viewBox="16 22 913 486" role="group" aria-label="Bead strings of native GLP-1, semaglutide and tirzepatide: the DPP-4 cut site, the Aib substitutions, and the lipidated lysine whose linker and fatty diacid park each drug on albumin" style="--vbw:913px;">
@@ -1412,8 +1416,8 @@ want=true; say(); arm();
   <div class="fkey"> <span class="key"><i class="sw" data-s="tick"></i>2024 level</span> <span class="key"><i class="sw" data-s="bar" style="--c:var(--wash)"></i>rest of the company</span></div>
  <figcaption><span class="k">Figure 7</span> <b>Drugs acting at one receptor family accounted for DKK 206 bn of Novo&nbsp;Nordisk&#8217;s and $36.5 bn of Lilly&#8217;s 2025 sales.</b> From Novo Nordisk's Form 6-K for FY2025<sup class="ref"><a href="#r6">6</a></sup> and Lilly's Q4 2025 release.<sup class="ref"><a href="#r7">7</a></sup> DKK 206 bn is Ozempic plus Wegovy, the two injections; Rybelsus, oral semaglutide, adds DKK 22.1 bn and is drawn but not counted. Each panel has its own scale; currencies are not converted. Tick = 2025 ÷ (1 + reported growth); share = product ÷ company total. Novo guides 2026 sales down 5 to 13%: price cuts and competition, not demand.</figcaption>
  </figure>
- <details><summary>what if the next GLP-1 drug is not a peptide?</summary>
- <figure class="fig" id="figorf" style="--capw:93.6%">
+ <div class="unfold boxed"><h3 class="foldhead bx bx0">what if the next GLP-1 drug is not a peptide?</h3>
+ <figure class="fig bx" id="figorf" style="--capw:93.6%">
  <div class="scroll"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
@@ -1871,14 +1875,13 @@ L 186.2 78.6
  <div class="fkey"><span class="key"><i class="sw" style="--c:var(--glp)"></i>GLP-1 class, the drug and the hormone</span> <span class="key"><i class="sw" data-s="ring" style="--c:var(--ink);background:var(--paper)"></i>receptor, traced from its structure</span></div>
  <figcaption><span class="k">Figure 8</span> <b>Orforglipron holds a pocket inside the receptor&#8217;s own helical bundle, where the hormone lies along a groove on the outside.</b> A: the molecule, C<sub>48</sub>H<sub>48</sub>F<sub>2</sub>N<sub>10</sub>O<sub>5</sub>, 883&#8239;Da, drawn by RDKit from the PubChem structure.<sup class="ref"><a href="#r92">92</a></sup> B: the receptor traced from the structure that caught this molecule in it<sup class="ref"><a href="#r130">130</a></sup> (PubChem lists LY3502970 as orforglipron&#8217;s own code name), with a slice through the plane it binds in filled, so the pocket inside the bundle reads as the hole it is. It is held by the extracellular domain, extracellular loop 2 and transmembrane helices 1, 2, 3 and 7, and is a partial agonist biased toward G protein over &#946;-arrestin.<sup class="ref"><a href="#r90">90</a></sup> C: the same receptor with the hormone in its groove,<sup class="ref"><a href="#r115">115</a></sup> at the same scale, its G protein left out. Both bilayers are at the thickness the OPM database fits each entry in.<sup class="ref"><a href="#r114">114</a></sup></figcaption>
 </figure>
- <p>People on orforglipron lose less weight than on the injectables: 11.2% of body weight at the highest dose tested, against 2.1% on placebo.<sup class="ref"><a href="#r27">27</a></sup> Potency per molecule and the albumin trick are the peptides&#8217; moat; the pill&#8217;s moat is the bottle, which needs neither a needle nor a fridge. Both will share a market that Novo now guides down 5 to 13% on price.<sup class="ref"><a href="#r6">6</a></sup></p>
- </details>
+ <p class="bx bx1">People on orforglipron lose less weight than on the injectables: 11.2% of body weight at the highest dose tested, against 2.1% on placebo.<sup class="ref"><a href="#r27">27</a></sup> Potency per molecule and the albumin trick are the peptides&#8217; moat; the pill&#8217;s moat is the bottle, which needs neither a needle nor a fridge. Both will share a market that Novo now guides down 5 to 13% on price.<sup class="ref"><a href="#r6">6</a></sup></p>
+ </div>
  <div class="read">
  <p>That measure is a ladder, and every rung can fail, which is why so few molecules reach the top. <span data-p style="--c:var(--glp)">GLP-1</span> drugs climbed all of them, from cells through animals and small human studies to randomised trials and approval.</p>
  </div>
  </div></section><section class="ch chap" id="motsc" data-num="03" data-name="Mitochondria write a hormone, MOTS-c; only a copy reached a human trial"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="motsc"><b>03</b><span class="vh">Mitochondria write a&nbsp;hormone, MOTS&#8209;c; only&nbsp;a&nbsp;copy reached a&nbsp;human&nbsp;trial</span></button></div>
- <h2>Mitochondria write a&nbsp;hormone, MOTS&#8209;c; only&nbsp;a&nbsp;copy reached a&nbsp;human&nbsp;trial</h2>
+ <h2><span class="chnum">03</span>Mitochondria write a&nbsp;hormone, MOTS&#8209;c; only&nbsp;a&nbsp;copy reached a&nbsp;human&nbsp;trial</h2>
  <p>Lower down the ladder, the biology gets stranger. Mitochondria, the cell&#8217;s power plants, keep a tiny notebook of their own DNA, and in 2015 researchers reading a page everyone had taken for scaffolding, the 12S rRNA gene, found a message hidden inside it, sixteen beads long, since named <span data-p style="--c:var(--mots)">MOTS-c</span>.<sup class="ref"><a href="#r34">34</a></sup> Exercise prints it. One bout of cycling raised it about 12-fold in the muscle of ten sedentary young men, and it was still raised four hours later.<sup class="ref"><a href="#r37">37</a>,<a href="#r38">38</a></sup> In the cell&#8217;s fluid it brakes the folate cycle, which switches on AMPK, the cell&#8217;s fuel gauge, so muscle burns fuel;<sup class="ref"><a href="#r34">34</a>,<a href="#r35">35</a></sup> when glucose runs short it walks to the office, the nucleus, and helps switch on antioxidant genes.<sup class="ref"><a href="#r36">36</a></sup> In mice it falls with age, and treated mice handle insulin better.<sup class="ref"><a href="#r34">34</a>,<a href="#r37">37</a></sup></p>
  <dl>
   <div><dt>sequence</dt><dd class="mono">Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg</dd></div>
@@ -2549,8 +2552,7 @@ L 186.2 78.6
  <p>Old mice give the clearest result: at 22 months, treated ones ran 2.16 times as far on a treadmill as untreated, 19 animals against 18.<sup class="ref"><a href="#r37">37</a>,<a href="#r38">38</a></sup> People have had one trial, and of a close copy rather than the peptide itself: CB4211. Four weeks in 20 adults with obesity and fatty liver cut alanine aminotransferase (ALT), the enzyme a damaged liver leaks, by 21%, which is 25 points better than placebo, on 11 treated against 9 on placebo; weight only trended down.<sup class="ref"><a href="#r40">40</a></sup> Twenty people is a hint at a direction, not a result.</p>
  <p>Even so, <span data-p style="--c:var(--mots)">MOTS-c</span> matters. It is the clearest case of mitochondria talking back to the nucleus with peptides, the one shown to enter it,<sup class="ref"><a href="#r52">52</a>,<a href="#r53">53</a></sup> and it turns exercise into a drug target with a messenger the body already makes. For now that&#8217;s a research programme, not yet a product.</p>
  </div></section><section class="ch chap" id="bpc157" data-num="04" data-name="BPC-157 is a stomach-protein fragment tested almost only in rats"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="bpc157"><b>04</b><span class="vh">BPC-157 is a stomach-protein fragment tested almost only in rats</span></button></div>
- <h2>BPC-157 is a stomach-protein fragment tested almost only in rats</h2>
+ <h2><span class="chnum">04</span>BPC-157 is a stomach-protein fragment tested almost only in rats</h2>
  <p>Already a product, <span data-p style="--c:var(--bpc)">BPC-157</span> is the chain turning at the top of this page: a 15-bead message cut from a stomach protein. It appears to work from outside cells. On blood-vessel cells it raises VEGFR2, the receptor for a growth signal, and blood came back faster in ischaemic rat legs, through more vessels than the untreated legs grew;<sup class="ref"><a href="#r29">29</a></sup> on rat tendon cells it raises the growth-hormone receptor and primes JAK2, the kinase that receptor signals through.<sup class="ref"><a href="#r31">31</a>,<a href="#r30">30</a></sup> Nearly every paper on it since 1992 came from one lab, in Zagreb,<sup class="ref"><a href="#r17">17</a></sup> while sellers pitch it for tendons, gut and joints. Its rodent record is large and consistent, and rats and dogs clear it in under half an hour, so whatever it does it does in a pulse.<sup class="ref"><a href="#r32">32</a></sup> In people, the one fair test heard nothing above the noise: 53 patients over 14 days, a disease-activity index down 3.2 points on the drug against 1.6 on placebo, and a difference whose 95% confidence interval ran from &#8722;4.84 to 1.62, which includes no effect at all.<sup class="ref"><a href="#r13">13</a></sup></p>
  <dl>
   <div><dt>sequence</dt><dd class="mono">Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val</dd></div>
@@ -3025,14 +3027,13 @@ L 186.2 78.6
  <div class="fkey" data-print><span><b><span class="term" tabindex="0">Pro3<span class="tc">proline, residue 3</span></span>, <span class="term" tabindex="0">Pro4<span class="tc">proline, residue 4</span></span>, <span class="term" tabindex="0">Pro5<span class="tc">proline, residue 5</span></span></b> three prolines. Three prolines kink the chain; it resists gastric juice in a dish, yet blood and tissue peptidases still clear it in minutes. <span class="mu">measured in vitro, Veljaca 1995</span></span> <span><b>1,420 Da, unmodified, <span class="term" tabindex="0">Lys7<span class="tc">lysine, residue 7</span></span> free</b> <span class="term" tabindex="0">Lys7<span class="tc">lysine, residue 7</span></span> free, no cap. No Aib, no lipid: half-life under 30 minutes in rats and dogs, so any effect is a brief pulse. <span class="mu">measured, He 2022</span></span> <span><b><span class="term" tabindex="0">Glu2<span class="tc">glutamic acid, residue 2</span></span>, <span class="term" tabindex="0">Asp10<span class="tc">aspartic acid, residue 10</span></span>, <span class="term" tabindex="0">Asp11<span class="tc">aspartic acid, residue 11</span></span></b> net &#8722;2, polar. Its three acidic residues outweigh its one basic residue: net &#8722;2 at pH 7. Polar, so it is unlikely to cross the gut wall or a cell membrane on its own; it must act from outside, on receptors. <span class="mu">chemistry</span></span> <span><b>no aromatic ring</b> no aromatic ring. Nothing to sit in a deep hydrophobic pocket; consistent with VEGFR2 being up-regulated and internalised rather than bound like a ligand. <span class="mu">inference, Hsieh 2017</span></span></div>
  <div class="read">
  <p>In numbers, the human record is thin. PubMed holds about 200 <span data-p style="--c:var(--bpc)">BPC-157</span> studies,<sup class="ref"><a href="#r17">17</a></sup> of which the FDA found five done in people, the only randomised one null and published only as an abstract.<sup class="ref"><a href="#r13">13</a></sup> One tolerability study against placebo, 24 healthy subjects. Three clinic reports, 2 to 17 people each, no control group.<sup class="ref"><a href="#r17">17</a></sup> Three adverse-event reports had reached the FDA&#8217;s database by December 2025. Reviewers found no cancer study at all, and the repeat-dose and DNA-damage studies they did find were run in animals, none of them covering the compounded product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> So what can rats tell you? That the mechanism is worth a trial. Not that a tendon heals.</p></div>
- <details><summary>who says BPC-157 works, and who gains if it does?</summary>
- <p>With no positive trial on file, FDA scientists found the legal criteria "weigh against" adding <span data-p style="--c:var(--bpc)">BPC-157</span> to the compounding list: no evidence it works in ulcerative colitis, too little human safety data to characterise the risk, a risk of immune reactions to impurities and clumps in the powder (certificates at 97.8% and 98.3% purity, no endotoxin test), and animal toxicology that does not cover the product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> Its advisory committee voted the other way on 23 July 2026,<sup class="ref"><a href="#r16">16</a></sup> and the Department of Health and Human Services (HHS) put <span data-p style="--c:var(--bpc)">BPC-157</span> on its enforcement-discretion list for injection under the skin or into muscle, by mouth and on the skin.<sup class="ref"><a href="#r14">14</a></sup> From the clinic, a 2025 review of muscle and joint use reached the same place: promising animal data, no controlled human trial.<sup class="ref"><a href="#r33">33</a></sup></p>
- <p>Who would gain from a good trial? In February 2026 Undark and STAT reported that Sikirić has been named on <span data-p style="--c:var(--bpc)">BPC-157</span> patent applications since 1989. He is listed as an owner of PharmaCotherapia, which sponsored a 2015 trial whose data were submitted and then withdrawn from the registry, and as CEO of Diagen, which says it owns a patent on a stable form that is "currently for sale". None of this appeared on the papers they reviewed.<sup class="ref"><a href="#r17">17</a></sup> Conflicts don&#8217;t make the biology wrong. They make a second lab worth wanting, and there is one, small, in Taiwan.</p>
- <p>Beyond any lab, sport has ruled too: the World Anti-Doping Agency (WADA) named <span data-p style="--c:var(--bpc)">BPC-157</span> as an example under S0, non-approved substances, from 1 January 2022.<sup class="ref"><a href="#r10">10</a></sup></p>
- </details>
+ <div class="unfold boxed"><h3 class="foldhead bx bx0">who says BPC-157 works, and who gains if it does?</h3>
+ <p class="bx">With no positive trial on file, FDA scientists found the legal criteria "weigh against" adding <span data-p style="--c:var(--bpc)">BPC-157</span> to the compounding list: no evidence it works in ulcerative colitis, too little human safety data to characterise the risk, a risk of immune reactions to impurities and clumps in the powder (certificates at 97.8% and 98.3% purity, no endotoxin test), and animal toxicology that does not cover the product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> Its advisory committee voted the other way on 23 July 2026,<sup class="ref"><a href="#r16">16</a></sup> and the Department of Health and Human Services (HHS) put <span data-p style="--c:var(--bpc)">BPC-157</span> on its enforcement-discretion list for injection under the skin or into muscle, by mouth and on the skin.<sup class="ref"><a href="#r14">14</a></sup> From the clinic, a 2025 review of muscle and joint use reached the same place: promising animal data, no controlled human trial.<sup class="ref"><a href="#r33">33</a></sup></p>
+ <p class="bx">Who would gain from a good trial? In February 2026 Undark and STAT reported that Sikirić has been named on <span data-p style="--c:var(--bpc)">BPC-157</span> patent applications since 1989. He is listed as an owner of PharmaCotherapia, which sponsored a 2015 trial whose data were submitted and then withdrawn from the registry, and as CEO of Diagen, which says it owns a patent on a stable form that is "currently for sale". None of this appeared on the papers they reviewed.<sup class="ref"><a href="#r17">17</a></sup> Conflicts don&#8217;t make the biology wrong. They make a second lab worth wanting, and there is one, small, in Taiwan.</p>
+ <p class="bx bx1">Beyond any lab, sport has ruled too: the World Anti-Doping Agency (WADA) named <span data-p style="--c:var(--bpc)">BPC-157</span> as an example under S0, non-approved substances, from 1 January 2022.<sup class="ref"><a href="#r10">10</a></sup></p>
+ </div>
  </div></section><section class="ch chap" id="doors" data-num="05" data-name="On the skin or up the nose, a peptide is read only where it lands"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="doors"><b>05</b><span class="vh">On the skin or up&nbsp;the&nbsp;nose,<br>a&nbsp;peptide is read only&nbsp;where&nbsp;it&nbsp;lands</span></button></div>
- <h2>On the skin or up&nbsp;the&nbsp;nose,<br>a&nbsp;peptide is read only&nbsp;where&nbsp;it&nbsp;lands</h2>
+ <h2><span class="chnum">05</span>On the skin or up&nbsp;the&nbsp;nose,<br>a&nbsp;peptide is read only&nbsp;where&nbsp;it&nbsp;lands</h2>
  <p>Tendon or gut, a needle is the usual price of a peptide. <span data-p style="--c:var(--smx)">Semax</span> skips it up the nose, <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide on the skin; they barely reach the blood and need not: each is read where it lands. <span data-p style="--c:var(--smx)">Semax</span> is a fragment of the stress hormone ACTH, and in rat hippocampus it raises the brain-growth factor BDNF about 1.4-fold;<sup class="ref"><a href="#r57">57</a></sup> its one human study retrieved here measured brain connectivity in 52 healthy adults against placebo, which is a long way from a stroke trial.<sup class="ref"><a href="#r102">102</a></sup> <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide work on the fibroblasts that make collagen.</p>
  <figure class="fig" id="figroute" style="--capw:93.5%; --keyx:24.725%">
   <div class="scroll"><svg data-keyx="200" viewBox="-2 0 817 466" role="group" aria-label="Horizontal bars on a log scale, one row per route with its symbol: intravenous 100%; subcutaneous about 90%; intranasal about 1–10%; oral, with SNAC about 1%; oral, bare peptide about 0; topical about 0; rectal enema about 0" style="--vbw:817px;">
@@ -3230,29 +3231,23 @@ L 186.2 78.6
  <figcaption><span class="k">Figure 14</span><b>Per milligram of copper peptide, the $12 serum costs 750 times the $32 one.</b>
  Each amount is the label&#8217;s share of 30 mL, taken as 30 g; a serum may weigh a little more than water. US prices from the brands&#8217; pages, 5 November 2026.<sup class="ref"><a href="#r76">76</a>,<a href="#r77">77</a></sup> Two products give no fair number: the Matrixyl serum prints a supplier solution&#8217;s share,<sup class="ref"><a href="#r79">79</a></sup> and the vial is another product under another law.</figcaption>
 </figure>
- <details id="more12"><summary>render more peptides (the rest of the vial drawer)</summary>
- <div class="linked">
- <div class="k" role="group" aria-label="site of action"><span class="kl">site of action</span> <span class="key" data-k="rec" tabindex="0">membrane receptor</span> <span class="key" data-k="fib" tabindex="0">fibres and matrix</span> <span class="key" data-k="nuc" tabindex="0">nucleus</span> <span class="key" data-k="mit" tabindex="0">mitochondrion</span> <span class="key" data-k="tra" tabindex="0">transporter, other</span></div>
- <div class="cards">
-  <div data-k="fib"><h4>Thymosin β4 / TB-500</h4><p>Binds actin monomers one for one and holds them, so actin cannot grow into a fibre.<sup class="ref"><a href="#r94">94</a></sup> "TB-500" vials are commonly described as the 17–23 fragment Ac-LKKTETQ (secondary sources).</p><p><b>Human:</b> RGN-259 eye drops: one phase 2 dry-eye randomised controlled trial (RCT), nine patients<sup class="ref"><a href="#r47">47</a></sup>; neurotrophic keratopathy SEER-1, n = 18, 6/10 vs 1/8 healed at 4 wk (p = 0.066).<sup class="ref"><a href="#r48">48</a></sup> Not approved.</p></div>
-  <div data-k="fib"><h4>GHK-Cu</h4><p>Gly-His-Lys, found in human serum in 1973, binds copper and drives wound and skin gene programmes in culture.<sup class="ref"><a href="#r49">49</a>,<a href="#r50">50</a>,<a href="#r51">51</a></sup> The widely repeated "200 → 80 ng/mL from age 20 to 60" has no primary measurement study behind it that this review could find.</p><p><b>Human:</b> cosmetic and wound studies, none retrieved here. Injectable nomination withdrawn.</p></div>
-  <div data-k="rec"><h4>CJC-1295</h4><p>Growth-hormone-releasing hormone (GHRH) analogue whose maleimide tail bonds to the one free thiol on albumin, <span class="term" tabindex="0">Cys34<span class="tc">cysteine, residue 34</span></span>.<sup class="ref"><a href="#r99">99</a></sup> Half-life 5.8&#8211;8.1 days; GH 2–10× for six days or more and IGF-1 1.5–3× for nine to eleven days, with IGF-1 still above baseline at 28 days, in healthy adults.<sup class="ref"><a href="#r41">41</a></sup></p><p><b>Human:</b> two randomised dose-escalation trials, 2006. Nomination withdrawn; not listed by HHS.</p></div>
-  <div data-k="rec"><h4>Ipamorelin</h4><p>Aib-His-D-2-Nal-D-Phe-Lys-NH₂; the first GHRP-receptor agonist as selective for GH as GHRH itself, leaving ACTH and cortisol unmoved, in pigs and rats.<sup class="ref"><a href="#r42">42</a></sup></p><p><b>Human:</b> no efficacy trial retrieved. Ipamorelin acetate remains in FDA Category 2 for 503B outsourcing facilities.<sup class="ref"><a href="#r11">11</a></sup></p></div>
-  <div data-k="rec"><h4>Tesamorelin</h4><p>Unlike CJC-1295, this GHRH analogue was approved: Egrifta, 10 November 2010, to reduce visceral fat in HIV lipodystrophy, on two phase 3 trials.<sup class="ref"><a href="#r43">43</a></sup> Proof that the GH-axis peptides can clear the bar when someone runs the trials.</p></div>
-  <div data-k="mit"><h4>Elamipretide (SS-31)</h4><p>D-Arg-Dmt-Lys-Phe-NH₂ concentrates in the inner mitochondrial membrane and binds cardiolipin, re-energising ischaemic mitochondria in rats.<sup class="ref"><a href="#r44">44</a>,<a href="#r45">45</a></sup></p><p><b>Human:</b> accelerated approval 19 September 2025 (Forzinity) for Barth syndrome on knee-extensor strength gained in TAZPOWER&#8217;s open-label part; continued approval may hang on a confirmatory trial. Potentially a first-in-class drug, aimed at the inner mitochondrial membrane.<sup class="ref"><a href="#r46">46</a></sup></p></div>
-  <div data-k="mit"><h4>Humanin and the SHLPs</h4><p><span data-p style="--c:var(--mots)">MOTS-c</span>'s older sibling: a 24-residue peptide from the 16S rRNA gene, found in 2001 as a factor that rescued neurons from Alzheimer's-gene toxicity;<sup class="ref"><a href="#r52">52</a></sup> six small humanin-like peptides (20–38 aa) followed.<sup class="ref"><a href="#r53">53</a></sup></p><p><b>Human:</b> none retrieved. Not on FDA&#8217;s category 2 or withdrawn-nomination lists.</p></div>
-  <div data-k="rec"><h4>Bremelanotide (PT-141)</h4><p>Melanocortin agonist approved 21 June 2019 (Vyleesi) for hypoactive sexual desire disorder in premenopausal women; effect modest versus placebo in two 24-week trials, 1,247 women.<sup class="ref"><a href="#r54">54</a></sup></p></div>
-  <div data-k="nuc"><h4>Epitalon</h4><p>Tetrapeptide from the Khavinson school. In 2025, telomerase activity rose 4× in IBR.3 fibroblasts and 26× in HMEC cells, with longer telomeres, in culture.<sup class="ref"><a href="#r55">55</a>,<a href="#r56">56</a></sup></p><p><b>Human:</b> none retrieved. HHS draft lists it for intermittent courses under the skin or into muscle; the Pharmacy Compounding Advisory Committee (PCAC) heard it for insomnia.</p></div>
-  <div data-k="rec"><h4>Semax (and Selank)</h4><p>Met-Glu-His-Phe-Pro-Gly-Pro raises BDNF and TrkB in rat hippocampus;<sup class="ref"><a href="#r57">57</a></sup> Selank, its stablemate from the same school, was read beside it in the one human study this page retrieved.<sup class="ref"><a href="#r102">102</a></sup> That study, and the clinical use behind both, are Russian.</p><p><b>Human:</b> one resting-state fMRI study, 52 healthy adults, measuring brain connectivity against placebo.<sup class="ref"><a href="#r102">102</a></sup> HHS draft lists <span data-p style="--c:var(--smx)">Semax</span> intranasal.</p></div>
-  <div data-k="tra"><h4>KPV</h4><p>Lys-Pro-Val: the last three beads of &#945;-MSH, whose chain ends SYSMEHFRWG&#8209;KPV.<sup class="ref"><a href="#r100">100</a></sup> Oral KPV reduced colitis in mice, raised with dextran sulfate sodium and with trinitrobenzene sulfonic acid, through the PepT1 di/tripeptide transporter.<sup class="ref"><a href="#r58">58</a></sup></p><p><b>Human:</b> FDA found no human exposure data.<sup class="ref"><a href="#r11">11</a></sup> HHS draft: topical and oral.</p></div>
-  <div data-k="rec"><h4>AOD-9604</h4><p>Residues 177 to 191 from the tail of human growth hormone, plus one tyrosine, reported to copy the hormone&#8217;s fat burning without its effect on blood sugar.<sup class="ref"><a href="#r101">101</a></sup> Its 2007 phase 2b obesity trial missed its endpoint and development ended, a result known mainly through company disclosures (secondary sources). Nomination withdrawn.</p></div>
-  <div data-k="tra"><h4>Thymosin α1</h4><p>Thymalfasin, Zadaxin: in trials for hepatitis B and C with mixed results, and not approved by the FDA.<sup class="ref"><a href="#r59">59</a></sup> Nomination withdrawn.</p></div>
+ <div class="unfold boxed" id="more12"><h3 class="foldhead bx bx0">more peptides: the rest of the vial drawer</h3>
+ <div class="cards one bx"><div data-k="fib"><h4>Thymosin β4 / TB-500<span class="site">fibres and matrix</span></h4><p>Binds actin monomers one for one and holds them, so actin cannot grow into a fibre.<sup class="ref"><a href="#r94">94</a></sup> "TB-500" vials are commonly described as the 17–23 fragment Ac-LKKTETQ (secondary sources).</p><p><b>Human:</b> RGN-259 eye drops: one phase 2 dry-eye randomised controlled trial (RCT), nine patients<sup class="ref"><a href="#r47">47</a></sup>; neurotrophic keratopathy SEER-1, n = 18, 6/10 vs 1/8 healed at 4 wk (p = 0.066).<sup class="ref"><a href="#r48">48</a></sup> Not approved.</p></div></div>
+<div class="cards one bx"><div data-k="fib"><h4>GHK-Cu<span class="site">fibres and matrix</span></h4><p>Gly-His-Lys, found in human serum in 1973, binds copper and drives wound and skin gene programmes in culture.<sup class="ref"><a href="#r49">49</a>,<a href="#r50">50</a>,<a href="#r51">51</a></sup> The widely repeated "200 → 80 ng/mL from age 20 to 60" has no primary measurement study behind it that this review could find.</p><p><b>Human:</b> cosmetic and wound studies, none retrieved here. Injectable nomination withdrawn.</p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>CJC-1295<span class="site">membrane receptor</span></h4><p>Growth-hormone-releasing hormone (GHRH) analogue whose maleimide tail bonds to the one free thiol on albumin, <span class="term" tabindex="0">Cys34<span class="tc">cysteine, residue 34</span></span>.<sup class="ref"><a href="#r99">99</a></sup> Half-life 5.8&#8211;8.1 days; GH 2–10× for six days or more and IGF-1 1.5–3× for nine to eleven days, with IGF-1 still above baseline at 28 days, in healthy adults.<sup class="ref"><a href="#r41">41</a></sup></p><p><b>Human:</b> two randomised dose-escalation trials, 2006. Nomination withdrawn; not listed by HHS.</p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>Ipamorelin<span class="site">membrane receptor</span></h4><p>Aib-His-D-2-Nal-D-Phe-Lys-NH₂; the first GHRP-receptor agonist as selective for GH as GHRH itself, leaving ACTH and cortisol unmoved, in pigs and rats.<sup class="ref"><a href="#r42">42</a></sup></p><p><b>Human:</b> no efficacy trial retrieved. Ipamorelin acetate remains in FDA Category 2 for 503B outsourcing facilities.<sup class="ref"><a href="#r11">11</a></sup></p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>Tesamorelin<span class="site">membrane receptor</span></h4><p>Unlike CJC-1295, this GHRH analogue was approved: Egrifta, 10 November 2010, to reduce visceral fat in HIV lipodystrophy, on two phase 3 trials.<sup class="ref"><a href="#r43">43</a></sup> Proof that the GH-axis peptides can clear the bar when someone runs the trials.</p></div></div>
+<div class="cards one bx"><div data-k="mit"><h4>Elamipretide (SS-31)<span class="site">mitochondrion</span></h4><p>D-Arg-Dmt-Lys-Phe-NH₂ concentrates in the inner mitochondrial membrane and binds cardiolipin, re-energising ischaemic mitochondria in rats.<sup class="ref"><a href="#r44">44</a>,<a href="#r45">45</a></sup></p><p><b>Human:</b> accelerated approval 19 September 2025 (Forzinity) for Barth syndrome on knee-extensor strength gained in TAZPOWER&#8217;s open-label part; continued approval may hang on a confirmatory trial. Potentially a first-in-class drug, aimed at the inner mitochondrial membrane.<sup class="ref"><a href="#r46">46</a></sup></p></div></div>
+<div class="cards one bx"><div data-k="mit"><h4>Humanin and the SHLPs<span class="site">mitochondrion</span></h4><p><span data-p style="--c:var(--mots)">MOTS-c</span>'s older sibling: a 24-residue peptide from the 16S rRNA gene, found in 2001 as a factor that rescued neurons from Alzheimer's-gene toxicity;<sup class="ref"><a href="#r52">52</a></sup> six small humanin-like peptides (20–38 aa) followed.<sup class="ref"><a href="#r53">53</a></sup></p><p><b>Human:</b> none retrieved. Not on FDA&#8217;s category 2 or withdrawn-nomination lists.</p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>Bremelanotide (PT-141)<span class="site">membrane receptor</span></h4><p>Melanocortin agonist approved 21 June 2019 (Vyleesi) for hypoactive sexual desire disorder in premenopausal women; effect modest versus placebo in two 24-week trials, 1,247 women.<sup class="ref"><a href="#r54">54</a></sup></p></div></div>
+<div class="cards one bx"><div data-k="nuc"><h4>Epitalon<span class="site">nucleus</span></h4><p>Tetrapeptide from the Khavinson school. In 2025, telomerase activity rose 4× in IBR.3 fibroblasts and 26× in HMEC cells, with longer telomeres, in culture.<sup class="ref"><a href="#r55">55</a>,<a href="#r56">56</a></sup></p><p><b>Human:</b> none retrieved. HHS draft lists it for intermittent courses under the skin or into muscle; the Pharmacy Compounding Advisory Committee (PCAC) heard it for insomnia.</p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>Semax (and Selank)<span class="site">membrane receptor</span></h4><p>Met-Glu-His-Phe-Pro-Gly-Pro raises BDNF and TrkB in rat hippocampus;<sup class="ref"><a href="#r57">57</a></sup> Selank, its stablemate from the same school, was read beside it in the one human study this page retrieved.<sup class="ref"><a href="#r102">102</a></sup> That study, and the clinical use behind both, are Russian.</p><p><b>Human:</b> one resting-state fMRI study, 52 healthy adults, measuring brain connectivity against placebo.<sup class="ref"><a href="#r102">102</a></sup> HHS draft lists <span data-p style="--c:var(--smx)">Semax</span> intranasal.</p></div></div>
+<div class="cards one bx"><div data-k="tra"><h4>KPV<span class="site">transporter, other</span></h4><p>Lys-Pro-Val: the last three beads of &#945;-MSH, whose chain ends SYSMEHFRWG&#8209;KPV.<sup class="ref"><a href="#r100">100</a></sup> Oral KPV reduced colitis in mice, raised with dextran sulfate sodium and with trinitrobenzene sulfonic acid, through the PepT1 di/tripeptide transporter.<sup class="ref"><a href="#r58">58</a></sup></p><p><b>Human:</b> FDA found no human exposure data.<sup class="ref"><a href="#r11">11</a></sup> HHS draft: topical and oral.</p></div></div>
+<div class="cards one bx"><div data-k="rec"><h4>AOD-9604<span class="site">membrane receptor</span></h4><p>Residues 177 to 191 from the tail of human growth hormone, plus one tyrosine, reported to copy the hormone&#8217;s fat burning without its effect on blood sugar.<sup class="ref"><a href="#r101">101</a></sup> Its 2007 phase 2b obesity trial missed its endpoint and development ended, a result known mainly through company disclosures (secondary sources). Nomination withdrawn.</p></div></div>
+<div class="cards one bx bx1"><div data-k="tra"><h4>Thymosin α1<span class="site">transporter, other</span></h4><p>Thymalfasin, Zadaxin: in trials for hepatitis B and C with mixed results, and not approved by the FDA.<sup class="ref"><a href="#r59">59</a></sup> Nomination withdrawn.</p></div></div>
  </div>
- </div>
- </details>
  </div></section><section class="ch chap" id="matrix" data-num="06" data-name="The best-proven peptides all had an owner who paid for trials"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="matrix"><b>06</b><span class="vh">The best-proven peptides all had<br>an owner who paid for trials</span></button></div>
- <h2>The best-proven peptides all had<br>an owner who paid for trials</h2>
+ <h2><span class="chnum">06</span>The best-proven peptides all had<br>an owner who paid for trials</h2>
  <p>Sorted by proof in people instead of price, the table runs from dark to pale. At the pale end sits the new list from the Department of Health and Human Services (HHS). None of its peptides scores above 3; its 3s were earned by a close copy, CB4211, and by eye drops of the parent protein, RGN-259, whose best randomised result healed 6/10 eyes against 1/8 on placebo in 18 patients, at p = 0.066.<sup class="ref"><a href="#r48">48</a></sup> Neither is the vial on sale.</p>
  <p>Half-life ranks these peptides a second way: not by how much proof there is, but by how cheaply the next piece could be bought. Nine of them have a published figure, eight measured in people and <span data-p style="--c:var(--bpc)">BPC-157</span>&#8217;s in rats and dogs,<sup class="ref"><a href="#r32">32</a></sup> and every figure longer than a day belongs to an engineered molecule &#8212; a fatty-acid chain or an albumin linker bought those days. Of the ten without one, two are this page&#8217;s own gap: <span data-p style="--c:var(--ela)">elamipretide</span> and thymosin β4 have both been measured in people and the numbers are simply not here. <span data-p style="--c:var(--ela)">Elamipretide</span>&#8217;s label is the stranger of the two, reporting how fast the drug is absorbed, where it spreads and how it leaves, and never how long it lasts.<sup class="ref"><a href="#r137">137</a></sup> The other eight are the record&#8217;s gap rather than ours: no human half-life has ever been published for them. <span data-p style="--c:var(--mots)">MOTS-c</span> is the sharpest case, nominated for compounding as an injection while nobody has given the native peptide to a person at all, and epitalon and KPV sit on the same list. Both mitochondrial peptides here, <span data-p style="--c:var(--mots)">MOTS-c</span> and humanin, have been measured in people only at rest, as the trace the body keeps of its own: nobody has injected a dose and watched it clear. That is the cheapest experiment in the table &#8212; a dozen volunteers, one injection, a morning of blood draws, no efficacy endpoint to argue over &#8212; and it is the one nobody has run. The figures added here are the VYLEESI<sup class="ref"><a href="#r135">135</a></sup> and EGRIFTA SV<sup class="ref"><a href="#r136">136</a></sup> labels, <span data-p style="--c:var(--glp)">retatrutide</span>&#8217;s phase 1b,<sup class="ref"><a href="#r138">138</a></sup> a 1999 infusion study in healthy men for ipamorelin<sup class="ref"><a href="#r139">139</a></sup> and, for thymosin &#945;1, the monograph its row already cited;<sup class="ref"><a href="#r59">59</a></sup> thymosin &#946;4&#8217;s own volunteer studies report no figure at all.<sup class="ref"><a href="#r140">140</a></sup></p>
 <p>The route column uses the labels&#8217; own shorthand: under the skin (SC), into muscle (IM).</p>
@@ -3286,8 +3281,7 @@ L 186.2 78.6
  </div>
  
  </div></section><section class="ch chap" id="supply" data-num="07" data-name="Made in days, a peptide chain leaves the factory in different envelopes"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="supply"><b>07</b><span class="vh">Made in days, a peptide chain leaves the factory <br class="w">in different&nbsp;envelopes</span></button></div>
- <h2>Made in days, a peptide chain leaves the factory <br class="w">in different&nbsp;envelopes</h2>
+ <h2><span class="chnum">07</span>Made in days, a peptide chain leaves the factory <br class="w">in different&nbsp;envelopes</h2>
  <p>Vials sold online typically start life as a necklace. Chemists thread amino acids one at a time onto a plastic bead in a tank, then cut the chain loose, wash it and freeze-dry it;<sup class="ref"><a href="#r107">107</a>,<a href="#r108">108</a></sup> a 15-bead peptide is fifteen turns of the loop. Biology has a second way, the one used for human insulin: hand the gene to a living cell and let it brew.<sup class="ref"><a href="#r107">107</a></sup> A pharmacy pen is usually brewed, then finished by chemistry. Either way the chain is done in days (typical times, marked as estimates in Figure 15). What differs is the envelope: the same kind of molecule can leave the factory as a branded pen, a pharmacist&#8217;s vial or a website&#8217;s &#8220;research only&#8221; vial. Which envelope is the vial in the post?</p>
  <figure class="fig" id="figtime" style="--capw:93.5%">
   <div class="scroll"><svg class="wide" viewBox="18 0 842 306" role="img" aria-label="A log time axis from one hour to one hundred thousand hours. Chemistry: one coupling, 1 to 3 hours; a 15 to 31-mer chain, 1 to 4 days. Quality and release: a tested vial, 1 to 3 weeks; a released GMP batch, months. Clinical development: a medicine, about a decade; semaglutide, from its synthesis in 2007 to 2008: first in human 2010 to 2012, SUSTAIN phase 3 2014 to 2016, approved 5 December 2017" style="--vbw:842px;">
@@ -3519,9 +3513,9 @@ io.observe(f);
    <tr><td><span class="term" tabindex="0"><b>Penguin Peptides</b><span class="tc">a Wyoming company at a registered-agent address; ownership hidden in WHOIS, one name only in the site&#8217;s own markup; site since April 2025</span></span><sup class="ref"><a href="#r78">78</a></sup></td><td><span class="term" tabindex="0">48 vials, &#8220;research use only&#8221;<span class="tc">BPC-157, GHK-Cu and GLP-1 drugs under code names, with mixing water</span></span></td><td>6/10 tests passed<sup class="ref"><a href="#r84">84</a></sup></td><td><span class="term" tabindex="0"><b>grey</b><span class="tc">coded GLP-1s sold with mixing water are what FDA cited in March 2026</span></span><sup class="ref"><a href="#r85">85</a></sup></td></tr>
    <tr><td><span class="term" tabindex="0"><b>Everychem</b><span class="tc">no company or address named; ships by US mail</span></span><sup class="ref"><a href="#r86">86</a></sup></td><td><span class="term" tabindex="0">sprays and powders, 21 and over<span class="tc">small molecules; Semax, Selank and epitalon sprays; &#8220;research use only&#8221;</span></span></td><td>not tested</td><td><span class="term" tabindex="0"><b>grey</b><span class="tc">on a plain reading, California&#8217;s 2026 synthetic-cannabinoid law covers its ART27.13</span></span><sup class="ref"><a href="#r87">87</a></sup></td></tr>
   </tbody></table></div>
-  <details>
-  <summary>what to do before you buy</summary>
-  <ol class="read">
+  <div class="unfold boxed"><h3 class="foldhead bx bx0">what to do before you buy</h3>
+  
+  <ol class="read bx bx1">
   <li><b>Divide before you buy.</b> Compare price per milligram of copper peptide, as Figure 14 does, not price per bottle.</li>
   <li><b>Read the label&#8217;s number.</b> &#8220;10%&#8221; on a <span data-p style="--c:var(--mtx)">Matrixyl</span> bottle is the share of a supplier&#8217;s solution.</li>
   <li><b>Check the legal door first.</b> For injectables, a draft from the Department of Health and Human Services (HHS) lets <span class="term" tabindex="0">503A<span class="tc"><b>503A</b> the section of US drug law for pharmacies that compound a medicine for one named patient, on a prescription</span></span> pharmacies compound six peptides, which stay unapproved drugs; comments closed 13 November 2026, docket HHS-OASH-2026-0496.<sup class="ref"><a href="#r14">14</a></sup></li>
@@ -3530,10 +3524,9 @@ io.observe(f);
   <li><b>California reaches further than federal law.</b> On a plain reading, its 2026 synthetic-cannabinoid definition covers ART27.13, one of Everychem&#8217;s compounds, though the same section lets the substances be obtained for bona fide research.<sup class="ref"><a href="#r87">87</a></sup></li>
   <li><b>Ask for the trial.</b> Cells say yes and faces have not been asked. Hostynek&#8217;s skin test above came from the University of California, San Francisco, across town from the shop that sells Good Molecules.<sup class="ref"><a href="#r80">80</a>,<a href="#r82">82</a></sup></li>
  </ol>
- </details>
+ </div>
  </div></section><section class="ch chap" id="evidence" data-num="08" data-name="Most claims here hold in a rat, in one lab, for a molecule, not a vial"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="evidence"><b>08</b><span class="vh">Most claims here hold <br class="w">in&nbsp;a&nbsp;rat, in&nbsp;one&nbsp;lab, for&nbsp;a&nbsp;molecule, not&nbsp;a&nbsp;vial</span></button></div>
- <h2>Most claims here hold <br class="w">in&nbsp;a&nbsp;rat, in&nbsp;one&nbsp;lab, for&nbsp;a&nbsp;molecule, not&nbsp;a&nbsp;vial</h2>
+ <h2><span class="chnum">08</span>Most claims here hold <br class="w">in&nbsp;a&nbsp;rat, in&nbsp;one&nbsp;lab, for&nbsp;a&nbsp;molecule, not&nbsp;a&nbsp;vial</h2>
  <p>So how would you know? Ask any peptide claim three things: which species, how many labs, and what else is in the vial.</p>
  <figure class="fig" id="figgb" style="--capw:93.4%">
  <div class="scroll"><svg viewBox="46 0 609 166" role="img" aria-label="Pal-GHK and GB-115 side by side. Pal-GHK: a palmitoyl tail on glycine, then histidine and lysine. GB-115: a phenylhexanoyl cap on glycine, then tryptophan and an amide end. Both carry a hydrophobic cap on glycine." style="--vbw:609px;">
@@ -3585,11 +3578,10 @@ io.observe(f);
  </div>
  <p class="k"><a href="#limits">what this page does not claim, and why</a></p>
  </div></section><section class="ch chap" id="appendix" data-num="A" data-name="Appendix"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="appendix"><b>A</b><span class="vh">Appendix</span></button></div>
- <h2>Appendix</h2>
+ <h2><span class="chnum">A</span>Appendix</h2>
  <p>Everything this page set aside sits below: figures and tables the story can do without, each with its caption and sources.</p>
-  <details>
-  <summary>the words this page uses</summary>
+  <div class="unfold appx"><h3 class="foldhead">the words this page uses</h3>
+  
   <p class="k">Definitions are settled chemistry and pharmacology; an entry with a marker carries a retrieved source.</p>
   <dl>
   <div><dt>peptide</dt><dd>A short chain of amino acids. ≤ 40: a drug. &gt; 40: a protein.<sup class="ref"><a href="#r2">2</a></sup></dd></div>
@@ -3612,9 +3604,9 @@ io.observe(f);
    <div><dt>CDMO</dt><dd>Contract development and manufacturing organisation: the company that makes a drug for whoever owns it.</dd></div>
    <div><dt>RUO</dt><dd>"Research use only": a label on a vial, not a test anyone ran.</dd></div>
  </dl>
- </details>
-  <details>
-  <summary>what a peptide&#8217;s length and its lipid tail buy, and cost</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">what a peptide&#8217;s length and its lipid tail buy, and cost</h3>
+  
   <figure class="fig" id="figprops" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="18 0 844 400" role="img" aria-label="A graph of peptide properties: length raises specificity and cost and lowers oral bioavailability; polarity lowers oral bioavailability; a cleavable backbone lowers half-life; a lipid tail raises half-life through albumin; impurities raise immunogenicity" style="--vbw:844px;">
    <defs><marker id="teeP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M9 1V9" stroke="currentColor" stroke-width="1.5" fill="none"/></marker><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -3658,9 +3650,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw" data-s="arr"></i>raises</span> <span class="key"><i class="sw" data-s="tee"></i>lowers</span></div>
  <figcaption><span class="k">Figure 19</span> <b>Chain length raises specificity and lowers oral bioavailability, and a lipid tail extends half-life from minutes to a week.</b> Edges after Muttenthaler 2021, Lau 2015 and the FDA's immunogenicity concern.<sup class="ref"><a href="#r1">1</a>,<a href="#r18">18</a>,<a href="#r13">13</a></sup> The full small-molecule / peptide / biologic comparison is in the fold.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>pill, peptide, antibody: the same questions asked of each</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">pill, peptide, antibody: the same questions asked of each</h3>
+  
   <p>Think of a pill as a key: small, cheap, swallowable, fits one lock, sometimes the wrong one. Antibodies are hands: big, precise, grab anything on the outside, must be infused, cost a fortune. Peptides are notes: nature's own words, cheap to print, read only by the right cell, but they dissolve in minutes unless you laminate them.<sup class="ref"><a href="#r95">95</a>,<a href="#r107">107</a></sup></p>
   <p class="k">Cells with a marker carry the source cited; the rest is general pharmacology, not retrieved for this page.</p>
   <div class="scroll"><table>
@@ -3681,9 +3673,9 @@ io.observe(f);
    <tr><td>cost to make</td><td>cents per dose</td><td><span class="term" tabindex="0">cents to a few dollars<span class="tc">per dose, at scale</span></span><sup class="ref"><a href="#r8">8</a></sup></td><td><span class="term" tabindex="0">$10s to $100s<span class="tc">per dose; typical, not retrieved</span></span></td></tr>
    <tr><td>US regulation</td><td>drug (NDA)</td><td><span class="term" tabindex="0">drug (NDA) at ≤ 40 aa<span class="tc">503A compounding normally needs a listed bulk substance; six peptides are allowed meanwhile under interim enforcement discretion</span></span><sup class="ref"><a href="#r2">2</a>,<a href="#r11">11</a></sup></td><td>biologic (BLA)</td></tr>
   </tbody></table></div>
- </details>
-  <details>
-  <summary>why does a peptide make a good drug?</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">why does a peptide make a good drug?</h3>
+  
   <dl>
   <div><dt>1 the body already wrote the message</dt><dd>Insulin, <span data-p style="--c:var(--glp)">GLP-1</span>, oxytocin, GHRH, α-MSH are peptides.<sup class="ref"><a href="#r1">1</a>,<a href="#r99">99</a>,<a href="#r100">100</a>,<a href="#r107">107</a></sup> Copy the hormone, edit two residues, and you start from nanomolar potency and decades of physiology.</dd><dd class="k">why potency comes cheap</dd></div>
   <div><dt>2 sequence is code, SPPS is the compiler</dt><dd>Swap a residue (<span class="term" tabindex="0">Aib<span class="tc">α-Aminoisobutyric acid: alanine with a second methyl on the α-carbon. Knudsen and Lau call it the only alanine substitution that both resisted DPP-4 and kept receptor affinity. It is the dashed bead in the sequence strings on this page.</span></span>), add a fatty tail (<span data-p style="--c:var(--glp)">semaglutide</span>'s is C18)<sup class="ref"><a href="#r107">107</a></sup>, close a ring, use a D-amino acid: standard modules, same reactor. <span data-p style="--c:var(--glp)">Retatrutide</span> hits three receptors from one chain.<sup class="ref"><a href="#r28">28</a></sup></dd><dd class="k">why iteration is fast</dd></div>
@@ -3692,9 +3684,9 @@ io.observe(f);
   <div><dt>5 new biology keeps arriving</dt><dd>Mitochondrial DNA hides short reading frames (<span data-p style="--c:var(--mots)">MOTS-c</span>, humanin); the nuclear genome holds further unannotated short ORFs. Each is a candidate message.</dd><dd class="k">Lee 2015<sup class="ref"><a href="#r34">34</a></sup>, Hashimoto 2001<sup class="ref"><a href="#r52">52</a></sup></dd></div>
   <div><dt>6 the catch</dt><dd>Delivery and half-life. The hot peptides are the ones where those were solved (<span data-p style="--c:var(--glp)">GLP-1</span>); the grey ones are the ones where they were not.</dd><dd class="k">Figure 19</dd></div>
  </dl>
- </details>
-  <details>
-  <summary>every organ that reads a peptide</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">every organ that reads a peptide</h3>
+  
   <figure class="fig" id="figorgans" style="--capw:93.5%">
  <div class="scroll"><svg viewBox="-2 0 856 686" role="group" aria-label="A matrix: ten organs down the side, each with its icon, and seven peptides across the top, each in its own colour. A filled dot marks a peptide carried to that organ in the blood, a square one read only where it is applied" style="--vbw:856px;">
 <g font-size="14">
@@ -3752,9 +3744,9 @@ io.observe(f);
  <div class="fkey"><span class="key"><i class="sw" style="--c:var(--ink)"></i>carried there by the blood</span> <span class="key"><i class="sw" data-s="sq" style="--c:var(--ink)"></i>read only where it is applied</span></div>
  <figcaption><span class="k">Figure 20</span> <b>Peptides in the blood act at every organ carrying their receptor; applied to skin or nose, they act only there.</b> Organ drawings are CC0 Health Icons. An empty cell means this page follows no peptide there, not that none acts there.</figcaption>
 </figure>
- </details>
-  <details>
-  <summary>listening cells at one scale</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">listening cells at one scale</h3>
+  
   <figure class="fig" id="figcells" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="14 0 862 300" role="img" aria-label="Five cell types at a common scale with a 10 micrometre bar: beta&nbsp;cell for semaglutide, endothelial cell for BPC-157, muscle fibre for MOTS-c, neuron for Semax, skin fibroblast for Matrixyl and GHK-Cu" style="--vbw:862px;">
    <g font-size="14">
@@ -3776,9 +3768,9 @@ io.observe(f);
   <div class="fkey"> <span class="key"><i class="sw" data-s="ring" style="--c:var(--muted);background:var(--wash)"></i>nucleus, mitochondrion, granule</span> <span class="key"><svg viewBox="0 0 48 48" aria-hidden="true" style="--vbw:48px;display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-right:5px"><g transform="translate(0 0) scale(1)" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 C17 15 24 23 34 30 C40 34.5 38.5 43 31 43 H22 M22 43 C15 43 14 35 19 32 C22 30.5 26 32 27 36"/></g></svg>up the nose</span> <span class="key"><svg viewBox="0 0 48 48" aria-hidden="true" style="--vbw:48px;display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-right:5px"><g transform="translate(0 0) scale(1)"><path fill-rule="evenodd" d="M44 39H4V37H44V39Z" fill="var(--muted)"/><path fill-rule="evenodd" d="M11 29.002C12.6569 29.0006 14.0016 30.3431 14.0029 32C14.0043 33.6568 12.6617 35.0006 11.0049 35.002C9.34804 35.0033 8.00429 33.6617 8.00293 32.0049C8.00157 30.348 9.34315 29.0033 11 29.002ZM11.002 31.002C10.4498 31.0024 10.0026 31.4508 10.0029 32.0029C10.0034 32.5551 10.4508 33.0022 11.0029 33.002C11.5551 33.0015 12.0032 32.5541 12.0029 32.002C12.0025 31.4498 11.5541 31.0017 11.002 31.002Z" fill="var(--muted)"/><path fill-rule="evenodd" d="M38 29.002C39.6569 29.0006 41.0016 30.3431 41.0029 32C41.0043 33.6568 39.6617 35.0006 38.0049 35.002C36.348 35.0033 35.0043 33.6617 35.0029 32.0049C35.0016 30.348 36.3431 29.0033 38 29.002ZM38.002 31.002C37.4498 31.0024 37.0026 31.4508 37.0029 32.0029C37.0034 32.5551 37.4508 33.0022 38.0029 33.002C38.5551 33.0015 39.0032 32.5541 39.0029 32.002C39.0025 31.4498 38.5541 31.0017 38.002 31.002Z" fill="var(--muted)"/><path fill-rule="evenodd" d="M24 25.002C25.6569 25.0006 27.0016 26.3431 27.0029 28C27.0043 29.6568 25.6617 31.0006 24.0049 31.002C22.348 31.0033 21.0043 29.6617 21.0029 28.0049C21.0016 26.348 22.3431 25.0033 24 25.002ZM24.002 27.002C23.4498 27.0024 23.0026 27.4508 23.0029 28.0029C23.0034 28.5551 23.4508 29.0022 24.0029 29.002C24.5551 29.0015 25.0032 28.5541 25.0029 28.002C25.0025 27.4498 24.5541 27.0017 24.002 27.002Z" fill="var(--muted)"/><path fill-rule="evenodd" d="M11.0225 19C12.5133 19.0001 13.9162 19.7064 14.8037 20.9043C15.314 21.5931 16.1203 21.9999 16.9775 22H17.6885C18.5458 22 19.353 21.5932 19.8633 20.9043C20.7508 19.7064 22.1537 19 23.6445 19H24.3555C25.8463 19 27.2492 19.7064 28.1367 20.9043C28.647 21.5932 29.4542 22 30.3115 22H31.0225C31.8797 21.9999 32.686 21.5931 33.1963 20.9043C34.0838 19.7064 35.4867 19.0001 36.9775 19H37.6885C39.1795 19 40.5832 19.7062 41.4707 20.9043C41.981 21.5932 42.7872 22 43.6445 22H44V24H43.6445C42.1537 24 40.7508 23.2936 39.8633 22.0957C39.353 21.4068 38.5458 21 37.6885 21H36.9775C36.1203 21.0001 35.314 21.4069 34.8037 22.0957C33.9162 23.2936 32.5133 23.9999 31.0225 24H30.3115C28.8205 24 27.4168 23.2938 26.5293 22.0957C26.019 21.4068 25.2128 21 24.3555 21H23.6445C22.7872 21 21.981 21.4068 21.4707 22.0957C20.5832 23.2938 19.1795 24 17.6885 24H16.9775C15.4867 23.9999 14.0838 23.2936 13.1963 22.0957C12.686 21.4069 11.8797 21.0001 11.0225 21H10.3115C9.45419 21 8.64703 21.4068 8.13672 22.0957C7.24919 23.2936 5.84635 24 4.35547 24H4V22H4.35547C5.2128 22 6.01899 21.5932 6.5293 20.9043C7.41681 19.7062 8.82052 19 10.3115 19H11.0225Z" fill="var(--muted)"/><path fill-rule="evenodd" d="M44 12H4V10H44V12Z" fill="var(--muted)"/></g></svg>on the skin</span></div>
  <figcaption><span class="k">Figure 21</span> <b>Each peptide on this page acts on a different target cell, and each cell gives a different response.</b> Shapes and sizes are textbook typical values, not measurements from the cited papers. Semax reaches the neuron up the nose and the two skin peptides are put on the skin, drawn with the route symbols of Figure 11. MOTS-c is the one made inside its cell rather than carried to it.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>every peptide, every target, every effect</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">every peptide, every target, every effect</h3>
+  
   <figure class="fig" id="fignet" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="18 0 852 560" id="net" role="img" aria-label="Interaction map: ten peptides on the left, twelve targets in the middle, twelve effects on the right, joined by curves coloured by peptide category; solid curves are measured in people, dashed in animals or cells" style="--vbw:852px;">
 <g font-size="14" class="halo mu"><text x="115" y="24" text-anchor="middle">peptide</text><text x="440" y="24" text-anchor="middle">target</text><text x="765" y="24" text-anchor="middle">reported effect</text></g>
@@ -3850,9 +3842,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw" data-s="line"></i>measured in people</span> <span class="key"><i class="sw" data-s="dline"></i>animals or cells</span> <span class="key"><i class="sw" data-s="pill" style="--b:var(--wash);--c:var(--muted)"></i>a peptide this page does not follow</span></div>
  <figcaption><span class="k">Figure 22</span> <b>Most molecule-to-effect links on this page were measured only in animals or cells, not in people.</b> Sources as cited at each mechanism above.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>what a month costs, and what it costs to make</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">what a month costs, and what it costs to make</h3>
+  
   <figure class="fig" id="fig4" style="--capw:93.5%">
  <div class="scroll"><svg viewBox="28 0 746 334" role="group" aria-label="Two registers. A: log-scale axis of dollars per month: cost-based price 0.89 to 4.73, Medicare 245, TrumpRx cash 350, list 1349; the list is 285&nbsp;to&nbsp;1,500&nbsp;times the cost, the cash price 74 to 390 times. B: the 1,349 list price as one linear bar: cost under 0.4%, cash price 26%, the remaining 74% is the gap between cash and list" style="--vbw:746px;">
   <g font-size="14">
@@ -3908,9 +3900,9 @@ io.observe(f);
  <div class="fkey"><span class="key"><i class="sw" data-s="bar" style="background:color-mix(in srgb,var(--green) 30%,var(--paper))"></i>cost-based range</span> <span class="key"><i class="sw" data-s="ring"></i>negotiated US price</span> <span class="key"><i class="sw"></i>US list price</span></div>
  <figcaption><span class="k">Figure 23</span> <b>Semaglutide&#8217;s US list price is 285&nbsp;to&nbsp;1,500&nbsp;times its modelled production cost.</b> Cost-based prices from Barber et al. 2024, modelling the active pharmaceutical ingredient (API), formulation, logistics and a profit allowance;<sup class="ref"><a href="#r8">8</a></sup> TrumpRx and Medicare prices as announced 6 November 2025;<sup class="ref"><a href="#r9">9</a></sup> the $1,349 list price, for 28 days, is Novo Nordisk&#8217;s own, from its price page.<sup class="ref"><a href="#r134">134</a></sup></figcaption>
 </figure>
- </details>
-  <details>
-  <summary>one turn of the synthesis cycle</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">one turn of the synthesis cycle</h3>
+  
   <figure class="fig" id="fig14" style="--capw:93.5%">
   <div class="scroll"><svg id="spps" viewBox="10 0 804 440" role="img" aria-label="A four-step cycle: remove Fmoc with piperidine, wash, couple the next Fmoc amino acid with an activator, wash; after the last residue, cleave with TFA, purify by HPLC, lyophilise" style="--vbw:804px;">
    <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -3945,9 +3937,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw" data-s="box"></i>one step of the cycle</span> <span class="key"><i class="sw" data-s="box" style="--b:var(--mark)"></i>the step you are on</span> <span class="key"><i class="sw" data-s="ring" style="--c:var(--ink);background:var(--paper)"></i>a residue on the growing chain</span> <span class="key"><i class="sw" data-s="box" style="--b:var(--wash)"></i>exit to purification</span></div>
  <figcaption><span class="k">Figure 24</span> <b>Each cycle of solid-phase synthesis adds one residue: 15 cycles make BPC-157, 16&nbsp;MOTS&#8209;c, 31 semaglutide and 39 tirzepatide.</b> Its Fmoc/tBu strategy follows Carpino and Han;<sup class="ref"><a href="#r4">4</a>,<a href="#r5">5</a></sup> the solid-phase idea from Merrifield,<sup class="ref"><a href="#r3">3</a></sup> whose Nobel Prize in Chemistry followed in 1984.<sup class="ref"><a href="#r109">109</a></sup> The 20% piperidine deprotection is Behrendt et al.'s stated condition;<sup class="ref"><a href="#r108">108</a></sup> tirzepatide's 39 residues are from the paper that first described it;<sup class="ref"><a href="#r21">21</a></sup> the purity grade is what the custom-synthesis vendors quote.<sup class="ref"><a href="#r68">68</a></sup> Other reagent names are the common ones, not a specific plant's recipe. Step 1 is 20% piperidine, which frees the amine; step 2 a rinse with dimethylformamide (DMF) that takes the by-products out; step 3 an activator (HATU or DIC/Oxyma), which makes the new amide; step 4 washes and returns to step 1, n − 1 times. The finished chain is cut from the resin with trifluoroacetic acid (TFA) and purified by reverse-phase high-performance liquid chromatography (RP-HPLC). Merrifield's 1963 method used Boc groups; the Fmoc route drawn here is Carpino and Han's, 1970–72.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>the fork is at the label, not the molecule</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">the fork is at the label, not the molecule</h3>
+  
   <figure class="fig" id="fig15" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="18 0 884 440" role="img" aria-label="Flow from protected amino acids to peptide API, then three branches: pharma fill-finish and pharmacy; 503A compounding pharmacies; research-use-only vendors paid in crypto" style="--vbw:884px;">
    <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -3988,9 +3980,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw" data-s="box" style="--b:var(--green-s);--c:var(--green)"></i>regulated, trial-backed</span> <span class="key"><i class="sw" data-s="box"></i>licensed, untested</span> <span class="key"><i class="sw" data-s="dash"></i>unregulated</span></div>
  <figcaption><span class="k">Figure 25</span> <b>The same peptide API reaches buyers through three channels, each tested less than the one before.</b> The powder is the same: A sells trials and a brand, B a pharmacist&#8217;s check, C a disclaimer. B&#8217;s check is a certificate of analysis (COA) from an FDA-registered maker. Building blocks and contract manufacturer (CDMO) share from industry reporting;<sup class="ref"><a href="#r63">63</a>,<a href="#r64">64</a></sup> Catalent from Novo Holdings' release;<sup class="ref"><a href="#r61">61</a></sup> prices from Figure 23; compounding conditions from the HHS draft as summarised by Holland &amp; Knight;<sup class="ref"><a href="#r14">14</a></sup> grey-market flows from Chainalysis via The Block;<sup class="ref"><a href="#r60">60</a></sup> retail blend prices from Undark.<sup class="ref"><a href="#r17">17</a></sup></figcaption>
  </figure>
- </details>
-  <details>
-  <summary>chemistry or brewing: how a chain is made</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">chemistry or brewing: how a chain is made</h3>
+  
   <figure class="fig" id="figroutes" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="18 0 860 336" role="img" aria-label="Two lanes: chemistry builds the chain on a resin bead one residue at a time, then cleaves and purifies; biology puts the gene into yeast, brews the chain, purifies it, then chemistry attaches the fatty tail. A rule at the bottom says which to use." style="--vbw:860px;">
    <defs><marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -4018,9 +4010,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw" data-s="box"></i>a step</span> <span class="key"><i class="sw" data-s="box" style="--b:var(--wash)"></i>who runs this route</span></div>
  <figcaption><span class="k">Figure 26</span> <b>Grey-market vials are made by solid-phase synthesis; semaglutide&#8217;s backbone is fermented in yeast, then acylated by chemistry.</b> Semaglutide's recombinant backbone and separate acylation step are described by industry sources and process patents;<sup class="ref"><a href="#r70">70</a></sup> a fully synthetic route is also patented.<sup class="ref"><a href="#r70">70</a></sup> Solid-phase chemistry after Merrifield and Carpino.<sup class="ref"><a href="#r3">3</a>,<a href="#r4">4</a></sup> The testing step happens in a quality-control (QC) lab. Tirzepatide's commercial route is described both ways by secondary sources; no Lilly filing was read here.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>a batch, end to end</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">a batch, end to end</h3>
+  
   <figure class="fig" id="figmake" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="18 0 844 290" role="img" aria-label="Five panels: protected amino acids from suppliers; synthesis in a reactor, one cycle per residue; cleavage and HPLC purification, which slower than synthesis; freeze-drying to powder; release testing and shipping, with the places, durations and cost notes under each" style="--vbw:844px;">
    <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -4053,9 +4045,9 @@ io.observe(f);
   <div class="fkey"><span class="key"><i class="sw"></i>the peptide</span> <span class="key"><i class="sw" data-s="box" style="--b:var(--wash)"></i>equipment</span></div>
  <figcaption><span class="k">Figure 27</span> <b>Raw materials dominate the cost of a peptide batch, and purification can take longer than synthesis.</b> Cost, timing and the waste estimate (~13,000 kg per kg of peptide, one analysis) from an industry overview;<sup class="ref"><a href="#r67">67</a></sup> per-residue list prices from custom-synthesis vendors;<sup class="ref"><a href="#r68">68</a></sup> GLP-1 synthesis runs at hundreds of kilograms per batch or more.<sup class="ref"><a href="#r67">67</a></sup> At research grade, vendors quote about $10 to $35 a residue for 5 mg at over 95% purity, so one 15-mer order is about $150 to $530;<sup class="ref"><a href="#r68">68</a></sup> at scale the API is cents a dose. Durations are typical values, not retrieved for this page.</figcaption>
  </figure>
- </details>
-  <details>
-  <summary>the copper serums on a shelf, 2,000&#8209;fold apart</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">the copper serums on a shelf, 2,000&#8209;fold apart</h3>
+  
   <figure class="fig" id="figshelf" style="--capw:93.5%">
  <div class="scroll"><svg viewBox="17 0 846 496" role="group" aria-label="GHK drawn twice: as GHK-Cu, the tripeptide holding a copper ion, and as Pal-GHK, the tripeptide with a sixteen-carbon tail. Lines run to four products: three serums sold as cosmetics and one vial sold as research use only. Below, a log-scale strip of copper peptide per millilitre: GHK in blood at 0.08 to 0.2 micrograms, Good Molecules at 5, The Ordinary at 10,000." style="--vbw:846px;">
 <g font-size="14">
@@ -4164,9 +4156,9 @@ io.observe(f);
  <figcaption><span class="k">Figure 28</span><b>Copper serums on one shelf differ 2,000&#8209;fold in how much peptide their own labels claim.</b>
  Prices and ingredient lists from the brands&#8217; US pages;<sup class="ref"><a href="#r76">76</a>,<a href="#r77">77</a></sup> the vial&#8217;s price from a review site that discloses vendor commissions.<sup class="ref"><a href="#r78">78</a></sup> It is a dry powder, so it has no amount per millilitre, and the Matrixyl serum&#8217;s share is a supplier solution&#8217;s, so neither sits on the strip. The Matrixyl serum&#8217;s 10% is its share of Croda&#8217;s Matrixyl 3000, a solution that is mostly glycerin and water.<sup class="ref"><a href="#r79">79</a></sup> GHK in blood from Pickart 2018.<sup class="ref"><a href="#r51">51</a></sup></figcaption>
 </figure>
- </details>
-  <details>
-  <summary>what each peptide might be for, and how it gets in</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">what each peptide might be for, and how it gets in</h3>
+  
   <p class="k">Cells with a marker carry the source cited; an unmarked indication is the one the drug or the product is sold for, not retrieved for this page.</p>
   <p>No message helps unless the right cell is listening and the message arrives. Left: which problem each peptide speaks to; the matrix above says how strong the proof is. Right: how much of a dose reaches the blood by each door.</p>
   <div class="scroll"><table class="ax">
@@ -4184,9 +4176,9 @@ io.observe(f);
    <tr><td><i class="sw" data-tx="d" style="--c:var(--mtx);--tx:var(--bpc)"></i><b>Matrixyl (pal-KTTKS)</b></td><td><span class="term" tabindex="0">collagen loss<span class="tc">in ageing skin; it acts in the skin, not the blood</span></span></td><td><span class="term" tabindex="0">a skincare staple<span class="tc">claims past collagen are cosmetic, not clinical</span></span></td></tr>
    <tr><td><i class="sw" data-tx="h" style="--c:var(--ghk);--tx:var(--bpc)"></i><b>GHK-Cu</b></td><td><span class="term" tabindex="0">ageing skin, wounds<span class="tc">ageing skin, wounds and hair</span></span><sup class="ref"><a href="#r50">50</a>,<a href="#r51">51</a></sup></td><td><span class="term" tabindex="0">&#8220;4,000 genes&#8221;<span class="tc">unsupported</span></span></td></tr>
   </tbody></table></div>
- </details>
-  <details>
-  <summary>hours, months, and what users report</summary>
+ </div>
+  <div class="unfold appx"><h3 class="foldhead">hours, months, and what users report</h3>
+  
   <div class="read"><p>Each claim is marked by its evidence: <span class="mono"><b>●</b> measured in people</span>&ensp;<span class="mono">○ measured in animals or cells</span>&ensp;<span class="mono">◌ self-reported, no control group</span>. Self-reports come from the sources cited, not from forums.</p></div>
   <div class="scroll"><table class="ax">
   <caption><b>What is measured</b>, in people (<span class="mono"><b>●</b></span>) or in animals and cells (<span class="mono">○</span>).</caption>
@@ -4216,10 +4208,9 @@ io.observe(f);
    <tr><td><b>elamipretide</b></td><td><span class="mono">○</span> <span class="term" tabindex="0">none retrieved<span class="tc">no patient-reported outcome retrieved</span></span></td><td><span class="mono"><b>●</b></span> <span class="term" tabindex="0">injection-site<span class="tc">injection-site reactions, from the label</span></span><sup class="ref"><a href="#r46">46</a></sup></td></tr>
    <tr><td><b>epitalon, Semax, KPV</b></td><td><span class="mono">◌</span> <span class="term" tabindex="0">sleep, focus, gut calm<span class="tc">sleep on epitalon, focus on Semax, gut calm on KPV: user claims, not retrieved</span></span></td><td>— <span class="term" tabindex="0">no exposure data<span class="tc">the FDA found no human exposure data for KPV, MOTS-c or TB-500</span></span><sup class="ref"><a href="#r11">11</a></sup></td></tr>
   </tbody></table></div>
- </details>
+ </div>
  </div></section><section class="ch chap" id="refs" data-num="R" data-name="References"><div class="wrap">
- <div class="k"><button class="fold" type="button" aria-expanded="true" aria-controls="refs"><b>R</b><span class="vh">References</span></button></div>
- <h2>References</h2>
+ <h2><span class="chnum">R</span>References</h2>
  <p class="k">140 references, retrieved 2026-11-05 to 2026-11-22, DOIs checked against Crossref, web sources dated</p>
  <ol class="refs">
   <li id="r1">Muttenthaler M, King GF, Adams DJ, Alewood PF (2021). Trends in peptide drug discovery. <i>Nat Rev Drug Discov</i>, 20(4), 309–325. <a href="https://doi.org/10.1038/s41573-020-00135-8">doi:10.1038/s41573-020-00135-8</a>. &#8220;Since the introduction of insulin almost a century ago, more than 80 peptide drugs have reached the market for a wide range of diseases&#8221;.</li>
@@ -4363,9 +4354,9 @@ io.observe(f);
  <li id="r139">Gobburu JV, Agers&#248; H, Jusko WJ, Ynddal L (1999). Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers. <i>Pharm Res</i>, 16(9), 1412&#8211;1416. <a href="https://doi.org/10.1023/a:1018955126402">doi:10.1023/a:1018955126402</a>. Five ascending 15-minute infusions, eight healthy male subjects each: &#8220;a short terminal half-life of 2 hours&#8221;. It measured how the body handles ipamorelin, not whether it does any good</li>
  <li id="r140">Ruff D, Crockford D, Girardi G, Zhang Y (2010). A randomized, placebo-controlled, single and multiple dose study of intravenous thymosin beta4 in healthy volunteers. <i>Ann N Y Acad Sci</i>, 1194, 223&#8211;229. <a href="https://doi.org/10.1111/j.1749-6632.2010.05474.x">doi:10.1111/j.1749-6632.2010.05474.x</a>. Four cohorts of ten, 42&#8211;1260 mg: &#8220;dose proportional response, and an increasing half-life with increasing dose&#8221;, with no figure given</li>
  </ol>
- <details id="limits"><summary>what this page does not claim, and why</summary>
-  <p style="font-size:14px">GHK's "200 → 80 ng/mL" plasma decline: repeated in reviews, no primary measurement found. BPC-157 "stable in gastric juice": asserted, not measured in a retrieved study. Oral semaglutide "~1% bioavailability": commonly quoted, not confirmed in the retrieved paper. Tirzepatide's residue letters and the Selank sequence: from memory, so omitted. MOTS-c's WADA status: secondary sources only. Reference 10's WADA PDF is a national agency's hosted copy of the WADA list. Market-size figures are analyst estimates, shown as a range. Secondary reports are the only source for the 2024-12 warning-letter date and the "19 peptides" count of September 2023; FDA's own page confirms the 29 Sep 2023 date for several of them.</p>
- </details>
+ <div class="unfold boxed" id="limits"><h3 class="foldhead bx bx0">what this page does not claim, and why</h3>
+  <p class="bx bx1" style="font-size:14px">GHK's "200 → 80 ng/mL" plasma decline: repeated in reviews, no primary measurement found. BPC-157 "stable in gastric juice": asserted, not measured in a retrieved study. Oral semaglutide "~1% bioavailability": commonly quoted, not confirmed in the retrieved paper. Tirzepatide's residue letters and the Selank sequence: from memory, so omitted. MOTS-c's WADA status: secondary sources only. Reference 10's WADA PDF is a national agency's hosted copy of the WADA list. Market-size figures are analyst estimates, shown as a range. Secondary reports are the only source for the 2024-12 warning-letter date and the "19 peptides" count of September 2023; FDA's own page confirms the 29 Sep 2023 date for several of them.</p>
+ </div>
 </div></section><section class="ch chap" id="colophon" data-num="" data-name="colophon"><div class="read">
  <p>Peptide Atlas, one self-contained HTML file, inline SVG, structures drawn with RDKit 2025.09 from the sequences (scripts/structures.py). Educational review; not medical advice. Written 5 November 2026; checked for citations, legibility at 1280 and 400 px in light and dark, and the design budget.</p>
 </div></section></div>
@@ -4848,84 +4839,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
 
   root.classList.add('book-on');
 
-  /* NO DROP-DOWNS IN A BOOK. A `<details>` is a click-to-open control, and a paginated page has no "click to
-     open": the reader turns pages. The first pass opened each fold in place and deleted its summary, which
-     left nineteen `<details>` with no summary of their own, and Chrome drew its default "Details" toggle on
-     every one of them; each fold also stayed one block the paginator could not cut, so every appendix fold
-     took a page of its own and most of those pages ended half empty; a fold does not work in a paged book.
-     Now each fold stops being a fold: it becomes a plain `div.unfold` whose children the
-     paginator takes as ordinary blocks, and its summary becomes an h3, so the heading rules (never last on
-     a page, a plate never waits past one) apply to it. A fold inside a chapter is set as a textbook box, a
-     tinted panel beside the running text (`.bx`); a fold in the appendix is a plain section of the appendix.
-     Print keeps its folds: it reads `printCopy`, cloned above before any of this. */
-  var FOLDNAME = { more12: 'more peptides: the rest of the vial drawer' };   /* "render more" is a button's word */
-  [].slice.call(src.querySelectorAll('details')).forEach(function (d) {
-    var s = d.querySelector(':scope > summary');
-    var div = document.createElement('div');
-    div.className = 'unfold ' + (d.closest('#appendix') ? 'appx' : 'boxed');
-    if (d.id) div.id = d.id;
-    if (s) {
-      var h = document.createElement('h3');
-      h.className = 'foldhead';
-      h.innerHTML = FOLDNAME[d.id] || s.innerHTML;
-      div.appendChild(h);
-      s.remove();
-    }
-    while (d.firstChild) div.appendChild(d.firstChild);
-    d.parentNode.replaceChild(div, d);
-  });
-  /* A CARD LIST IN A FOLD (the vial drawer, 15 peptides). On the scroll page it is one `.linked` block whose
-     chip row lights the cards of one site of action on hover. The paginator took that block for a drawing and
-     broke it into one-card clones, which left a blank page at 1920, and the lighting stopped working on every
-     card it moved out. In the book each card is its own row, and its site of action is printed under its
-     name, where a reader sees it without hovering; the chip row goes, since nothing is left for it to light. */
-  [].forEach.call(src.querySelectorAll('.unfold > .linked'), function (lk) {
-    var cards = lk.querySelector(':scope > .cards');
-    if (!cards) return;
-    var site = {};
-    [].forEach.call(lk.querySelectorAll('.key[data-k]'), function (k) { site[k.dataset.k] = k.textContent.trim(); });
-    var at = lk;
-    [].slice.call(cards.children).forEach(function (c) {
-      var h = c.querySelector('h4');
-      if (h && site[c.dataset.k]) {
-        var t = document.createElement('span');
-        t.className = 'site';
-        t.textContent = site[c.dataset.k];
-        h.appendChild(t);
-      }
-      var one = document.createElement('div');
-      one.className = 'cards one';
-      one.appendChild(c);
-      at.parentNode.insertBefore(one, at.nextSibling);
-      at = one;
-    });
-    lk.remove();
-  });
-  /* the box's own blocks wear it, so a box the page break cuts still reads as one box on both pages */
-  [].forEach.call(src.querySelectorAll('.unfold.boxed'), function (u) {
-    var kids = [].filter.call(u.children, function (k) { return k.nodeType === 1; });
-    kids.forEach(function (k, i) {
-      k.classList.add('bx');
-      if (i === 0) k.classList.add('bx0');
-      if (i === kids.length - 1) k.classList.add('bx1');
-    });
-  });
-  /* A chapter's kicker row is a toggle on the scroll page (`button.fold`, chevron and all), which folds the
-     whole chapter shut. In a book that is a drop-down that would collapse a chapter mid-book, so its number
-     moves onto the chapter title as the small figure a textbook prints over it, and the row goes. */
-  [].forEach.call(src.querySelectorAll('section.ch'), function (sec) {
-    var btn = sec.querySelector('.k > button.fold');
-    if (!btn) return;
-    var num = btn.querySelector('b');
-    var h2 = sec.querySelector('h2');
-    if (h2 && num) {
-      var n = document.createElement('span');
-      n.className = 'chnum';
-      n.textContent = num.textContent;
-      h2.insertBefore(n, h2.firstChild);
-    }
-    btn.parentNode.remove();
-  });
+  /* NO DROP-DOWNS IN A BOOK. The scroll page's folds and chapter toggles are written out of the book's HTML at
+     build time (`scripts/book.py`: unfold, card_rows, unkick), so the file a reader is served has none, whether
+     or not this script runs. What arrives here is `div.unfold` blocks, which `collect()` walks into. */
 
   /* ---- the blocks, in reading order ---------------------------------- */
   var chapters = [];
@@ -5114,7 +5030,6 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     var rb = document.createRange();
     rb.setStart(pts[best][0], pts[best][1]); rb.setEndAfter(block.lastChild || block);
     tail.appendChild(rb.cloneContents());
-    if (head.tagName === 'DETAILS' || tail.tagName === 'DETAILS') return null;
     /* A numbered list cut across pages restarted at 1 on the second, with an empty first item where the cut
        fell on an item's end (the reference list read "1." then "2. Urva…" on its last page). The tail starts
        at the head's count; an item cut in two is numbered once, on the page it starts on. */
@@ -6064,15 +5979,6 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       go(ch in chapSpread ? chapSpread[ch] : 0, false, false);
     }, 180);
   });
-
-  /* opening a fold makes the book longer: re-cut from the fold's own chapter */
-  document.addEventListener('toggle', function (e) {
-    if (!e.target || e.target.tagName !== 'DETAILS') return;
-    var s = e.target.closest('.spread');
-    var ch = s && s.dataset.ch;
-    clearTimeout(rt);
-    rt = setTimeout(function () { paginate(); go(ch in chapSpread ? chapSpread[ch] : index, false, false); }, 30);
-  }, true);
 
   /* the measuring harness reads this from --dump-dom once the fonts are in and the cut has settled */
   function probe() {
