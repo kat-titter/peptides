@@ -490,7 +490,7 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
   .pgbody { flex: 1 1 auto; min-height: 0; overflow: hidden; }
     .pgbody.tall { overflow-y: auto; overscroll-behavior-y: contain; }
   .pgbody.tall > .pgin::before {
-    content: "scroll the drawing \2193"; position: sticky; top: 0; z-index: 2; display: block;
+    content: "scroll this page \2193"; position: sticky; top: 0; z-index: 2; display: block;
     margin: 0 0 6px; padding: 2px 0; background: var(--paper);
     font: 400 12px/1.4 'Geist Mono', ui-monospace, monospace; color: var(--mute);
   }
@@ -670,9 +670,17 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
     .undercols { display: block; }
     .spread > .pg:first-child { padding-right: var(--mx); }
     .spread > .pg + .pg { padding-left: var(--mx); }
-        .pg .fig .scroll { overflow-x: auto; overflow-y: hidden; }
-    .pg .fig .scroll > svg { width: auto; min-width: 0; max-width: none; height: auto; }
+        .pg .fig .scroll { overflow-x: auto; overflow-y: hidden; display: flex; flex-direction: column; }
+    .pg .fig .scroll > svg, .pg .fig .scroll > .struct > svg {
+      width: var(--phw, var(--vbw, 880px)); min-width: var(--phw, var(--vbw, 880px)); max-width: none;
+      height: auto; max-height: none !important; margin-left: 0; }
+        .pg .fig .scroll:has(> svg)::after, .pg .fig .scroll:has(> .struct > svg)::after {
+      content: "swipe the drawing \2192"; position: sticky; left: 0; align-self: flex-start; order: -1;
+      margin: 0 0 6px; font: 400 calc(var(--bk, 18px) * 0.72)/1.4 'Geist Mono', ui-monospace, monospace;
+      color: var(--muted); }
     .ticks .tick { font-size: 10px; }
+        .pgbody.tall { overscroll-behavior-y: auto; }
+        .pgin.figslot { flex-direction: column; align-items: stretch; }
   }
 }
 
@@ -4995,6 +5003,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     return Math.min(FIG_MIN, Math.max(260, w * 11 / 14));
   }
   function drawing(b) {
+    /* a figure's continuation that holds no drawing is its key and caption: text, which flows with what
+       follows (2026-11-29: on a phone each shed key and caption took a page of its own, 19 to 22% full) */
+    if (b.classList && b.classList.contains('cont') && b.classList.contains('fig') && !b.querySelector('svg')) return false;
     return !!(b.classList && (b.classList.contains('fig') || b.classList.contains('linked'))) ||
            !!(b.querySelector && b.querySelector('.scroll'));
   }
@@ -5013,7 +5024,57 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     }
     return pts;
   }
+  /* ROW CUT (2026-11-29). A block that is one wrapper chain around many rows (div.addrs > dl > div, or
+     .scroll > table > tbody > tr) is cut between rows: the chain is cloned for each part and the rows are
+     cloned into it, as cut() clones a Range, so the source block stays whole for restore(). Only a block alone
+     on its page and still too tall gets here; before, the last resort scaled it to fit (0.33 and 0.54 on a
+     phone, its text painted at 4 and 6.5 px). Returns [head, tail] with the head already in the page. */
+  function rowCut(block, body) {
+    var chain = [block], n = block;
+    while (n.children.length === 1 && n.tagName.toLowerCase() !== 'svg') { n = n.children[0]; chain.push(n); }
+    /* a table is cut between its body rows and its header is repeated on every page it runs on, the way a
+       book continues a table: cutting thead from tbody made two tables whose columns no longer lined up */
+    var tbl = n.tagName === 'TABLE' && n.tBodies.length === 1 ? n : null;
+    var rows = [].slice.call(tbl ? tbl.tBodies[0].rows : n.children);
+    if (rows.length < 2 || n.tagName.toLowerCase() === 'svg' || n.querySelector(':scope > svg')) return null;
+    function shell() {
+      var outer = null, inner = null;
+      chain.forEach(function (c) {
+        var k = c.cloneNode(false);
+        if (inner) inner.appendChild(k); else outer = k;
+        inner = k;
+      });
+      if (tbl) {
+        if (tbl.tHead) inner.appendChild(tbl.tHead.cloneNode(true));
+        var tb = tbl.tBodies[0].cloneNode(false);
+        inner.appendChild(tb);
+        inner = tb;
+      }
+      outer.__origin = block.__origin || block;
+      return [outer, inner];
+    }
+    var h = shell();
+    body.replaceChild(h[0], block);
+    var i = 0, painted = 0;
+    for (; i < rows.length; i++) {
+      var r = rows[i].cloneNode(true);
+      h[1].appendChild(r);
+      if (!fits(body)) { h[1].removeChild(r); break; }
+      if (r.getBoundingClientRect().height > 1) painted++;
+    }
+    /* a head of empty rows (the matrix's hidden placeholder row) is a header with a gap under it, not a cut */
+    if (!painted || i === rows.length) { body.replaceChild(block, h[0]); return null; }
+    var t = shell();
+    t[0].classList.add('cont');
+    t[0].removeAttribute('id');
+    for (var j = i; j < rows.length; j++) t[1].appendChild(rows[j].cloneNode(true));
+    h[0].dataset.rowcut = '1';
+    return [h[0], t[0]];
+  }
+
   function cut(block, body, slack, hardLimit) {
+    /* a heading is never cut: chapter 03's title printed as two h2s, one under the other (2026-11-29) */
+    if (/^H[1-6]$/.test(block.tagName)) return null;
     /* a grid of cards cut by a Range leaves one cell's first lines alone on the page and the rest of the row
        blank beside it ("why does a peptide make a good drug?", 1440): a grid moves whole, or is unwrapped
        into its cards when it is taller than a page */
@@ -5072,8 +5133,40 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     return [head, tail];
   }
 
+  /* PHONE WIDTH (2026-11-29). A phone page is about 330 px wide and the drawings are authored 750 to 910 units
+     wide with 12 to 14 unit labels, so a drawing fitted to the page paints its labels at 3 to 5 px (789 labels
+     under 11 px at 375). No page shape fixes that: the drawing has to be wider than the page and scroll sideways
+     in its own box, as the flow page always did. Each drawing gets the narrowest width that keeps its smallest
+     label at 12 px painted (never wider than authored), written as --phw for book.css. It is measured from the
+     drawing's own transforms, so it holds at any rendered width: a label's size relative to its outer svg's
+     user units is what the authored width paints. */
+  var PHONE_LABEL = 12;
+  function phoneWidths() {
+    var phone = window.innerWidth <= PHONE;
+    [].forEach.call(document.querySelectorAll('.scroll > svg, .scroll > .struct > svg'), function (svg) {
+      if (!phone) { svg.style.removeProperty('--phw'); return; }
+      if (svg.style.getPropertyValue('--phw')) return;          /* labels do not change with the reader's size */
+      var vb = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(parseFloat);
+      var outer = svg.getScreenCTM();
+      if (!(vb[2] > 0) || !outer) return;
+      var base = Math.sqrt(Math.abs(outer.a * outer.d - outer.b * outer.c));
+      if (!base) return;
+      var min = Infinity;
+      [].forEach.call(svg.querySelectorAll('text'), function (t) {
+        if (!(t.textContent || '').trim()) return;
+        var m = t.getScreenCTM();
+        if (!m) return;
+        var u = parseFloat(getComputedStyle(t).fontSize) * Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) / base;
+        if (u > 0 && u < min) min = u;
+      });
+      var f = min === Infinity ? 1 : Math.min(1, PHONE_LABEL / min);
+      svg.style.setProperty('--phw', Math.ceil(vb[2] * f) + 'px');
+    });
+  }
+
   function paginate() {
     restore();
+    phoneWidths();
     spreads = []; chapSpread = {};
     var probe = makeSpread(false), pw = bodies(probe)[0].clientWidth;
     spreads.pop(); probe.remove();
@@ -5208,10 +5301,19 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             /* alone on an empty page and still too tall */
             if (drawing(b)) {
               var tail = shed(b, body());
-              if (tail) { queue.unshift(tail); advance(false); continue; }
+              /* shedding the key and caption does not always bring the block under the page: a table's own
+                 rows can still overrun it, and they are cut below (the ranked matrix on a phone) */
+              if (tail) { queue.unshift(tail); if (fits(body()) || !b.querySelector('table, dl')) { advance(false); continue; } }
               if (wide && fits(body())) { openUnder(body()); continue; }
               if (fits(body())) { advance(false); continue; }
               /* nothing left to shed: cut its text like any other block */
+            }
+            /* a list or table too tall for any page (on a phone, the cell map's key list and the ranked
+               matrix) is cut between its rows, the way a book runs a long table on. Before the Range cut,
+               which cuts a table through a row and leaves an empty one at the head of the next page. */
+            if (b.querySelector && b.querySelector('table, dl')) {
+              var rows = rowCut(b, body());
+              if (rows) { queue.unshift(rows[1]); advance(false); continue; }
             }
             {
               /* a Range measures ink, not the block's own bottom margin: ask for the cut with that slack
@@ -5416,12 +5518,36 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           var blk = nxt.firstElementChild;
           if (!blk || (blk.classList && blk.classList.contains('fig')) || blk.querySelector('svg')) break;
           if (blk.dataset && blk.dataset.newpage !== undefined) break;
+          /* the next piece of the same table joins the piece already on this page, row by row, rather than
+             sitting under it as a second table with its own header */
+          var prevT = a.lastElementChild, pb = prevT && prevT.querySelector('tbody'), nb = blk.querySelector('tbody');
+          if (pb && nb && prevT.__origin && prevT.__origin === blk.__origin) {
+            var took = 0;
+            while (nb.rows.length) {
+              var row = nb.rows[0];
+              pb.appendChild(row);
+              if (!fits(a)) { nb.insertBefore(row, nb.firstChild); break; }
+              took++;
+            }
+            if (!nb.rows.length) { nxt.removeChild(blk); moved++; continue; }
+            if (took) moved++;
+            break;
+          }
           a.appendChild(blk);
           /* a whole block that was all its page held would leave that page blank in the middle of the book (1920,
              once footnotes took their room): it stays where it is */
           if (fits(a) && !nxt.children.length) { nxt.appendChild(blk); notes(pgA); break; }
           if (fits(a)) { moved++; continue; }
           var slack = parseFloat(getComputedStyle(blk).marginBottom) || 0, parts = null;
+          /* a table or list is pulled up by whole rows: a Range cut through a table left an empty row at the
+             head of the next page, or a header with no rows at the foot of this one (the matrix on a phone) */
+          if (blk.querySelector('table, dl')) {
+            parts = rowCut(blk, a);
+            if (parts) { nxt.insertBefore(parts[1], nxt.firstChild); moved++; break; }
+            a.removeChild(blk);
+            nxt.insertBefore(blk, nxt.firstChild);
+            break;
+          }
           for (var t = 0; t < 3 && !parts; t++) {
             parts = cut(blk, a, slack);
             if (parts) {
@@ -5579,7 +5705,17 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           if (px > 0) lim = Math.max(lim, Math.min(1, 11 / px));
         });
       });
-      if (f < lim && k.querySelector('svg')) {
+      /* The same floor for HTML text (2026-11-29). Only pages with a drawing kept it, so on a phone the cell
+         map's key list (2,067 px tall) was scaled to 0.33 and painted at 4 px, and a ranked-matrix page at 0.54
+         painted at 6.5 px. Text that would paint under 11 px keeps its size and the page scrolls inside itself. */
+      var tw = document.createTreeWalker(k, NodeFilter.SHOW_TEXT), hasText = false;
+      while (tw.nextNode()) {
+        var tn = tw.currentNode, pe = tn.parentElement;
+        if (!pe || pe.closest('svg') || !(tn.textContent || '').trim()) continue;
+        var hp = parseFloat(getComputedStyle(pe).fontSize);
+        if (hp > 0) { lim = Math.max(lim, Math.min(1, 11 / hp)); hasText = true; }
+      }
+      if (f < lim && (k.querySelector('svg') || hasText)) {
         bd.classList.add('tall');
         k.style.transform = ''; k.style.marginBottom = '';
         return;
@@ -5591,6 +5727,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         var left = k.getBoundingClientRect().height - (bd.clientHeight - 3);
         if (left <= 0) break;
         f *= (bd.clientHeight - 3) / (bd.clientHeight - 3 + left + 1);
+        /* the re-measure can take it under the floor the first estimate cleared (a phone page at 0.906 painted
+           its 12 px citation numbers at 10.9): the page scrolls instead */
+        if (f < lim) { k.style.transform = ''; k.style.marginBottom = ''; bd.classList.add('tall'); return; }
       }
       forced.push({ch: bd.closest('.spread').dataset.ch || '', scale: +f.toFixed(3),
                    tag: [].map.call(k.children, function (c) { return c.tagName + '.' + (c.className || '').split(' ')[0]; }).join(' ')});
