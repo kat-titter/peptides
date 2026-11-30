@@ -498,7 +498,7 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
   .pgin > :last-child { margin-bottom: 0 !important; }
 
     @media (min-width: 821px) {
-        :root { --bk: 13.5px; --marg: calc(var(--bk) * 6.2); --mgap: calc(var(--bk) * 0.7); }
+        :root { --bk: 13.5px; }
     html[data-size="s"]  { --bk: 12px; }
     html[data-size="l"]  { --bk: 15.5px; }
 
@@ -524,22 +524,7 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
     .spread > .pg { max-width: 960px; border-radius: var(--sheet); box-shadow: -1px 0 0 0 var(--plate-hair), 1px 0 0 0 var(--plate-hair); }
   }
 
-    @media (min-width: 1100px) {
-    .pg .pgin { position: relative; padding-right: calc(var(--marg) + var(--mgap)); }
-    .pg .pgin.figslot { padding-right: 0; }
-    .pg .pgin > .fig, .pg .pgin > table, .pg .pgin > .scroll, .pg .pgin > .linked,
-    .pg .pgin > .cards, .pg .pgin > .addrs {
-      margin-right: calc(-1 * (var(--marg) + var(--mgap)));
-    }
-    .snote {
-      position: absolute; right: 0; width: var(--marg);
-      font: 400 calc(var(--bk) * 0.78)/1.3 'Geist Mono', ui-monospace, monospace;
-      color: var(--mute); text-align: left;
-    }
-    .snote b { color: var(--ink); font-weight: 500; }
-    .snote span { display: block; margin-bottom: calc(var(--bk) * 0.3); overflow-wrap: break-word; hyphens: auto; }
-  }
-
+  
     .pg .read, .pg .wrap { max-width: none; margin: 0; padding: 0; }
   .pg p, .pg h2, .pg h3, .pg figure, .pg table, .pg details, .pg ol, .pg ul, .pg dl { max-width: none; }
   .pg h2 { margin-top: 0; }
@@ -705,6 +690,33 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
 @media screen {
   .pgin.figslot.solo { min-height: 100%; }
 }
+
+.pgfn { flex: none; margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--hair); margin-bottom: 6px;
+        font: 400 11.5px/1.36 var(--sans); color: var(--muted); }
+.pgfn[hidden] { display: none; }
+.pgfn.two ol { columns: 2; column-gap: 28px; }
+.pgfn li { break-inside: avoid; }
+.pgfn ol { list-style: none; margin: 0; padding: 0; }
+.pgfn li { margin: 0 0 2px; padding-left: 3.4ch; text-indent: -3.4ch; text-wrap: pretty; overflow-wrap: anywhere; }
+.pgfn .fn-n { display: inline-block; min-width: 3.4ch; text-indent: 0; color: var(--ink); font-weight: 500;
+              text-decoration: none; font-variant-numeric: tabular-nums; }
+.pgfn .fn-src { color: var(--ink); }
+.pgfn .fn-link { color: var(--muted); white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px;
+                 text-underline-offset: 2px; }
+@media (min-width: 821px) { .pgfn { font-size: calc(var(--bk) * 0.8); } }
+.fncard { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 50; padding: 12px 14px 8px;
+          background: var(--paper); border: 1px solid var(--hair); border-radius: 10px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.18); font: 400 15px/1.45 var(--sans); color: var(--muted); }
+.fncard[hidden] { display: none; }
+.fncard ol { list-style: none; margin: 0; padding: 0; }
+.fncard .fn-n { color: var(--ink); font-weight: 500; text-decoration: none; margin-right: 4px; }
+.fncard .fn-src { color: var(--ink); }
+.fncard .fn-link { color: var(--muted); white-space: nowrap; }
+.fncard p { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 0;
+            font: 400 13px/1.3 var(--mono); }
+.fncard .fn-list { color: var(--muted); }
+.fncard .fn-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--ink); font-size: 22px; }
+@media print { .pgfn, .fncard { display: none; } }
 </style>
 </head>
 <body class="book">
@@ -4696,7 +4708,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   printCopy.className = 'srcprint';
   document.body.appendChild(printCopy);
 
-  /* THE MARGIN'S CONTENT: every reference, as the short form a margin note wants — first author and year.
+  /* THE SHORT FORM of every reference, first author and year, which a footnote opens with.
      Read from the pristine clone, which holds the whole list whatever the cut has done to the pages. */
   var SOURCE = {};
   [].forEach.call(printCopy.querySelectorAll('li[id^="r"]'), function (li) {
@@ -4707,7 +4719,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     var year = ym ? ym[1] : '';
     var who = (ym ? t.slice(0, ym.index) : t.split('.')[0]).trim();
     /* A person's entry reads "Surname AB, Surname CD"; an organisation's reads "US Food and Drug
-       Administration" or "Eli Lilly and Company", and taking its first word gave margin notes that said
+       Administration" or "Eli Lilly and Company", and taking its first word gave notes that said
        "Eli et al." and "University". Initials after a surname are what tells them apart. */
     var personal = /[A-Z][a-z\u00C0-\u024F'-]+\s+[A-Z]{1,3}\b/.test(who);
     if (personal) {
@@ -4718,7 +4730,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       /* A long organisation goes to its initials, which is how it is known anyway: "National Center for
          Biotechnology Information" to NCBI, "US Food and Drug Administration" to USFDA. A short one keeps
          its words, so "Eli Lilly and Company" does not become ELC. Cutting at a character count instead
-         left margin notes reading "US Food and Drug" and "University of Southern". */
+         left notes reading "US Food and Drug" and "University of Southern". */
       var words = who.split(/\s+/).filter(Boolean);
       var real = words.filter(function (x) { return !/^(and|of|for|the|a|in)$/i.test(x); });
       SOURCE[n] = (who.length > 30 && real.length >= 3
@@ -4726,6 +4738,105 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         : words.join(' ')) + (year ? ' ' + year : '');
     }
   });
+
+  /* FOOTNOTES (2026-11-29). Each page sets the sources cited on it at its own foot: the marker, a short
+     reference (first author, year, journal), the clause of the entry's verbatim supporting quote that best
+     matches the citing sentence, and a link to the publication. Read from the pristine clone, like SOURCE.
+     The reference list at the back stays whole; each footnote's number links to its entry there. */
+  var REF = {}, FN_MAX = 0.33;
+  [].forEach.call(printCopy.querySelectorAll('li[id^="r"]'), function (li) {
+    var n = li.id.slice(1);
+    if (!/^\d+$/.test(n)) return;
+    var t = (li.textContent || '').replace(/\s+/g, ' ').trim();
+    var a = li.querySelector('a[href^="http"]'), it = li.querySelector('i');
+    var quotes = [], qm, qre = /“([^”]+)”/g;
+    while ((qm = qre.exec(t))) quotes.push(qm[1].trim());
+    /* the title is what an entry without a quote rests on: the text after "(year). " up to its full stop */
+    var tm = t.match(/\(\d{4}[a-z]?\)\.\s*(.+?)\.(\s|$)/);
+    var href = a ? a.getAttribute('href') : '';
+    var host = /doi\.org/.test(href) ? 'doi' : (a ? (a.textContent || '').trim().split('/')[0] : '');
+    REF[n] = {short: SOURCE[n] || '', journal: it ? (it.textContent || '').trim() : '', quotes: quotes,
+              title: tm ? tm[1] : '', href: href, host: host};
+  });
+  var STOP = /^(the|a|an|of|and|or|in|on|to|for|by|with|is|are|was|were|be|as|at|that|this|it|its|from|than)$/i;
+  function words(t) {
+    return (t.toLowerCase().match(/[a-z0-9µ%.-]+/g) || []).filter(function (w) { return w.length > 1 && !STOP.test(w); });
+  }
+  /* The clause that backs this claim: of the entry's quotes, and of the clauses inside each, the one sharing
+     the most words with the citing sentence, grown to six words at least and cut at 18. */
+  function clause(n, ctx) {
+    var r = REF[n], want = {}, best = '', score = -1;
+    words(ctx).forEach(function (w) { want[w] = 1; });
+    r.quotes.forEach(function (q) {
+      var parts = q.split(/(?<=[;:])\s+|(?<=\.)\s+(?=[A-Z])|\s+—\s+/);
+      parts.forEach(function (c, i) {
+        if (c.split(/\s+/).length < 6) c = (parts[i - 1] ? parts[i - 1] + ' ' : '') + c + (parts[i + 1] && !parts[i - 1] ? ' ' + parts[i + 1] : '');
+        var sc = words(c).filter(function (w) { return want[w]; }).length;
+        if (sc > score) { score = sc; best = c; }
+      });
+    });
+    if (!best) return '';
+    var w = best.replace(/[;:,.]+$/, '').split(/\s+/);
+    return w.length > 18 ? w.slice(0, 18).join(' ') + ' …' : w.join(' ');
+  }
+  function citing(a) {                       /* the sentence a marker closes, or its block when it has none */
+    var blk = a.closest('p, li, figcaption, .cap, .fcap, td, dd, blockquote, h3, h4') || a.parentNode;
+    var t = (blk.textContent || '').replace(/\s+/g, ' ');
+    var at = t.indexOf(a.textContent) > -1 ? t.indexOf(a.textContent) : t.length;
+    var s0 = Math.max(0, t.lastIndexOf('. ', at - 2));
+    return t.slice(s0, at);
+  }
+  function footnote(n, ctx, compact) {
+    var r = REF[n];
+    var c = compact ? '' : clause(n, ctx);
+    var fact = compact ? '' : c ? '“' + esc(c) + '”' : esc(r.title);
+    return '<li><a class="fn-n" href="#r' + n + '">' + n + '</a>' +
+      '<span class="fn-src">' + esc(r.short) + (r.journal ? ', <i>' + esc(r.journal) + '</i>' : '') + '.</span> ' +
+      fact + (r.href ? ' <a class="fn-link" href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.host || 'link') + ' ↗</a>' : '') +
+      '</li>';
+  }
+  /* The markers a reader can see on a page. A marker inside a term's hover card is out of sight until the
+     card opens, and the reference list is its own notes. */
+  function marks(pg) {
+    var out = [], seen = {};
+    [].forEach.call(pg.querySelectorAll('.pgbody sup.ref a[href^="#r"]'), function (a) {
+      if (a.closest('.tc, .refs')) return;
+      var n = (a.getAttribute('href') || '').slice(2);
+      if (!REF[n] || seen[n]) return;
+      seen[n] = 1;
+      out.push([n, a]);
+    });
+    return out;
+  }
+  /* Set a page's footnotes from what is on it now. The band sits in the page's flex column under `.pgbody`,
+     so every note it gains takes its height out of the page box the paginator measures: text and notes
+     cannot collide, and a note is never cut. A column under a drawing has a fixed height, so it is resized. */
+  function notes(pg, keep) {     /* keep: how many notes, from the first, carry their quote (all by default) */
+    if (!pg || !pg.querySelector) return;
+    var band = pg.querySelector(':scope > .pgfn');
+    if (!band || window.innerWidth <= PHONE) return;   /* a phone shows a card on the marker instead: PHONE NOTES */
+    var m = marks(pg), key = m.map(function (x) { return x[0]; }).join(',');
+    if (pg.__fnkey === key && keep === undefined) return;
+    pg.__fnkey = key;
+    band.hidden = !m.length;
+    function set(k) {
+      band.innerHTML = m.length ? '<ol>' + m.map(function (x, i) { return footnote(x[0], citing(x[1]), i >= k); }).join('') + '</ol>' : '';
+    }
+    set(keep === undefined ? m.length : keep);
+    /* A sheet wider than two footnote measures sets them in two columns, the way a textbook does. */
+    band.classList.toggle('two', band.clientWidth >= 620);
+    band.classList.remove('compact');
+    /* A drawing or a table that cites a dozen sources would give its page a band taller than its text, and
+       one at 1280 needed more than the page (24 sources under the vial drawer). Past a third of the page the
+       notes drop their quotes and keep the reference and the link; the quotes are in the list at the back. */
+    if (keep !== undefined && keep < m.length) band.classList.add('compact');
+    if (m.length && keep === undefined && band.offsetHeight > FN_MAX * pg.clientHeight) { set(0); band.classList.add('compact'); }
+    var under = pg.querySelector('.undercols');
+    if (under && under.__fig) {
+      var bx = under.parentNode;
+      under.style.height = Math.max(0, bx.clientHeight - under.__fig.getBoundingClientRect().height - 21) + 'px';
+    }
+  }
 
   root.classList.add('book-on');
 
@@ -4861,6 +4972,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       pg.className = 'pg' + (full ? ' figpage' : '');
       /* the running head went into the footer (see FOOTER below): one band, at the foot of every page */
       pg.innerHTML = '<div class="pgbody"><div class="pgin' + (full ? ' figslot' : '') + '"></div></div>' +
+                     '<div class="pgfn" hidden></div>' +
                      '<div class="pgfoot"><span class="pf-n"></span><span class="pf-ch"></span>' +
                      '<span class="pf-x"></span></div>';
       sp.appendChild(pg);
@@ -4874,7 +4986,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   function el(t, cls, html) { var e = document.createElement(t); e.className = cls; e.innerHTML = html; return e; }
 
   function bodies(sp) { return [].slice.call(sp.querySelectorAll('.pgin')); }
-  function cap(p) { return p.parentNode.clientHeight; }
+  function cap(p) { notes(p.closest && p.closest('.pg')); return p.parentNode.clientHeight; }
   /* A paragraph carries inline SVG of its own — the highlighter band under a peptide's name — so "contains an
      svg" is not the test for a drawing. A drawing is a figure or something with the atlas's scroll box in it. */
   function needWidth(b) {
@@ -4890,7 +5002,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     var kids = p.children, last = kids[kids.length - 2];
     return cap(p) - (last ? last.getBoundingClientRect().bottom - p.getBoundingClientRect().top : 0);
   }          /* the page box the content must fit */
-  function fits(p) { return p.scrollHeight <= cap(p) + 1; }
+  function fits(p) { var c = cap(p); return p.scrollHeight <= c + 1; }
 
   /* word-level cut of a block too tall for one page, measured with a Range */
   function points(node) {
@@ -5012,6 +5124,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       var under = document.createElement('div');
       under.className = 'undercols' + (window.innerWidth > DUPLEX ? '' : ' one');
       under.style.height = free + 'px';
+      under.__fig = fig;
       var c1 = document.createElement('div');
       c1.className = 'pgin';
       under.appendChild(c1);
@@ -5304,6 +5417,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           if (!blk || (blk.classList && blk.classList.contains('fig')) || blk.querySelector('svg')) break;
           if (blk.dataset && blk.dataset.newpage !== undefined) break;
           a.appendChild(blk);
+          /* a whole block that was all its page held would leave that page blank in the middle of the book (1920,
+             once footnotes took their room): it stays where it is */
+          if (fits(a) && !nxt.children.length) { nxt.appendChild(blk); notes(pgA); break; }
           if (fits(a)) { moved++; continue; }
           var slack = parseFloat(getComputedStyle(blk).marginBottom) || 0, parts = null;
           for (var t = 0; t < 3 && !parts; t++) {
@@ -5419,6 +5535,19 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     });
     /* last resort: a block neither shedding, cutting nor unwrapping could bring under the page height is scaled
        down to fit, so no page ever overflows its box. Counted in window.__forced and reported, not hidden. */
+    /* every page's notes from what finally sits on it: pull-up and the last recto moved blocks after their
+       pages were measured */
+    [].forEach.call(document.querySelectorAll('.pg'), function (pg) {
+      pg.__fnkey = null; notes(pg);
+      /* A page that went compact while it was being filled may have room left once it is done: the quotes come
+         back, from the first note on, as many as the page still holds. */
+      var band = pg.querySelector(':scope > .pgfn');
+      if (!band || !band.classList.contains('compact')) return;
+      function ok() { return [].every.call(pg.querySelectorAll('.pgin'), function (k) { return k.scrollHeight <= k.parentNode.clientHeight + 1; }); }
+      var total = band.querySelectorAll('li').length;
+      for (var k = total; k > 0; k--) { notes(pg, k); if (ok()) return; }
+      notes(pg, 0);
+    });
     forced = [];
     [].forEach.call(document.querySelectorAll('.pgin'), function (k) {
       var bd = k.parentNode;
@@ -5467,7 +5596,6 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
                    tag: [].map.call(k.children, function (c) { return c.tagName + '.' + (c.className || '').split(' ')[0]; }).join(' ')});
     });
     window.__forced = forced;
-    if (typeof margins === 'function') margins();
 
     /* term cards on a cut paragraph lost their click handler with the clone */
     document.querySelectorAll('.cont .term').forEach(function (t) {
@@ -5709,6 +5837,32 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     if (sp) { e.preventDefault(); go(spreads.indexOf(sp), true); }
   });
 
+  /* PHONE NOTES. At 375 px a page's footnotes took a median 42% of the page and turned 150 pages into 246, so
+     on a phone the same note opens as a card from the foot of the screen when its marker is tapped: the same
+     reference, quote and link, and one line down to the entry in the list. */
+  var card = el('div', 'fncard', '');
+  card.hidden = true;
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-label', 'Source');
+  document.body.appendChild(card);
+  function shut() { card.hidden = true; card.innerHTML = ''; }
+  document.addEventListener('click', function (e) {
+    if (window.innerWidth > PHONE) return;
+    if (e.target.closest && e.target.closest('.fncard .fn-x')) { e.preventDefault(); return shut(); }
+    var a = e.target.closest && e.target.closest('.pg sup.ref a[href^="#r"]');
+    if (!a || a.closest('.refs')) { if (!card.hidden && !(e.target.closest && e.target.closest('.fncard'))) shut(); return; }
+    var n = a.getAttribute('href').slice(2);
+    if (!REF[n]) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    card.innerHTML = '<ol>' + footnote(n, citing(a), false) + '</ol>' +
+      '<p><a class="fn-list" href="#r' + n + '">entry ' + n + ' in the references</a>' +
+      '<button class="fn-x" type="button" aria-label="Close">×</button></p>';
+    card.hidden = false;
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) shut(); });
+  card.addEventListener('click', function (e) { if (e.target.closest('.fn-list')) shut(); });
+
   /* keyboard and screen-reader focus pulls its spread into view */
   document.addEventListener('focusin', function (e) {
     var s = e.target.closest && e.target.closest('.spread');
@@ -5819,96 +5973,6 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   setTimeout(probe, 6000);
 
   /* the measuring harness asks for the page boxes */
-  /* ---- the margin notes ----------------------------------------------------------------------------
-     One note per source cited on the page, placed beside the block that cites it. The notes are absolute
-     inside `.pgin`, so one longer than its paragraph cannot push the page's own text down; where two would
-     sit on top of each other the later one slides down to clear it, and anything that would fall off the
-     foot of the page is dropped rather than painted over the folio. */
-  function margins() {
-    [].forEach.call(document.querySelectorAll('.snote'), function (n) { n.remove(); });
-    if (window.innerWidth <= PHONE) return 0;
-    var made = 0;
-    [].forEach.call(document.querySelectorAll('.pgin'), function (box) {
-      if (box.classList.contains('figslot')) return;
-      if (box.querySelector('.refs')) return;        /* the reference list is its own margin */
-      var cap = box.parentNode.clientHeight, bottom = 0, seen = {};
-      [].forEach.call(box.children, function (blk) {
-        /* A drawing, a table or a card grid spans the margin, so a note beside it would print on top of it:
-           Figure 7's "share of company sales" had "Eli Lilly and Company 2026" lying across it. Those blocks
-           carry their sources in their own caption already. */
-        if (blk.matches && blk.matches('.fig, table, .scroll, .linked, .cards, .addrs')) return;
-        /* a shut fold shows a line of text and hides twenty: its sources belong with the text, not stacked
-           in the margin beside a closed summary */
-        if (blk.tagName === 'DETAILS' && !blk.open) return;
-        var lines = [];
-        /* Clayden's margin note proper: the word, and what it means, beside the sentence that uses it */
-        [].forEach.call(blk.querySelectorAll('.term'), function (t) {
-          var card = t.querySelector('.tc');
-          if (!card) return;
-          var word = '';
-          [].forEach.call(t.childNodes, function (k) { if (k.nodeType === 3) word += k.nodeValue; });
-          word = word.trim();
-          var gloss = (card.textContent || '').replace(/\s+/g, ' ').trim();
-          if (!word || !gloss || seen['t' + word]) return;
-          seen['t' + word] = 1;
-          lines.push('<span><b>' + esc(word) + '</b> ' + esc(gloss) + '</span>');
-        });
-        /* and the sources, so a claim shows what it rests on without a card being opened */
-        [].forEach.call(blk.querySelectorAll('sup.ref a[href^="#r"]'), function (a) {
-          var n = (a.getAttribute('href') || '').replace('#r', '');
-          if (!SOURCE[n] || seen['r' + n]) return;
-          seen['r' + n] = 1;
-          lines.push('<span><b>' + n + '</b> ' + esc(SOURCE[n]) + '</span>');
-        });
-        if (!lines.length) return;
-        var note = document.createElement('aside');
-        note.className = 'snote';
-        note.setAttribute('aria-hidden', 'true');   /* the term card and the reference list already say this */
-        note.innerHTML = lines.join('');
-        box.appendChild(note);
-        var top = Math.max(blk.offsetTop, bottom);
-        note.style.top = top + 'px';
-        /* A note must clear every block that spans the margin, not just the next one: a continuation figure
-           sits at the head of the page with the text beside it, so the first free band starts below it.
-           Lines are dropped from the end until the note fits its band; the first line, the one beside the
-           sentence, is the one worth keeping. */
-        var limit = cap;
-        [].forEach.call(box.children, function (o) {
-          if (!o.matches || !o.matches('.fig, table, .scroll, .linked, .cards, .addrs')) return;
-          var a = o.offsetTop, z = a + o.offsetHeight;
-          if (z > top && a <= top) top = z + 6;          /* it starts inside this block: go below it */
-          else if (a > top) limit = Math.min(limit, a - 4);
-        });
-        while (note.children.length > 1 && top + note.getBoundingClientRect().height > limit) {
-          note.removeChild(note.lastElementChild);
-        }
-        var h = note.getBoundingClientRect().height;
-        if (top + h > limit) { note.remove(); return; }
-        bottom = top + h + 8;
-        made++;
-      });
-    });
-    /* Last word, in painted coordinates rather than offsets: a note that still lies across a drawing — one
-       in a column under a figure, say, whose offsets are measured against a different box — loses lines
-       until it clears, and goes if it cannot. Nothing in the margin may sit on the page's own ink. */
-    [].forEach.call(document.querySelectorAll('.pgbody'), function (page) {
-      var wide = [].slice.call(page.querySelectorAll('.fig, table, .scroll, .linked, .cards, .addrs'))
-                   .map(function (o) { return o.getBoundingClientRect(); });
-      [].forEach.call(page.querySelectorAll('.snote'), function (n) {
-        function hits() {
-          var a = n.getBoundingClientRect();
-          return wide.some(function (r) {
-            return !(a.right <= r.left || a.left >= r.right || a.bottom <= r.top || a.top >= r.bottom);
-          });
-        }
-        while (hits() && n.children.length > 1) n.removeChild(n.lastElementChild);
-        if (hits()) { n.remove(); made--; }
-      });
-    });
-    window.__snotes = made;
-    return made;
-  }
-
   function esc(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
