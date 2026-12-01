@@ -497,6 +497,7 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
     margin: 0 0 6px; padding: 2px 0; background: var(--paper);
     font: 400 12px/1.4 'Geist Mono', ui-monospace, monospace; color: var(--mute);
   }
+    .pgin { display: flow-root; }
   .pgin > :first-child { margin-top: 0 !important; }
   .pgin > :last-child { margin-bottom: 0 !important; }
 
@@ -522,7 +523,9 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
     .pgfoot { font-size: calc(var(--bk) * 0.78); }
   }
 
-    @media (min-width: 821px) and (max-width: 1499px) {
+    .spread.solo { justify-content: center; }
+  .spread.solo > .pg { max-width: 960px; border-radius: var(--sheet); box-shadow: -1px 0 0 0 var(--plate-hair), 1px 0 0 0 var(--plate-hair); }
+  @media (min-width: 821px) and (max-width: 1200px) {
     .spread { justify-content: center; }
     .spread > .pg { max-width: 960px; border-radius: var(--sheet); box-shadow: -1px 0 0 0 var(--plate-hair), 1px 0 0 0 var(--plate-hair); }
   }
@@ -562,10 +565,23 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
   .spread.figspread .pg.figpage .pgin { width: 100%; }
   .spread.figspread .pg.figpage .pgbody { display: block; }
   .pgin.figslot { display: flex; align-items: center; }
+    .sidewrap { display: flex; flex-flow: row nowrap; align-items: stretch; gap: calc(var(--gut) * 2); height: 100%; }
+  .sidewrap > .sidecol { flex: 1 1 0; min-width: 0; }
+  .sidewrap > .figcol { flex: 0 0 auto; min-width: 0; display: flex; flex-flow: column nowrap; }
+  .sidewrap > .figcol > .figslot { width: 100%; flex: none; }
+  .sidewrap > .figcol > .undercols.flexu { flex: 1 1 0; min-height: 0; }
   .undercols { display: flex; flex-flow: row nowrap; gap: calc(var(--gut) * 2); margin-top: 21px; }
   .undercols > .pgin { flex: 1 1 0; min-width: 0; }
   .undercols.one > .pgin { flex: 1 1 100%; }
   .spread.figspread .pg.figpage .fig { width: 100%; }
+    .fig.plate { display: flex; flex-flow: row wrap; align-items: flex-start; justify-content: center;
+               column-gap: var(--gut); row-gap: 14px; }
+  .fig.plate > .figtitle { flex: 1 1 100%; }
+  .fig.plate > .scroll { min-width: 0; margin: 0; }
+  .fig.plate > :not(.scroll):not(.legend):not(.figtitle) { flex: 1 1 320px; min-width: 0; }
+    .fig.plate > .legend { flex: 1 1 240px; min-width: 240px; column-width: 380px; column-gap: 28px; }
+  .fig.plate > .legend > * { break-inside: avoid; }
+  .fig.plate > .legend > figcaption { max-width: none; margin-top: 0; break-inside: auto; }
 
     .pg .refs, .pg .refs li { font-size: calc(var(--bk) * 0.95); line-height: 1.5; }
   .pg .refs li { margin-bottom: calc(var(--bk) * 0.5); }
@@ -590,9 +606,25 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
   .pg .btoc .n { font: 400 13px/1.5 'Geist Mono', ui-monospace, monospace; color: var(--muted); }
   .pg .byl { display: flex; flex-wrap: wrap; gap: 8px 21px; margin-top: 13px; }
   .pg .covhead h1 { margin-bottom: 0; }
-    .pg .covhead #hook { margin: 21px 0 0; max-width: 100%; }
+    .pg .covhead #hook { margin: 14px 0 0; max-width: 100%; }
+  .pg #hook.covfig { padding-top: 16px; padding-bottom: 14px; }
   .pg .covhead #hook svg { width: 100%; height: auto; max-width: var(--vbw, none); }
   .pg .covhead #hook + p, .pg .covhead #hook p { margin: 8px 0 0; }
+    .pg #hook.covfig { display: grid; grid-template-columns: minmax(0, 532px) minmax(220px, 1fr);
+    column-gap: calc(var(--gut) * 1.5); align-items: start; }
+  .pg #hook.covfig > a { grid-column: 1; grid-row: 1; }
+  .pg #hook.covfig > p { grid-column: 1; grid-row: 2; }
+  .pg #hook.covfig > .covfacts { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .pg #hook.covfig > .covfacts { display: block; columns: auto; grid-template-columns: none; }
+  .covfacts > div { display: block; margin: 0 0 12px; }
+  .covfacts > div:last-child { margin-bottom: 0; }
+  .covfacts dt { font: 500 12px/1.4 'Geist Mono', ui-monospace, monospace; color: var(--muted);
+    text-transform: lowercase; margin: 0 0 2px; }
+  .covfacts dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--body); }
+  @media (max-width: 820px) {
+    .pg #hook.covfig { grid-template-columns: minmax(0, 1fr); }
+    .pg #hook.covfig > .covfacts { grid-column: 1; grid-row: 3; margin-top: 14px; }
+  }
 
     .turn {
     position: absolute; top: 0; bottom: 0; width: var(--mx); z-index: 3;
@@ -763,14 +795,15 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
 </svg>
 <div id="stage" class="stage" tabindex="-1"><div id="pages" class="pages" role="region" aria-label="The atlas, as a book"></div></div>
 <div class="rail" role="group" aria-label="Jump to a chapter"><div class="railbar"><div id="railfill" class="railfill"></div></div><div class="ticks"><button class="tick" data-ch="intro" aria-label="Chapter 00, Frontier biotech in first-class mail"><span>00</span></button><button class="tick" data-ch="map" aria-label="Chapter 01, Each peptide’s effect begins at its own address in the cell"><span>01</span></button><button class="tick" data-ch="glp1" aria-label="Chapter 02, GLP-1 drugs worked in people, and the money followed"><span>02</span></button><button class="tick" data-ch="motsc" aria-label="Chapter 03, Mitochondria write a hormone, MOTS-c; only a copy reached a human trial"><span>03</span></button><button class="tick" data-ch="bpc157" aria-label="Chapter 04, BPC-157 is a stomach-protein fragment tested almost only in rats"><span>04</span></button><button class="tick" data-ch="doors" aria-label="Chapter 05, On the skin or up the nose, a peptide is read only where it lands"><span>05</span></button><button class="tick" data-ch="matrix" aria-label="Chapter 06, The best-proven peptides all had an owner who paid for trials"><span>06</span></button><button class="tick" data-ch="supply" aria-label="Chapter 07, Made in days, a peptide chain leaves the factory in different envelopes"><span>07</span></button><button class="tick" data-ch="evidence" aria-label="Chapter 08, Most claims here hold in a rat, in one lab, for a molecule, not a vial"><span>08</span></button><button class="tick" data-ch="appendix" aria-label="Chapter A, Appendix"><span>A</span></button><button class="tick" data-ch="refs" aria-label="Chapter R, References"><span>R</span></button></div><div class="sizer" role="group" aria-label="Text size"><button type="button" data-size="s" aria-pressed="false">A</button><button type="button" data-size="m" aria-pressed="true">A</button><button type="button" data-size="l" aria-pressed="false">A</button></div><output id="folio" class="folio k" aria-live="polite"></output></div>
-<div id="src" class="src"><div class="cover" data-cover><div class="covhead"><p class="k kick">Peptide atlas</p><h1>Peptides:<br>postage paid, proof&nbsp;pending</h1><p class="k byl" style="justify-content:flex-start;gap:8px 32px"><span>Katherine Titterton, Macrofluidics</span><a href="https://macrofluidic.me">macrofluidic.me</a><span>2026-11-05</span></p><figure id="hook">
+<div id="src" class="src"><div class="cover" data-cover><div class="covhead"><p class="k kick">Peptide atlas</p><h1>Peptides:<br>postage paid, proof&nbsp;pending</h1><p class="k byl" style="justify-content:flex-start;gap:8px 32px"><span>Katherine Titterton, Macrofluidics</span><a href="https://macrofluidic.me">macrofluidic.me</a><span>2026-11-05</span></p><figure id="hook" class="covfig">
  <a href="#bpc157" aria-label="BPC-157, 15 amino acids: its skeletal formula"><svg viewBox="0 0 532 310" aria-hidden="true" style="--vbw:532px;"><g data-r="1" style="--i:0"><path data-s="" d="M147.6 272.1L161.5 259.6"/><path data-m="" d="M169.3 296.3L151.5 290.5M151.5 290.5L147.6 272.1"/><path data-d="" d="M152.0 273.2L162.1 264.1"/><text x="169.3" y="300.5">NH&#8322;</text><text x="161.5" y="263.8">O</text></g><g data-r="2" style="--i:1"><path data-s="" d="M108.0 242.3L104.1 223.9M125.8 248.0L139.7 235.4M139.7 235.4L157.6 241.2M157.6 241.2L171.5 228.6M171.5 228.6L167.6 210.3M171.5 228.6L189.4 234.4"/><path data-m="" d="M129.7 266.4L125.8 248.0M125.8 248.0L108.0 242.3M147.6 272.1L129.7 266.4"/><path data-d="" d="M103.8 240.5L100.9 227.3M174.6 225.3L171.8 212.1"/><text x="129.7" y="270.6">NH</text><text x="104.1" y="228.1">O</text><text x="167.6" y="214.5">O</text><text x="189.4" y="238.6">OH</text></g><g data-r="3" style="--i:2"><path data-s="" d="M68.1 233.7L79.1 218.6M75.7 250.9L66.3 267.2M66.3 267.2L78.8 281.1M78.8 281.1L96.0 273.5M96.0 273.5L94.0 254.8"/><path data-m="" d="M94.0 254.8L75.7 250.9M75.7 250.9L68.1 233.7M108.0 242.3L94.0 254.8"/><path data-d="" d="M72.6 233.8L80.6 222.9"/><text x="94.0" y="259.0">N</text><text x="79.1" y="222.8">O</text></g><g data-r="4" style="--i:3"><path data-s="" d="M47.6 198.4L66.3 196.5M39.9 215.6L21.7 219.5M21.7 219.5L19.7 238.2M19.7 238.2L36.9 245.8M36.9 245.8L49.4 231.8"/><path data-m="" d="M49.4 231.8L39.9 215.6M39.9 215.6L47.6 198.4M68.1 233.7L49.4 231.8"/><path data-d="" d="M50.6 201.9L64.0 200.5"/><text x="49.4" y="236.0">N</text><text x="66.3" y="200.7">O</text></g><g data-r="5" style="--i:4"><path data-s="" d="M60.2 159.6L74.1 172.1M42.4 165.4L27.1 154.4M27.1 154.4L12.0 165.5M12.0 165.5L17.8 183.3M17.8 183.3L36.6 183.2"/><path data-m="" d="M36.6 183.2L42.4 165.4M42.4 165.4L60.2 159.6M47.6 198.4L36.6 183.2"/><path data-d="" d="M64.6 158.5L74.7 167.6"/><text x="36.6" y="187.4">N</text><text x="74.1" y="176.3">O</text></g><g data-r="6" style="--i:5"><path data-s="" d="M85.8 117.1L71.8 104.6"/><path data-m="" d="M64.1 141.2L81.9 135.4M81.9 135.4L85.8 117.1M60.2 159.6L64.1 141.2"/><path data-d="" d="M86.3 112.6L76.3 103.5"/><text x="64.1" y="145.4">NH</text><text x="71.8" y="108.8">O</text></g><g data-r="7" style="--i:6"><path data-s="" d="M125.3 87.1L139.3 99.7M107.5 92.9L93.5 80.4M93.5 80.4L75.7 86.2M75.7 86.2L61.8 73.7M61.8 73.7L43.9 79.5M43.9 79.5L30.0 66.9"/><path data-m="" d="M103.6 111.3L107.5 92.9M107.5 92.9L125.3 87.1M85.8 117.1L103.6 111.3"/><path data-d="" d="M124.8 91.7L134.8 100.7"/><text x="103.6" y="115.5">NH</text><text x="139.3" y="103.9">O</text><text x="30.0" y="71.1">NH&#8322;</text></g><g data-r="8" style="--i:7"><path data-s="" d="M162.6 70.5L162.6 89.3M146.3 61.1L144.4 42.5M144.4 42.5L126.0 38.6M126.0 38.6L116.7 54.9M116.7 54.9L129.2 68.8"/><path data-m="" d="M129.2 68.8L146.3 61.1M146.3 61.1L162.6 70.5M125.3 87.1L129.2 68.8"/><path data-d="" d="M158.8 73.2L158.9 86.7"/><text x="129.2" y="73.0">N</text><text x="162.6" y="93.5">O</text></g><g data-r="9" style="--i:8"><path data-s="" d="M211.3 61.1L211.3 42.3M195.1 70.5L195.1 89.2"/><path data-m="" d="M178.8 61.1L195.1 70.5M195.1 70.5L211.3 61.1M162.6 70.5L178.8 61.1"/><path data-d="" d="M215.1 58.5L215.1 45.0"/><text x="178.8" y="65.3">NH</text><text x="211.3" y="46.5">O</text></g><g data-r="10" style="--i:9"><path data-s="" d="M260.1 70.4L260.1 89.2M243.8 61.1L243.8 42.3M243.8 42.3L260.0 32.9M260.0 32.9L276.3 42.3M260.0 32.9L260.0 14.2"/><path data-m="" d="M227.6 70.5L243.8 61.1M243.8 61.1L260.1 70.4M211.3 61.1L227.6 70.5"/><path data-d="" d="M256.3 73.1L256.3 86.6M264.2 31.0L275.9 37.7"/><text x="227.6" y="74.7">NH</text><text x="260.1" y="93.4">O</text><text x="276.3" y="46.5">O</text><text x="260.0" y="18.4">OH</text></g><g data-r="11" style="--i:10"><path data-s="" d="M308.8 61.0L308.8 42.3M292.6 70.4L292.6 89.2M292.6 89.2L308.8 98.5M308.8 98.5L325.1 89.1M308.8 98.5L308.9 117.3"/><path data-m="" d="M276.3 61.0L292.6 70.4M292.6 70.4L308.8 61.0M260.1 70.4L276.3 61.0"/><path data-d="" d="M312.6 58.4L312.5 44.9M309.2 94.0L320.9 87.2"/><text x="276.3" y="65.2">NH</text><text x="308.8" y="46.5">O</text><text x="325.1" y="93.3">O</text><text x="308.9" y="121.5">OH</text></g><g data-r="12" style="--i:11"><path data-s="" d="M357.5 70.4L357.6 89.1M341.3 61.0L341.3 42.2"/><path data-m="" d="M325.1 70.4L341.3 61.0M341.3 61.0L357.5 70.4M308.8 61.0L325.1 70.4"/><path data-d="" d="M353.8 73.0L353.8 86.5"/><text x="325.1" y="74.6">NH</text><text x="357.6" y="93.3">O</text></g><g data-r="13" style="--i:12"><path data-s="" d="M406.3 60.9L406.3 42.2"/><path data-m="" d="M373.8 61.0L390.0 70.3M390.0 70.3L406.3 60.9M357.5 70.4L373.8 61.0"/><path data-d="" d="M402.5 58.3L402.5 44.8"/><text x="373.8" y="65.2">NH</text><text x="406.3" y="46.4">O</text></g><g data-r="14" style="--i:13"><path data-s="" d="M455.0 70.3L455.0 89.0M438.8 60.9L438.8 42.1M438.8 42.1L455.0 32.8M455.0 32.8L455.0 14.0M455.0 32.8L471.2 42.1"/><path data-m="" d="M422.5 70.3L438.8 60.9M438.8 60.9L455.0 70.3M406.3 60.9L422.5 70.3"/><path data-d="" d="M458.8 72.9L458.8 86.4"/><text x="422.5" y="74.5">NH</text><text x="455.0" y="93.2">O</text></g><g data-r="15" style="--i:14"><path data-s="" d="M503.7 60.9L520.0 70.2M487.5 70.2L487.5 89.0M487.5 89.0L471.3 98.4M487.5 89.0L503.8 98.4M503.7 60.9L503.7 42.1"/><path data-m="" d="M471.3 60.9L487.5 70.2M487.5 70.2L503.7 60.9M455.0 70.3L471.3 60.9"/><path data-d="" d="M504.1 65.4L515.9 72.2"/><text x="471.3" y="65.1">NH</text><text x="520.0" y="74.4">O</text><text x="503.7" y="46.3">OH</text></g></svg></a>
  <p><b>BPC-157</b>: 15 amino acids, sold online, tested almost only in rats</p>
-</figure></div><nav class="btoc" data-newpage aria-label="Contents"><p class="k kick">Contents</p><ol><li><a href="#intro"><span class="n">00</span>Frontier biotech in first-class mail</a></li><li><a href="#map"><span class="n">01</span>Each peptide’s effect begins at its own address in the cell</a></li><li><a href="#glp1"><span class="n">02</span>GLP-1 drugs worked in people, and the money followed</a></li><li><a href="#motsc"><span class="n">03</span>Mitochondria write a hormone, MOTS-c; only a copy reached a human trial</a></li><li><a href="#bpc157"><span class="n">04</span>BPC-157 is a stomach-protein fragment tested almost only in rats</a></li><li><a href="#doors"><span class="n">05</span>On the skin or up the nose, a peptide is read only where it lands</a></li><li><a href="#matrix"><span class="n">06</span>The best-proven peptides all had an owner who paid for trials</a></li><li><a href="#supply"><span class="n">07</span>Made in days, a peptide chain leaves the factory in different envelopes</a></li><li><a href="#evidence"><span class="n">08</span>Most claims here hold in a rat, in one lab, for a molecule, not a vial</a></li><li><a href="#appendix"><span class="n">A</span>Appendix</a></li><li><a href="#refs"><span class="n">R</span>References</a></li></ol></nav></div><section class="ch chap" id="intro" data-num="00" data-name="Frontier biotech in first-class mail"><div class="wrap">
+<dl class="covfacts"><div><dt>the promise</dt><dd>Sold to athletes to heal tendons, gut and joints sooner.<sup class="ref"><a href="#r142">142</a></sup> Nearly all of its rodent work comes from one lab.<sup class="ref"><a href="#r17">17</a></sup></dd></div><div><dt>where it is sold</dt><dd>Online, as grey-market powder in vials.<sup class="ref"><a href="#r141">141</a></sup> The FDA calls it a compounding risk;<sup class="ref"><a href="#r11">11</a></sup> the US health department tolerates pharmacies compounding it.<sup class="ref"><a href="#r14">14</a></sup></dd></div><div><dt>the evidence</dt><dd>Five studies in people; the one randomised efficacy trial was null.<sup class="ref"><a href="#r13">13</a></sup> FDA scientists advised against compounding it; its advisers voted the other way.<sup class="ref"><a href="#r16">16</a></sup></dd></div></dl></figure></div><nav class="btoc" data-newpage aria-label="Contents"><p class="k kick">Contents</p><ol><li><a href="#intro"><span class="n">00</span>Frontier biotech in first-class mail</a></li><li><a href="#map"><span class="n">01</span>Each peptide’s effect begins at its own address in the cell</a></li><li><a href="#glp1"><span class="n">02</span>GLP-1 drugs worked in people, and the money followed</a></li><li><a href="#motsc"><span class="n">03</span>Mitochondria write a hormone, MOTS-c; only a copy reached a human trial</a></li><li><a href="#bpc157"><span class="n">04</span>BPC-157 is a stomach-protein fragment tested almost only in rats</a></li><li><a href="#doors"><span class="n">05</span>On the skin or up the nose, a peptide is read only where it lands</a></li><li><a href="#matrix"><span class="n">06</span>The best-proven peptides all had an owner who paid for trials</a></li><li><a href="#supply"><span class="n">07</span>Made in days, a peptide chain leaves the factory in different envelopes</a></li><li><a href="#evidence"><span class="n">08</span>Most claims here hold in a rat, in one lab, for a molecule, not a vial</a></li><li><a href="#appendix"><span class="n">A</span>Appendix</a></li><li><a href="#refs"><span class="n">R</span>References</a></li></ol></nav></div><section class="ch chap" id="intro" data-num="00" data-name="Frontier biotech in first-class mail"><div class="wrap">
  <h2><span class="chnum">00</span>Frontier biotech<br>in first&#8209;class mail</h2>
  <p><span data-p style="--c:var(--glp)">Semaglutide</span> was tested in thousands of people before any pharmacy could sell it.<sup class="ref"><a href="#r98">98</a></sup> A vial of copper peptide powder skips that step: it comes in the post for $54 to $74, labelled &#8220;research use only&#8221;.<sup class="ref"><a href="#r78">78</a></sup> Both are peptides, short chains of amino acids, the kind of molecule the body uses to send messages: insulin is one, and so are glucagon-like peptide-1 (<span data-p style="--c:var(--glp)">GLP-1</span>) and oxytocin.<sup class="ref"><a href="#r1">1</a></sup> Each message works like a key. It fits a receptor on a cell, turns it on at nanomolar concentrations, then falls apart into plain amino acids. That last step is the catch. Native <span data-p style="--c:var(--glp)">GLP-1</span> is half gone in about 1.5 minutes,<sup class="ref"><a href="#r95">95</a></sup> and a bare chain is digested in the gut, so chemists hung a fatty tail on <span data-p style="--c:var(--glp)">semaglutide</span> to park it on albumin, the blood&#8217;s own carrier protein; 1.5 minutes became a week, bought with a threefold drop in how tightly the drug grips its receptor.<sup class="ref"><a href="#r18">18</a></sup> Nobody ran trials like that on the vial in the post. So this page asks two questions of every peptide it follows: does it work in people, and how would you know?</p>
  <div class="read"><h3>A peptide fits a receptor the way the body&#8217;s own hormone does</h3>
- <p>Why a peptide at all? Most drugs are small molecules, built to sit in a pocket; many of the body&#8217;s most important switches have no pocket to sit in. GLP-1&#8217;s receptor holds its hormone along a groove that runs the length of the contact, resolved to 2.1&#8239;&#197; by cryo-electron microscopy,<sup class="ref"><a href="#r111">111</a></sup> and other targets are flat, wide faces where one protein meets another. Peptides fit because they <i>are</i> the messages those switches evolved to hold<sup class="ref"><a href="#r1">1</a>,<a href="#r19">19</a></sup> and because they hold tight, <span data-p style="--c:var(--glp)">semaglutide</span> sitting on that receptor at 0.38&#8239;nM.<sup class="ref"><a href="#r18">18</a></sup></p></div>
+ <p>Why a peptide at all? Most drugs are small molecules, built to sit in a pocket; many of the body&#8217;s most important switches have no pocket to sit in. GLP-1&#8217;s receptor holds its hormone along a groove that runs the length of the contact, resolved to 2.1&#8239;&#197; by cryo-electron microscopy,<sup class="ref"><a href="#r111">111</a></sup> and other targets are flat, wide faces where one protein meets another. Peptides fit because they <i>are</i> the messages those switches evolved to hold<sup class="ref"><a href="#r1">1</a>,<a href="#r19">19</a></sup> and because they hold tight, <span data-p style="--c:var(--glp)">semaglutide</span> sitting on that receptor at 0.38&#8239;nM.<sup class="ref"><a href="#r18">18</a></sup></p>
+<p>It is an old trade. Insulin came first, almost a century ago, and more than 80 peptide drugs have reached the market since, for diabetes, cancer, osteoporosis, multiple sclerosis, HIV infection and chronic pain.<sup class="ref"><a href="#r1">1</a></sup> What holds the rest back is the gut: swallowed, a peptide crosses its wall poorly and is broken down by the enzymes that digest food.<sup class="ref"><a href="#r23">23</a></sup> Every chapter after this one is, one way or another, about getting around that.</p></div>
  <figure class="fig" id="fig2" style="--capw:93.5%">
   <div class="scroll"><svg viewBox="73 0 779 376" role="img" aria-label="Dot plot of molecular mass on a log scale: aspirin 180, GHK 340, elamipretide 640, BPC-157 1,420, MOTS-c 2,175, semaglutide 4,114, tirzepatide 4,811, insulin 5,808, IgG antibody about 150,000 daltons; the peptide range runs from about 130 to 5,000" style="--vbw:779px;">
                 <g stroke="var(--hair)" stroke-width="1" fill="none" style="stroke:var(--muted)">
@@ -1173,6 +1206,7 @@ want=true; say(); arm();
  </div></section><section class="ch chap" id="glp1" data-num="02" data-name="GLP-1 drugs worked in people, and the money followed"><div class="wrap">
  <h2><span class="chnum">02</span>GLP-1 drugs worked in people, <br class="w">and the&nbsp;money followed</h2>
  <p>Start with <span data-p style="--c:var(--glp)">semaglutide</span>&#8217;s class, the one that worked. After a meal, your gut texts &#8220;enough&#8221;. That text is <span data-p style="--c:var(--glp)">GLP-1</span>, a hormone that slows the stomach and makes you feel full, and tells the pancreas to release insulin only when blood sugar is high.<sup class="ref"><a href="#r19">19</a></sup> Then it self-deletes: an enzyme called dipeptidyl peptidase 4 (DPP-4) clips the chain two residues in, and half the hormone is gone in about 1.5 minutes.<sup class="ref"><a href="#r95">95</a></sup> Chemists made two moves. They swapped the residue DPP-4 cuts beside for one the enzyme cannot read, and they hung the fatty tail from the opening on a lysine, so the chain rides albumin instead of clearing; 1.5 minutes became a week, and 46 hours of half-life in a mini-pig.<sup class="ref"><a href="#r18">18</a></sup> First came a drug from a Gila-monster venom peptide (1992);<sup class="ref"><a href="#r25">25</a></sup> <span data-p style="--c:var(--glp)">semaglutide</span> and <span data-p style="--c:var(--tzp)">tirzepatide</span> followed, and in 2026 <span data-p style="--c:var(--glp)">retatrutide</span> took off 19.0 to 28.3% of body weight across its dose groups at 80 weeks, against 2.2% on placebo, in 2,339 people.<sup class="ref"><a href="#r24">24</a>,<a href="#r28">28</a></sup> Money came with them: in 2025 the class earned Novo 206 bn Danish kroner (DKK) and Lilly $36.5 bn.<sup class="ref"><a href="#r6">6</a>,<a href="#r7">7</a></sup> Researchers followed this chain all the way into people, and every chapter here is measured against that.</p>
+<p>The trial that made <span data-p style="--c:var(--glp)">semaglutide</span> a weight-loss drug enrolled 1,961 adults with overweight or obesity and no diabetes, and randomised them two to one to the drug or placebo for 68 weeks, both arms with the same advice on diet and exercise. Body weight fell 14.9% on <span data-p style="--c:var(--glp)">semaglutide</span> and 2.4% on placebo, a difference of 12.4 percentage points whose 95% interval ran from 11.5 to 13.4.<sup class="ref"><a href="#r147">147</a></sup> Set that interval beside <span data-p style="--c:var(--bpc)">BPC-157</span>&#8217;s in chapter 04, which crosses zero: one sits nowhere near no effect, the other cannot be told from it.</p>
  <figure class="fig" id="fig12" style="--capw:93.6%">
  <div class="scroll"><svg viewBox="16 22 913 486" role="group" aria-label="Bead strings of native GLP-1, semaglutide and tirzepatide: the DPP-4 cut site, the Aib substitutions, and the lipidated lysine whose linker and fatty diacid park each drug on albumin" style="--vbw:913px;">
   <g font-size="14" class="m">
@@ -3000,7 +3034,9 @@ L 186.2 78.6
 </figure>
  <div class="fkey" data-print><span><b><span class="term" tabindex="0">Pro3<span class="tc">proline, residue 3</span></span>, <span class="term" tabindex="0">Pro4<span class="tc">proline, residue 4</span></span>, <span class="term" tabindex="0">Pro5<span class="tc">proline, residue 5</span></span></b> three prolines. Three prolines kink the chain; it resists gastric juice in a dish, yet blood and tissue peptidases still clear it in minutes. <span class="mu">measured in vitro, Veljaca 1995</span></span> <span><b>1,420 Da, unmodified, <span class="term" tabindex="0">Lys7<span class="tc">lysine, residue 7</span></span> free</b> <span class="term" tabindex="0">Lys7<span class="tc">lysine, residue 7</span></span> free, no cap. No Aib, no lipid: half-life under 30 minutes in rats and dogs, so any effect is a brief pulse. <span class="mu">measured, He 2022</span></span> <span><b><span class="term" tabindex="0">Glu2<span class="tc">glutamic acid, residue 2</span></span>, <span class="term" tabindex="0">Asp10<span class="tc">aspartic acid, residue 10</span></span>, <span class="term" tabindex="0">Asp11<span class="tc">aspartic acid, residue 11</span></span></b> net &#8722;2, polar. Its three acidic residues outweigh its one basic residue: net &#8722;2 at pH 7. Polar, so it is unlikely to cross the gut wall or a cell membrane on its own; it must act from outside, on receptors. <span class="mu">chemistry</span></span> <span><b>no aromatic ring</b> no aromatic ring. Nothing to sit in a deep hydrophobic pocket; consistent with VEGFR2 being up-regulated and internalised rather than bound like a ligand. <span class="mu">inference, Hsieh 2017</span></span></div>
  <div class="read">
- <p>In numbers, the human record is thin. PubMed holds about 200 <span data-p style="--c:var(--bpc)">BPC-157</span> studies,<sup class="ref"><a href="#r17">17</a></sup> of which the FDA found five done in people, the only randomised one null and published only as an abstract.<sup class="ref"><a href="#r13">13</a></sup> One tolerability study against placebo, 24 healthy subjects. Three clinic reports, 2 to 17 people each, no control group.<sup class="ref"><a href="#r17">17</a></sup> Three adverse-event reports had reached the FDA&#8217;s database by December 2025. Reviewers found no cancer study at all, and the repeat-dose and DNA-damage studies they did find were run in animals, none of them covering the compounded product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> So what can rats tell you? That the mechanism is worth a trial. Not that a tendon heals.</p></div>
+ <p>In numbers, the human record is thin. PubMed holds about 200 <span data-p style="--c:var(--bpc)">BPC-157</span> studies,<sup class="ref"><a href="#r17">17</a></sup> of which the FDA found five done in people, the only randomised one null and published only as an abstract.<sup class="ref"><a href="#r13">13</a></sup> One tolerability study against placebo, 24 healthy subjects. Three clinic reports, 2 to 17 people each, no control group.<sup class="ref"><a href="#r17">17</a></sup> Three adverse-event reports had reached the FDA&#8217;s database by December 2025. Reviewers found no cancer study at all, and the repeat-dose and DNA-damage studies they did find were run in animals, none of them covering the compounded product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> So what can rats tell you? That the mechanism is worth a trial. Not that a tendon heals.</p>
+<p>The pitch is speed. Sports-medicine reviews describe athletes and bodybuilders injecting peptides to come back from an injury sooner, <span data-p style="--c:var(--bpc)">BPC-157</span> among the first, bought online from a grey market that runs largely outside regulatory oversight.<sup class="ref"><a href="#r141">141</a>,<a href="#r142">142</a></sup> A 2025 review found it offered for sale on many websites, alongside a run of patent applications and granted patents.<sup class="ref"><a href="#r146">146</a></sup> Asked what human evidence stands behind the pitch, an orthopaedic review the same year found three pilot studies in all.<sup class="ref"><a href="#r33">33</a></sup></p>
+<p>None of the three had a comparison group. The knee study was a chart review: 16/17 patients, reached by phone six months to a year after an injection into the knee, asked to rate their pain before and since.<sup class="ref"><a href="#r143">143</a></sup> The bladder study treated 12 women whom the approved drug had failed, with <span data-p style="--c:var(--bpc)">BPC-157</span> made by a compounding pharmacy, and asked them afterwards how they felt.<sup class="ref"><a href="#r144">144</a></sup> The intravenous study had two participants, both of whom had taken it that way before.<sup class="ref"><a href="#r145">145</a></sup> No adverse effects were reported in any of them.<sup class="ref"><a href="#r33">33</a></sup> At those sizes that rules out little, and without a comparison group none of them can separate the peptide from the placebo effect, which a 2026 sports-medicine review names as a mediator of what peptide users report, amplified by social media.<sup class="ref"><a href="#r141">141</a></sup></p></div>
  <div class="unfold boxed"><h3 class="foldhead bx bx0">who says BPC-157 works, and who gains if it does?</h3>
  <p class="bx">With no positive trial on file, FDA scientists found the legal criteria "weigh against" adding <span data-p style="--c:var(--bpc)">BPC-157</span> to the compounding list: no evidence it works in ulcerative colitis, too little human safety data to characterise the risk, a risk of immune reactions to impurities and clumps in the powder (certificates at 97.8% and 98.3% purity, no endotoxin test), and animal toxicology that does not cover the product as it would be sold.<sup class="ref"><a href="#r13">13</a></sup> Its advisory committee voted the other way on 23 July 2026,<sup class="ref"><a href="#r16">16</a></sup> and the Department of Health and Human Services (HHS) put <span data-p style="--c:var(--bpc)">BPC-157</span> on its enforcement-discretion list for injection under the skin or into muscle, by mouth and on the skin.<sup class="ref"><a href="#r14">14</a></sup> From the clinic, a 2025 review of muscle and joint use reached the same place: promising animal data, no controlled human trial.<sup class="ref"><a href="#r33">33</a></sup></p>
  <p class="bx">Who would gain from a good trial? In February 2026 Undark and STAT reported that Sikirić has been named on <span data-p style="--c:var(--bpc)">BPC-157</span> patent applications since 1989. He is listed as an owner of PharmaCotherapia, which sponsored a 2015 trial whose data were submitted and then withdrawn from the registry, and as CEO of Diagen, which says it owns a patent on a stable form that is "currently for sale". None of this appeared on the papers they reviewed.<sup class="ref"><a href="#r17">17</a></sup> Conflicts don&#8217;t make the biology wrong. They make a second lab worth wanting, and there is one, small, in Taiwan.</p>
@@ -3009,6 +3045,7 @@ L 186.2 78.6
  </div></section><section class="ch chap" id="doors" data-num="05" data-name="On the skin or up the nose, a peptide is read only where it lands"><div class="wrap">
  <h2><span class="chnum">05</span>On the skin or up&nbsp;the&nbsp;nose,<br>a&nbsp;peptide is read only&nbsp;where&nbsp;it&nbsp;lands</h2>
  <p>Tendon or gut, a needle is the usual price of a peptide. <span data-p style="--c:var(--smx)">Semax</span> skips it up the nose, <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide on the skin; they barely reach the blood and need not: each is read where it lands. <span data-p style="--c:var(--smx)">Semax</span> is a fragment of the stress hormone ACTH, and in rat hippocampus it raises the brain-growth factor BDNF about 1.4-fold;<sup class="ref"><a href="#r57">57</a></sup> its one human study retrieved here measured brain connectivity in 52 healthy adults against placebo, which is a long way from a stroke trial.<sup class="ref"><a href="#r102">102</a></sup> <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide work on the fibroblasts that make collagen.</p>
+<p>Oral <span data-p style="--c:var(--glp)">semaglutide</span> gets past the gut with a helper. It is pressed into a tablet with an absorption enhancer, SNAC, and in people and in dogs it crosses into the blood from the stomach itself, in a small zone around the dissolving tablet, where most small-molecule drugs cross further down, in the intestine. SNAC buffers the stomach around the tablet, which shields the peptide from its enzymes, and opens the way only for a while; the drug passes through the cells of the stomach lining, not between them, by a route the authors found specific to this compound.<sup class="ref"><a href="#r23">23</a></sup> A tablet, in other words, is a feat of formulation for one molecule, not a door that opens for every peptide.</p>
  <figure class="fig" id="figroute" style="--capw:93.5%; --keyx:24.725%">
   <div class="scroll"><svg data-keyx="200" viewBox="-2 0 817 466" role="group" aria-label="Horizontal bars on a log scale, one row per route with its symbol: intravenous 100%; subcutaneous about 90%; intranasal about 1–10%; oral, with SNAC about 1%; oral, bare peptide about 0; topical about 0; rectal enema about 0" style="--vbw:817px;">
   <g font-size="14">
@@ -4185,7 +4222,7 @@ io.observe(f);
  </div>
  </div></section><section class="ch chap" id="refs" data-num="R" data-name="References"><div class="wrap">
  <h2><span class="chnum">R</span>References</h2>
- <p class="k">140 references, retrieved 2026-11-05 to 2026-11-22, DOIs checked against Crossref, web sources dated</p>
+ <p class="k">147 references, retrieved 2026-11-05 to 2026-11-22, DOIs checked against Crossref, web sources dated</p>
  <ol class="refs">
   <li id="r1">Muttenthaler M, King GF, Adams DJ, Alewood PF (2021). Trends in peptide drug discovery. <i>Nat Rev Drug Discov</i>, 20(4), 309–325. <a href="https://doi.org/10.1038/s41573-020-00135-8">doi:10.1038/s41573-020-00135-8</a>. &#8220;Since the introduction of insulin almost a century ago, more than 80 peptide drugs have reached the market for a wide range of diseases&#8221;.</li>
   <li id="r2">US Food and Drug Administration (2020). Definition of the term "biological product": final rule, 21 CFR 600.3(h); effective 21 Feb 2020. <a href="https://www.fda.gov/media/123882/download">fda.gov/media/123882</a>. &#8220;FDA considers any amino acid polymer composed of 40 or fewer amino acids to be a peptide and not a protein&#8221;.</li>
@@ -4327,6 +4364,13 @@ io.observe(f);
  <li id="r138">Urva S, Coskun T, Loh MT, Du Y, et al. (2022). LY3437943, a novel triple GIP, GLP-1, and glucagon receptor agonist in people with type 2 diabetes: a phase 1b, multicentre, double-blind, placebo-controlled, randomised, multiple-ascending dose trial. <i>Lancet</i>, 400(10366), 1869&#8211;1881. <a href="https://doi.org/10.1016/S0140-6736(22)02033-5">doi:10.1016/S0140-6736(22)02033-5</a>. &#8220;The pharmacokinetics of LY3437943 were dose proportional and its half-life was approximately 6 days&#8221;</li>
  <li id="r139">Gobburu JV, Agers&#248; H, Jusko WJ, Ynddal L (1999). Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers. <i>Pharm Res</i>, 16(9), 1412&#8211;1416. <a href="https://doi.org/10.1023/a:1018955126402">doi:10.1023/a:1018955126402</a>. Five ascending 15-minute infusions, eight healthy male subjects each: &#8220;a short terminal half-life of 2 hours&#8221;. It measured how the body handles ipamorelin, not whether it does any good</li>
  <li id="r140">Ruff D, Crockford D, Girardi G, Zhang Y (2010). A randomized, placebo-controlled, single and multiple dose study of intravenous thymosin beta4 in healthy volunteers. <i>Ann N Y Acad Sci</i>, 1194, 223&#8211;229. <a href="https://doi.org/10.1111/j.1749-6632.2010.05474.x">doi:10.1111/j.1749-6632.2010.05474.x</a>. Four cohorts of ten, 42&#8211;1260 mg: &#8220;dose proportional response, and an increasing half-life with increasing dose&#8221;, with no figure given</li>
+  <li id="r141">Mendias CL, Awan TM (2026). Safety and efficacy of approved and unapproved peptide therapies for musculoskeletal injuries and athletic performance. <i>Sports Med</i>, 56(8), 1921&#8211;1935. <a href="https://doi.org/10.1007/s40279-026-02437-0">doi:10.1007/s40279-026-02437-0</a>. &#8220;a parallel &#8220;gray market&#8221; of unapproved compounds has emerged, operating largely outside of regulatory oversight&#8221;; &#8220;We also discuss the placebo effect as a mediator of peptide efficacy, and how social media amplifies this effect&#8221;.</li>
+  <li id="r142">DeFoor MT, Dekker TJ (2025). Injectable therapeutic peptides: an adjunct to regenerative medicine and sports performance? <i>Arthroscopy</i>, 41(2), 150&#8211;152. <a href="https://doi.org/10.1016/j.arthro.2024.09.005">doi:10.1016/j.arthro.2024.09.005</a>. &#8220;High-level athletes and bodybuilders are constantly seeking novel therapies to enhance recovery and expedite return from injury&#8221;; &#8220;unregulated and yet readily available for purchase over the internet&#8221;.</li>
+  <li id="r143">Lee E, Padgett B (2021). Intra-articular injection of BPC 157 for multiple types of knee pain. <i>Altern Ther Health Med</i>, 27(4), 8&#8211;13. PMID 34324435. <a href="https://pubmed.ncbi.nlm.nih.gov/34324435/">pubmed.ncbi.nlm.nih.gov/34324435</a>. &#8220;A retrospective study was done at the Institute for Hormonal Balance in Orlando&#8221;; &#8220;Of the 17 patients in the study, 16 were contacted by phone to follow up on the status of their knee pain&#8221;.</li>
+  <li id="r144">Lee E, Walker C, Ayadi B (2024). Effect of BPC-157 on symptoms in patients with interstitial cystitis: a pilot study. <i>Altern Ther Health Med</i>, 30(10), 12&#8211;17. PMID 39325560. <a href="https://pubmed.ncbi.nlm.nih.gov/39325560/">pubmed.ncbi.nlm.nih.gov/39325560</a>. &#8220;Twelve women between the ages of 39 and 76 years&#8221;; &#8220;None of the 12 women had responded to pentosan polysulfate&#8221;.</li>
+  <li id="r145">Lee E, Burgess K (2025). Safety of intravenous infusion of BPC157 in humans: a pilot study. <i>Altern Ther Health Med</i>, 31(5), 20&#8211;24. PMID 40131143. <a href="https://pubmed.ncbi.nlm.nih.gov/40131143/">pubmed.ncbi.nlm.nih.gov/40131143</a>. &#8220;Two patients participated&#8221;; &#8220;each of whom had received intravenous BPC-157 before this trial&#8221;.</li>
+  <li id="r146">J&#243;zwiak M, Bauer M, Kamysz W, Kleczkowska P (2025). Multifunctionality and possible medical application of the BPC 157 peptide: literature and patent review. <i>Pharmaceuticals (Basel)</i>, 18(2), 185. <a href="https://doi.org/10.3390/ph18020185">doi:10.3390/ph18020185</a>. &#8220;BPC 157 has been offered for sale on many websites&#8221;; &#8220;a number of patent applications and granted patents&#8221;.</li>
+  <li id="r147">Wilding JPH, Batterham RL, Calanna S, Davies M, Van Gaal LF, Lingvay I, et al. (2021). Once-weekly semaglutide in adults with overweight or obesity. <i>N Engl J Med</i>, 384(11), 989&#8211;1002. <a href="https://doi.org/10.1056/NEJMoa2032183">doi:10.1056/NEJMoa2032183</a>. &#8220;The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo&#8221;.</li>
  </ol>
  <div class="unfold boxed" id="limits"><h3 class="foldhead bx bx0">what this page does not claim, and why</h3>
   <p class="bx bx1" style="font-size:14px">GHK's "200 → 80 ng/mL" plasma decline: repeated in reviews, no primary measurement found. BPC-157 "stable in gastric juice": asserted, not measured in a retrieved study. Oral semaglutide "~1% bioavailability": commonly quoted, not confirmed in the retrieved paper. Tirzepatide's residue letters and the Selank sequence: from memory, so omitted. MOTS-c's WADA status: secondary sources only. Reference 10's WADA PDF is a national agency's hosted copy of the WADA list. Market-size figures are analyst estimates, shown as a range. Secondary reports are the only source for the 2024-12 warning-letter date and the "19 peptides" count of September 2023; FDA's own page confirms the 29 Sep 2023 date for several of them.</p>
@@ -4638,10 +4682,11 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
                                  drawings that scale to ~550 px while keeping 12 px labels now sit on a text page) */
   var PHONE = 820;
   /* DUPLEX. Above this width a spread is two sheets side by side; below it (down to the phone) a spread is one.
-     1280 and 1440 both read as laptops and use a single sheet, where a 1230 or 1390 px page holds the 880-unit
-     figure next to the paragraph that cites it rather than putting it on its own plate; above 1500 the two sheets
-     each run a 60-ch measure plus the margin, the shape a real textbook sets. */
-  var DUPLEX = 1500;
+     It was 1500 from 28 Nov (one sheet at 1280 and 1440, so an 880-unit figure sat beside its paragraph); on
+     1 Dec 2026 it came down to 1200 for two pages a screen on a laptop. A drawing a sheet cannot hold at its
+     11 px label floor takes the spread, with a text column beside it (sideOpen). */
+  var DUPLEX = 1200;
+  var COVER_DUPLEX = 1500;
 
   /* PRINT. The paginator is destructive in two places — a figure sheds its key and caption into a continuation
      clone, and a box a Range cannot cut is unwrapped — so putting the tracked blocks back does not rebuild the
@@ -4791,6 +4836,13 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
 
   /* ---- the blocks, in reading order ---------------------------------- */
   var chapters = [];
+  /* Figure 3's address list (`.addrs`, nine entries, each a paragraph with its sources) is reading text keyed to
+     the drawing's numbered callouts, not its legend: 641 px at 1280, so drawing, key, caption and list could not
+     share a page. In the book it follows the figure as a block of its own; the key and caption stay with the
+     drawing. Print keeps it inside the figure (print reads the copy taken above). */
+  [].forEach.call(src.querySelectorAll('figure.fig > .addrs'), function (a) {
+    a.parentNode.parentNode.insertBefore(a, a.parentNode.nextSibling);
+  });
   [].forEach.call(src.children, function (sec) {
     var meta = {
       id: sec.id || '', num: sec.dataset.num || '', name: sec.dataset.name || '',
@@ -4818,9 +4870,12 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   var moved = [];
 
   function restore() {
+    [].forEach.call(document.querySelectorAll('.fig.plate'), unplate);
     chapters.forEach(function (c) {
       c.blocks.forEach(function (b) {
         if (b.classList) b.classList.remove('figtitle');
+        /* a block's place in the queue is decided afresh at every width (a plate at 1920 is not one at 1440) */
+        if (b.dataset) { delete b.dataset.bkPlate; delete b.dataset.bkWait; delete b.dataset.bkWide; }
         (b.__home || c.node).appendChild(b);
       });
     });
@@ -4832,11 +4887,11 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   /* ---- paginate ------------------------------------------------------ */
   var spreads = [], chapSpread = {}, index = 0, forced = [];
 
-  function makeSpread(full) {
+  function makeSpread(full, one) {
     var sp = document.createElement('div');
-    sp.className = 'spread' + (full ? ' figspread' : '');
+    sp.className = 'spread' + (full ? ' figspread' : '') + (one && !full ? ' solo' : '');
     sp.tabIndex = -1;
-    var n = full ? 1 : (window.innerWidth > DUPLEX ? 2 : 1);
+    var n = (full || one) ? 1 : (window.innerWidth > DUPLEX ? 2 : 1);
     for (var i = 0; i < n; i++) {
       var pg = document.createElement('div');
       pg.className = 'pg' + (full ? ' figpage' : '');
@@ -4859,7 +4914,12 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
   function cap(p) { notes(p.closest && p.closest('.pg')); return p.parentNode.clientHeight; }
   /* A paragraph carries inline SVG of its own — the highlighter band under a peptide's name — so "contains an
      svg" is not the test for a drawing. A drawing is a figure or something with the atlas's scroll box in it. */
+  /* LABEL WIDTH (2026-12-01). The width a drawing needs is the width at which its own smallest label paints at
+     11 px, read from the drawing (sideNeed). The old estimate assumed 14-unit labels and was capped at FIG_MIN,
+     so on two 670 px sheets at 1440 every 880-unit drawing took a page and painted its labels at 8.7-10.5 px. */
   function needWidth(b) {
+    var n = sideNeed(b, 11);
+    if (n) return Math.max(260, n);
     var svg = b.querySelector('svg'), vb = svg && svg.getAttribute('viewBox');
     var w = vb ? parseFloat(vb.split(/[ ,]+/)[2]) : 880;
     return Math.min(FIG_MIN, Math.max(260, w * 11 / 14));
@@ -4875,7 +4935,21 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     var kids = p.children, last = kids[kids.length - 2];
     return cap(p) - (last ? last.getBoundingClientRect().bottom - p.getBoundingClientRect().top : 0);
   }          /* the page box the content must fit */
-  function fits(p) { var c = cap(p); return p.scrollHeight <= c + 1; }
+  function fits(p) {
+    var c = cap(p);
+    if (p.scrollHeight > c + 1) return false;
+    /* A box inside a page (a column under or beside a drawing) fits only if the page still holds it AND the
+       drawing it shares the page with: text it takes brings its footnotes, the band at the foot grows, and the
+       page body shrinks under a column of fixed height or a drawing already placed (2026-12-01: Figure 24 ran
+       34 px past its page at 1280 once the column beside it pulled up cited text). */
+    var bd = p.closest && p.closest('.pgbody');
+    if (!bd || p.parentNode === bd) return true;
+    var bot = bd.getBoundingClientRect().bottom + 1;
+    if (p.getBoundingClientRect().top + p.scrollHeight > bot) return false;
+    var figs = bd.querySelectorAll('.figslot > figure');
+    for (var i = 0; i < figs.length; i++) if (figs[i].getBoundingClientRect().bottom > bot) return false;
+    return true;
+  }
 
   /* word-level cut of a block too tall for one page, measured with a Range */
   function points(node) {
@@ -4924,6 +4998,11 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       if (!fits(body)) { h[1].removeChild(r); break; }
       if (r.getBoundingClientRect().height > 1) painted++;
     }
+    /* a term is never left at a foot without its definition, and a grid is cut between whole rows of cells */
+    if (n.tagName === 'DL') while (i > 0 && rows[i - 1].tagName === 'DT') { h[1].removeChild(h[1].lastChild); i--; }
+    var gcols = getComputedStyle(n).display.indexOf('grid') >= 0 ?
+      getComputedStyle(n).gridTemplateColumns.split(' ').filter(Boolean).length : 1;
+    while (gcols > 1 && i > 0 && i < rows.length && i % gcols) { h[1].removeChild(h[1].lastChild); i--; }
     /* a head of empty rows (the matrix's hidden placeholder row) is a header with a gap under it, not a cut */
     if (!painted || i === rows.length) { body.replaceChild(block, h[0]); return null; }
     var t = shell();
@@ -5031,13 +5110,15 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     spreads = []; chapSpread = {};
     var probe = makeSpread(false), pw = bodies(probe)[0].clientWidth;
     spreads.pop(); probe.remove();
+    var probeF = makeSpread(true), fw = bodies(probeF)[0].parentNode.clientWidth;
+    spreads.pop(); probeF.remove();
 
     var sp = null, slot = 0, bods = [], page = 0, chapPage = {}, cuts = [];
-    var tally = {wideWait: 0, wideNow: 0, wait: 0, under: 0, solo: 0};
+    var tally = {wideWait: 0, wideNow: 0, wait: 0, under: 0, solo: 0, side: 0, fold: 0};
     window.__tally = tally;
 
-    function newSpread(full) {
-      sp = makeSpread(full); bods = bodies(sp); slot = 0;
+    function newSpread(full, one) {
+      sp = makeSpread(full, one); bods = bodies(sp); slot = 0;
       return sp;
     }
     function body() { return bods[slot]; }
@@ -5049,23 +5130,69 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       var free = room(bodyBox);
       if (free < 300) return false;
       bodyBox.appendChild(b);
-      var svg = b.querySelector('svg');
-      var nat = svg ? svg.getBoundingClientRect().height : 0;
-      for (var i = 0; i < 3 && !fits(bodyBox); i++) {
-        var over = bodyBox.scrollHeight - cap(bodyBox);
-        var h = svg ? svg.getBoundingClientRect().height : 0;
-        if (!svg || h - over < nat * floorOf(svg)) break;   /* the same label floor */
-        svg.style.maxHeight = (h - over - 2) + 'px';
-      }
-      if (fits(bodyBox)) return true;
-      if (svg) svg.style.maxHeight = '';
+      if (squeeze(b, bodyBox)) return true;              /* the same label floor */
+      unsqueeze(b);
       bodyBox.removeChild(b);
       return false;
     }
 
     /* A drawing rarely fills a whole spread top to bottom. What is left under it becomes two columns the chapter
        goes on flowing into, so the figure stays beside the text that cites it and the page has no dead half. */
+    /* BESIDE THE DRAWING (2026-12-01). Where a spread holds two sheets but a drawing needs more than one
+       (every 880-unit figure at 1280: its 11 px floor is 607-785 px and a sheet holds 590), the drawing takes
+       the spread, set at the width that paints its smallest label at 12 px, and the paper beside it is a text
+       column: the chapter runs down that column and on under the drawing, the way a textbook sets a figure
+       in the outer columns of a three-column page. Reading order holds: the column comes first, the drawing is
+       a float, the text under it follows. A column narrower than SIDE_MIN would read as a strip, so below it
+       the drawing keeps its width and the two columns under it, as before. */
+    function sideOpen(slotBox) {
+      if (window.innerWidth <= DUPLEX) return false;
+      var box = slotBox.parentNode, fig = slotBox.firstElementChild;
+      if (!isFigure(fig) || fig.classList.contains('plate') || slotBox.children.length !== 1) return false;
+      var need = sideNeed(fig), gap = sideGap();
+      if (!need || box.clientWidth - need - gap < SIDE_MIN) return false;
+      var wrap = document.createElement('div');
+      wrap.className = 'sidewrap';
+      var col = document.createElement('div');
+      col.className = 'pgin sidecol';
+      var figcol = document.createElement('div');
+      figcol.className = 'figcol';
+      figcol.style.width = need + 'px';
+      box.insertBefore(wrap, slotBox);
+      wrap.appendChild(col);
+      wrap.appendChild(figcol);
+      figcol.appendChild(slotBox);
+      /* the label floor was measured at the width the drawing had; it is narrower now */
+      [].forEach.call(fig.querySelectorAll('svg'), function (sv) { sv.__floorKey = null; sv.style.maxHeight = ''; });
+      var wasSlot = slotBox.classList.contains('figslot');
+      slotBox.classList.add('figslot');
+      /* narrower, the caption wraps longer: the drawing gives height within its label floor, and where the
+         unit still will not fit, the column goes and the drawing keeps the spread's width */
+      if (!fits(slotBox) && !squeeze(fig, slotBox)) {
+        box.insertBefore(slotBox, wrap);
+        wrap.remove();
+        if (!wasSlot) slotBox.classList.remove('figslot');
+        squeeze(fig, slotBox);
+        return false;
+      }
+      bods = [slotBox, col];
+      var free = box.clientHeight - fig.getBoundingClientRect().height - 21;
+      if (free >= 110) {
+        var under = document.createElement('div');
+        under.className = 'undercols one flexu';       /* takes what the column has left, footnotes and all */
+        under.__fig = fig;
+        var c1 = document.createElement('div');
+        c1.className = 'pgin';
+        under.appendChild(c1);
+        figcol.appendChild(under);
+        bods.push(c1);
+      }
+      tally.side++;
+      slot = 1;
+      return true;
+    }
     function openUnder(slotBox) {
+      if (sideOpen(slotBox)) return;
       /* slotBox is the page's own .pgin, not the figure: measuring the figure's PARENT gave a box that wraps
          the figure tightly, so `free` came out negative and every one of the 29 drawings took a whole spread
          (`under` fired 0 times). The room is what the .pgbody has left under the drawing. */
@@ -5102,7 +5229,14 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
          over. These are sections of one document rather than chapters of a book, so a section head runs on
          where the page has real room left — the rule a dense textbook uses for its sections — and takes a
          fresh page only when what is left would not hold its opening. */
-      if (ch.cover || !sp || sp.classList.contains('figspread')) newSpread(false);
+      /* THE COVER keeps one sheet below COVER_DUPLEX: on half a 1280 spread the 2D formula's atom labels
+         painted at 7 px. Above it each of the cover's two blocks has a sheet of its own. */
+      if (ch.cover) {
+        var solo = window.innerWidth > DUPLEX && window.innerWidth <= COVER_DUPLEX;
+        newSpread(false, solo);
+        if (solo) sp.dataset.cover = '1';             /* the next chapter opens its own spread after a one-sheet cover */
+      }
+      else if (!sp || sp.classList.contains('figspread') || sp.dataset.cover) newSpread(false);
       else if (body().children.length && room(body()) < 0.25 * cap(body())) advance(false);
       else if (body().children.length) {
         var gap = document.createElement('div');
@@ -5127,7 +5261,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         /* How much width this drawing needs before its labels fall under the 11 px floor: its own authored
            width scaled by 11/14, capped at FIG_MIN. A narrow drawing can then sit in the text column and finish
            the page it is cited on; only the wide ones take the spread. */
-        var wide = isFig && !b.classList.contains('cont') && pw < needWidth(b);
+        var wide = isFig && !b.classList.contains('cont') && (pw < needWidth(b) || b.dataset.bkPlate === '1' || b.dataset.bkWide === '1');
         if (b.dataset && b.dataset.newpage !== undefined && body().children.length) advance(false);
         if (wide && tryInline(b, body())) continue;
         /* A drawing that needs the whole spread used to start one the moment it came up, which cut the page in
@@ -5140,7 +5274,16 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           var j = -1;
           for (var q = 0; q < queue.length; q++) {
             var nx = queue[q];
-            if (/^H[23]$/.test(nx.tagName) || (nx.classList && nx.classList.contains('fig'))) break;
+            if (nx.classList && nx.classList.contains('fig')) break;
+            /* A plate never leaves a blank page (2026-11-29). Where the page in hand is an empty recto and the
+               next block is a heading, the plate waits behind the heading and its first block too: it opens the
+               next spread one section late rather than beside a blank page. */
+            if (/^H[23]$/.test(nx.tagName)) {
+              var after = queue[q + 1];
+              if (b.dataset.bkPlate === '1' && slot > 0 && !body().children.length && after &&
+                  !/^H[23]$/.test(after.tagName) && !(after.classList && after.classList.contains('fig'))) j = q + 1;
+              break;
+            }
             j = q; break;
           }
           if (j >= 0) {
@@ -5150,16 +5293,86 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             continue;
           }
         }
+        /* FOLD (2026-12-01). The drawing cannot wait (a heading or the chapter's end is next) and the spread in
+           hand has text on its verso and nothing on its recto: that recto would print blank. Where the drawing
+           will have a column beside it, the verso's text moves into that column instead, ahead of the drawing,
+           and the half-used spread goes. Words keep their order; only the drawing moves, back one page. */
+        /* A plate, or a drawing with no room for a column, folds the same way when the verso holds no heading:
+           it floats back to the top of that opening and the verso's text follows it, still inside the section
+           that cites it (chapter 03 at 1280 x 713: the last verso, a blank recto, then Figure 11's plate). */
+        if (wide && window.innerWidth > DUPLEX && bods.length === 2 && !bods[1].children.length &&
+            bods[0].children.length && bods[0].closest('.pg').dataset.ch === ch.id &&
+            ![].some.call(bods[0].children, function (c) { return drawing(c) || (c.tagName === 'TABLE'); })) {
+          var isPlate = b.classList.contains('plate') || b.dataset.bkPlate === '1';
+          var need0 = isPlate ? 0 : (sideNeed(b) || b.__need12 || 0);
+          var noHead = ![].some.call(bods[0].children, function (c) {
+            return /^H[1-4]$/.test(c.tagName) || c.classList.contains('k') || c.querySelector('h2, h3');
+          });
+          if ((need0 && fw - need0 - sideGap() >= SIDE_MIN) || noHead) {
+            var verso = bods[0];
+            var movedV = [].slice.call(verso.children).filter(function (c) { return !c.classList.contains('chgap'); });
+            var cs = sp.dataset.chapStart;
+            movedV.forEach(function (c) { verso.removeChild(c); });
+            spreads.pop(); sp.remove();
+            newSpread(true);
+            if (cs) sp.dataset.chapStart = cs;
+            for (var cp in chapPage) if (chapPage[cp] === verso) chapPage[cp] = body();
+            for (var mv = movedV.length - 1; mv >= 0; mv--) queue.unshift(movedV[mv]);
+            tally.fold++;
+          }
+        }
         if (wide) {
           if (body().children.length || slot > 0) { tally.wideNow++; newSpread(true); }
           else { sp.classList.add('figspread'); while (bods.length > 1) { bods.pop().closest('.pg').remove(); } sp.querySelector('.pg').classList.add('figpage'); bods = bodies(sp); slot = 0; }
         }
         body().appendChild(b);
+        /* MEASURED WHERE IT LANDS. The measuring copy sets a drawing at the full text width, but on the page it
+           may sit inside a box's indent (Figure 7 in the GLP-1 box: 48 px narrower, labels at 10.5 px at 1440).
+           A drawing whose labels paint under 11 px where it landed takes the spread instead. */
+        if (isFig && !wide && window.innerWidth > PHONE && !b.classList.contains('cont')) {
+          var nw = sideNeed(b, 11), cw = drawW(b);
+          if (nw && cw && nw > cw + 1) {
+            b.__need12 = sideNeed(b, 12);              /* measured now: off the page it measures nothing */
+            body().removeChild(b);
+            b.dataset.bkWide = '1';
+            queue.unshift(b);
+            continue;
+          }
+        }
         var ownPg = body().closest('.pg');
         if (ownPg && !ownPg.dataset.ch) ownPg.dataset.ch = ch.id;
         if (!fits(body())) {
           if (body().children.length === 1) {
             /* alone on an empty page and still too tall */
+            /* A FIGURE IS ONE ELEMENT: drawing, key and caption sit whole on one page (NOTES.md, 2026-11-29). Its
+               drawings shrink together within their label floor; if the unit still will not fit, it keeps this
+               page to itself and the last resort below scales it as a whole (never a label under 11 px), or the
+               page scrolls inside itself. It is never shed, never cut, never unwrapped. */
+            /* the title page is one block: its notes drop their quotes before it is cut (they come back after
+               the cut, as many as fit), so the formula and its three facts stay under the title */
+            if (ch.cover) {
+              notes(body().closest('.pg'), 0);
+              if (fits(body())) { advance(false); continue; }
+            }
+            if (isFigure(b)) {
+              /* the notes its caption brings drop their quotes before the drawing goes any smaller; the quotes
+                 come back after the cut, as many as the page still holds */
+              if (!squeeze(b, body())) { notes(body().closest('.pg'), 0); squeeze(b, body()); }
+              /* PLATE. Where a spread is two pages wide, a figure too tall for one page at its label floor takes
+                 the whole spread, and its panels and legend are set side by side across it (`plate()`). It
+                 goes back in the queue as a spread-wide drawing, so it waits for the page in hand to fill. */
+              if (!fits(body()) && !wide && window.innerWidth > DUPLEX && b.dataset.bkPlate !== '1') {
+                unsqueeze(b);
+                body().removeChild(b);
+                b.dataset.bkPlate = '1';
+                queue.unshift(b);
+                continue;
+              }
+              if (!fits(body()) && sp.classList.contains('figspread')) { plate(b); squeeze(b, body()); }
+              if (wide && fits(body())) { openUnder(body()); continue; }
+              advance(false);
+              continue;
+            }
             if (drawing(b)) {
               var tail = shed(b, body());
               /* shedding the key and caption does not always bring the block under the page: a table's own
@@ -5172,7 +5385,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             /* a list or table too tall for any page (on a phone, the cell map's key list and the ranked
                matrix) is cut between its rows, the way a book runs a long table on. Before the Range cut,
                which cuts a table through a row and leaves an empty one at the head of the next page. */
-            if (b.querySelector && b.querySelector('table, dl')) {
+            if (b.querySelector && (b.matches('table, dl') || b.querySelector('table, dl'))) {
               var rows = rowCut(b, body());
               if (rows) { queue.unshift(rows[1]); advance(false); continue; }
             }
@@ -5234,6 +5447,19 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
              floats to the top of the next page, the text after it finishes this one, and it still never passes
              a heading, so it stays inside the section that cites it. */
           var floats = wide || (drawing(b) && room(body()) > 0.22 * cap(body()));
+          /* PAST A HEADING (2026-11-29, Kat: "too much negative space"). Where the next block is a heading and
+             the page in hand would end under 70% full, the drawing floats past the heading and its first block,
+             the way a textbook sets a figure at the top of the next page even when a new section has begun. */
+          if (floats && (+(b.dataset.bkWait || 0)) < 24 && body().children.length > 1 && queue.length > 1 &&
+              /^H[23]$/.test(queue[0].tagName) && room(body()) > 0.3 * cap(body()) &&
+              !/^H[23]$/.test(queue[1].tagName) && !(queue[1].classList && queue[1].classList.contains('fig')) &&
+              !drawing(queue[1]) && !(queue[1].dataset && queue[1].dataset.newpage !== undefined)) {
+            body().removeChild(b);
+            tally.wait++;
+            b.dataset.bkWait = (+(b.dataset.bkWait || 0)) + 1;
+            queue.splice(2, 0, b);
+            continue;
+          }
           if (floats && (+(b.dataset.bkWait || 0)) < 24 && body().children.length > 1 && room(body()) > 120 &&
               queue.length && !/^H[23]$/.test(queue[0].tagName) &&
               !(queue[0].classList && queue[0].classList.contains('fig')) &&
@@ -5247,20 +5473,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           /* A drawing may give up to 8% of its height before its labels fall under the floor (FIGFLOOR). If
              that is all it takes to finish the page in hand, it stays there rather than starting a page of
              its own and leaving a short one behind. */
-          if (drawing(b)) {
-            var sv = b.querySelector('svg');
-            if (sv) {
-              sv.style.maxHeight = '';
-              var nat0 = sv.getBoundingClientRect().height, fl0 = floorOf(sv);
-              for (var z = 0; z < 3 && !fits(body()); z++) {
-                var ov = body().scrollHeight - cap(body());
-                var hh = sv.getBoundingClientRect().height;
-                if (hh - ov < nat0 * fl0) break;
-                sv.style.maxHeight = (hh - ov - 2) + 'px';
-              }
-              if (fits(body())) { advance(false); continue; }
-              sv.style.maxHeight = '';
-            }
+          if (drawing(b) && b.querySelector('svg')) {
+            if (squeeze(b, body())) { advance(false); continue; }
+            unsqueeze(b);
           }
           body().removeChild(b);
           var head = body().lastElementChild;
@@ -5346,11 +5561,21 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     });
 
     /* one column under a figure, not one column and an empty one */
-    [].forEach.call(document.querySelectorAll('.undercols'), function (u) {
-      var cols = u.children;
-      if (cols[1] && !cols[1].children.length) { u.classList.add('one'); cols[1].remove(); }
-      if (cols[0] && !cols[0].children.length) u.remove();
-    });
+    function tidyUnder() {
+      [].forEach.call(document.querySelectorAll('.undercols'), function (u) {
+        var cols = u.children;
+        if (cols[1] && !cols[1].children.length) { u.classList.add('one'); cols[1].remove(); }
+        if (cols[0] && !cols[0].children.length) u.remove();
+      });
+      /* a column beside a drawing that found no text to take gives the drawing its width back */
+      [].forEach.call(document.querySelectorAll('.sidewrap'), function (w) {
+        var col = w.querySelector('.sidecol'), fc = w.querySelector('.figcol');
+        if (col.children.length || fc.querySelector('.undercols')) return;
+        while (fc.firstChild) w.parentNode.insertBefore(fc.firstChild, w);
+        w.remove();
+      });
+    }
+    tidyUnder();
 
     /* PULL UP. The first pass places each block where it falls, and a drawing that wants a whole spread leaves
        the page before it short: at 1280 that was 29 of 96 pages under 70% of their height in ink, at 1920 26 of
@@ -5361,23 +5586,62 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     (function pullUp() {
       var boxes = [].slice.call(document.querySelectorAll('.pgin'));
       var moved = 0;
+      /* A RECTO LEFT BLANK by a drawing that took the next spread whole (two sheets at 1280, 2026-12-01) is
+         still a page of its chapter: it asks for text like any short page, under its verso's chapter. */
+      function blankRecto(k) {
+        var pg = k.closest('.pg'), sp = pg && pg.parentNode;
+        if (!pg || k.children.length) return null;
+        /* a column under a drawing that gave its text up to the page before refills from the text after */
+        if (k.parentNode.classList.contains('undercols') || k.classList.contains('sidecol')) return pg.dataset.ch || null;
+        if (pg.querySelectorAll('.pgin').length !== 1) return null;
+        var pgs = sp ? sp.querySelectorAll('.pg') : [];
+        if (pgs.length !== 2 || pgs[1] !== pg || !pgs[0].dataset.ch) return null;
+        return pgs[0].dataset.ch;
+      }
       for (var i = 0; i < boxes.length - 1; i++) {
         var a = boxes[i];
-        if (a.classList.contains('figslot') || !a.children.length) continue;
-        var pgA = a.closest('.pg');
+        /* a page holding nothing but a section gap (its section was pulled up a page) is empty */
+        if (a.children.length && [].every.call(a.children, function (c) { return c.classList.contains('chgap'); }))
+          while (a.firstChild) a.removeChild(a.firstChild);
+        var chA0 = blankRecto(a);
+        if (a.classList.contains('figslot') || (!a.children.length && !chA0)) continue;
+        var pgA = a.closest('.pg'), hadCh = !!pgA.dataset.ch;
         for (var guard = 0; guard < 12; guard++) {
           if (a.scrollHeight > 0.88 * cap(a)) break;
-          var j = i + 1, nxt = null;
-          while (j < boxes.length && !boxes[j].children.length) j++;
+          var j = i + 1, nxt = null, overFig = false;
+          /* FLOAT PAST A PLATE (2026-12-01). A drawing that takes a spread to itself is a float, the way a
+             textbook sets a plate on the next opening: the text after it may come up to finish the page in
+             front of it. Only text, only inside the chapter, and never a heading, so the drawing stays in
+             the section that cites it and the words keep their order. */
+          while (j < boxes.length && (!boxes[j].children.length || boxes[j].classList.contains('figslot'))) {
+            if (boxes[j].classList.contains('figslot') && boxes[j].children.length) overFig = true;
+            j++;
+          }
           if (j >= boxes.length) break;
           nxt = boxes[j];
-          if (nxt.classList.contains('figslot')) break;
           var pgB = nxt.closest('.pg');
           /* a page with no chapter on it is the cover, and the cover is a boundary like any other: without
              this, chapter 00's kicker was pulled up under the contents */
-          if (!pgA || !pgB || pgA.dataset.ch !== pgB.dataset.ch) break;
+          var chA = (pgA && pgA.dataset.ch) || chA0;
           var blk = nxt.firstElementChild;
-          if (!blk || (blk.classList && blk.classList.contains('fig')) || blk.querySelector('svg')) break;
+          /* A RECTO LEFT BLANK at a chapter's end takes the next chapter's opening, the way this book runs every
+             chapter on where a page has room: the words keep their order, and a book does not print a blank
+             page mid-volume. Only a whole empty page (not a column), only at the next chapter's own title, and
+             only where that spread marks no other chapter's start, so the contents still land on it. */
+          var spA = pgA && pgA.parentNode, spB = pgB && pgB.parentNode;
+          if (pgA && pgB && chA && pgB.dataset.ch && chA !== pgB.dataset.ch && chA0 && !a.children.length &&
+              !a.parentNode.classList.contains('undercols') && !a.classList.contains('sidecol') &&
+              blk && blk.tagName === 'H2' && spA && (!spA.dataset.chapStart || spA.dataset.chapStart === pgB.dataset.ch)) {
+            chA = pgB.dataset.ch;
+            pgA.dataset.ch = chA;
+            spA.dataset.chapStart = chA;
+            if (spB.dataset.chapStart === chA) delete spB.dataset.chapStart;
+          }
+          if (!pgA || !pgB || !chA || chA !== pgB.dataset.ch) break;
+          /* a paragraph carries inline SVG of its own (the highlighter under a peptide's name): the test is a
+             drawing in a scroll box or a figure, not "contains an svg", which kept every such paragraph down */
+          if (!blk || (blk.classList && blk.classList.contains('fig')) || blk.querySelector('.scroll svg, .struct svg, .fig svg')) break;
+          if (overFig && (/^H[1-4]$/.test(blk.tagName) || (blk.classList && (blk.classList.contains('k') || blk.classList.contains('chgap'))))) break;
           if (blk.dataset && blk.dataset.newpage !== undefined) break;
           /* the next piece of the same table joins the piece already on this page, row by row, rather than
              sitting under it as a second table with its own header */
@@ -5395,14 +5659,18 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             break;
           }
           a.appendChild(blk);
+          if (!pgA.dataset.ch) { pgA.dataset.ch = chA; pgA.classList.remove('blank'); }
           /* a whole block that was all its page held would leave that page blank in the middle of the book (1920,
              once footnotes took their room): it stays where it is */
-          if (fits(a) && !nxt.children.length) { nxt.appendChild(blk); notes(pgA); break; }
+          /* (a column under a drawing may give up its last block: it refills from the text after it, and a
+             column left empty at a chapter's end is dropped, the drawing standing alone) */
+          if (fits(a) && !nxt.children.length && !nxt.parentNode.classList.contains('undercols') &&
+              !nxt.classList.contains('sidecol')) { nxt.appendChild(blk); notes(pgA); break; }
           if (fits(a)) { moved++; continue; }
           var slack = parseFloat(getComputedStyle(blk).marginBottom) || 0, parts = null;
           /* a table or list is pulled up by whole rows: a Range cut through a table left an empty row at the
              head of the next page, or a header with no rows at the foot of this one (the matrix on a phone) */
-          if (blk.querySelector('table, dl')) {
+          if (blk.matches('table, dl') || blk.querySelector('table, dl')) {
             parts = rowCut(blk, a);
             if (parts) { nxt.insertBefore(parts[1], nxt.firstChild); moved++; break; }
             a.removeChild(blk);
@@ -5424,6 +5692,20 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           nxt.insertBefore(blk, nxt.firstChild);
           break;
         }
+        if (chA0 && !hadCh && !a.children.length) delete pgA.dataset.ch;
+        /* a chapter title that crossed onto an empty recto and could bring nothing after it goes back */
+        if (a.children.length && [].every.call(a.children, function (c) { return /^H[1-4]$/.test(c.tagName); }) &&
+            chA0 && pgA.parentNode.dataset.chapStart === pgA.dataset.ch) {
+          var back = boxes[i + 1];
+          while (back && !back.children.length) back = boxes[boxes.indexOf(back) + 1];
+          if (back) {
+            var nsp = back.closest('.spread');
+            while (a.lastChild) back.insertBefore(a.lastChild, back.firstChild);
+            nsp.dataset.chapStart = pgA.dataset.ch;
+            delete pgA.parentNode.dataset.chapStart;
+            pgA.dataset.ch = chA0;
+          }
+        }
         /* a heading must not be the last thing on a page it was pulled onto */
         var last = a.lastElementChild;
         if (last && a.children.length > 1 &&
@@ -5434,6 +5716,44 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       }
       window.__pulled = moved;
     })();
+    tidyUnder();
+    /* WIDOW (2026-12-01). A tail cut as two lines in the narrow column beside a drawing can reflow to one line
+       in the wider column under it, a single line at the head of a box. The head gives it another line, as
+       many times as it takes, while the head keeps two; otherwise the pair stays as it was cut. */
+    (function widows() {
+      var all = [].slice.call(document.querySelectorAll('.pgin'));
+      all.forEach(function (tb, ix) {
+        for (var round = 0; round < 3; round++) {
+          var tail = tb.firstElementChild;
+          if (!tail || tail.tagName !== 'P' || !tail.classList.contains('cont')) return;
+          var lh = parseFloat(getComputedStyle(tail).lineHeight) || 24;
+          if (tail.getBoundingClientRect().height >= lh * 1.6) return;
+          var j = ix - 1;
+          while (j >= 0 && (!all[j].children.length || all[j].classList.contains('figslot'))) j--;
+          var hb = all[j], head = hb && hb.lastElementChild;
+          if (!head || head.tagName !== 'P') return;
+          var top = head.getBoundingClientRect().top, hl = head.getBoundingClientRect().height;
+          if (hl < lh * 3.6) return;                           /* the head would keep under two lines */
+          var after = tail.nextSibling;
+          while (tail.firstChild) head.appendChild(tail.firstChild);
+          tb.removeChild(tail);
+          var parts = cut(head, hb, 0, top + hl - lh + 2);
+          if (parts) { hb.replaceChild(parts[0], head); parts[1].classList.add('cont'); tb.insertBefore(parts[1], after); }
+          if (!parts || !fits(tb) || !fits(hb)) {             /* put the pair back as it was cut */
+            if (parts) {
+              while (parts[1].firstChild) parts[0].appendChild(parts[1].firstChild);
+              tb.removeChild(parts[1]);
+              head = parts[0];
+            }
+            var back = cut(head, hb, 0, top + hl + 2);
+            if (back) { hb.replaceChild(back[0], head); back[1].classList.add('cont'); tb.insertBefore(back[1], after); }
+            return;
+          }
+        }
+      });
+    })();
+    /* a section gap left last on its page, its section pulled away or moved on, is dead space at the foot */
+    [].forEach.call(document.querySelectorAll('.pgin > .chgap:last-child'), function (g) { g.remove(); });
 
     /* a spread opened for content that never arrived (the end of a chapter) is dropped */
     spreads = spreads.filter(function (sp) {
@@ -5466,6 +5786,15 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     spreads.forEach(function (sp, i) {
       if (sp.dataset.chapStart) chapSpread[sp.dataset.chapStart] = i;
     });
+    /* A chapter starts on the spread its first block landed on. The mark set when the chapter opened goes
+       stale once a later pass moves that block (a heading carried into its drawing, a recto that took the
+       opening, a page folded into a drawing spread): chapter 07's contents link landed one spread early. */
+    chapters.forEach(function (c) {
+      for (var k = 0; k < c.blocks.length; k++) {
+        var s0 = c.blocks[k].closest && c.blocks[k].closest('.spread');
+        if (s0) { var ix = spreads.indexOf(s0); if (ix >= 0) chapSpread[c.id] = ix; break; }
+      }
+    });
     /* FOOTER. Every page but the cover and a blank one carries one band at its foot, in the same place:
        the folio on the outer edge, the chapter number and title, and one thing the reader can use next —
        on a chapter's last page the next chapter's name; where the next page opens a section, that section;
@@ -5478,7 +5807,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       s.dataset.ch = cid;
       [].forEach.call(s.querySelectorAll('.pg'), function (pg) {
         var ch = chapters.filter(function (c) { return c.id === (pg.dataset.ch || cid); })[0];
-        var empty = !pg.querySelector('.pgin').children.length;
+        var empty = ![].some.call(pg.querySelectorAll('.pgin'), function (k) { return k.children.length; });
         if (empty) pg.classList.add('blank');
         if (ch && !ch.cover && !empty) flat.push({pg: pg, ch: ch});
       });
@@ -5529,10 +5858,14 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       /* A page that went compact while it was being filled may have room left once it is done: the quotes come
          back, from the first note on, as many as the page still holds. */
       var band = pg.querySelector(':scope > .pgfn');
-      if (!band || !band.classList.contains('compact')) return;
+      if (!band || band.hidden) return;
       function ok() { return [].every.call(pg.querySelectorAll('.pgin'), function (k) { return k.scrollHeight <= k.parentNode.clientHeight + 1; }); }
+      /* and a page whose content does not fit with every quote (a figure alone on its page, the unit too tall at
+         its label floor) drops quotes from the last note back until it does, before the last resort scales it */
+      var compact = band.classList.contains('compact');
+      if (!compact && ok()) return;
       var total = band.querySelectorAll('li').length;
-      for (var k = total; k > 0; k--) { notes(pg, k); if (ok()) return; }
+      for (var k = compact ? total : total - 1; k > 0; k--) { notes(pg, k); if (ok()) return; }
       notes(pg, 0);
     });
     forced = [];
@@ -5574,7 +5907,9 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         var tn = tw.currentNode, pe = tn.parentElement;
         if (!pe || pe.closest('svg') || !(tn.textContent || '').trim()) continue;
         var hp = parseFloat(getComputedStyle(pe).fontSize);
-        if (hp > 0) { lim = Math.max(lim, Math.min(1, 11 / hp)); hasText = true; }
+        /* text authored under 11 px (a sub- or superscript, a citation number) is not held to 11: it is already
+           under it, book_check does not gate it, and holding it there kept every captioned figure from scaling */
+        if (hp >= 11) { lim = Math.max(lim, Math.min(1, 11 / hp)); hasText = true; }
       }
       if (f < lim && (k.querySelector('svg') || hasText)) {
         bd.classList.add('tall');
@@ -5639,6 +5974,51 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     return f;
   }
 
+  /* The width a drawing needs for its smallest label to paint at 12 px: its smallest label in the outer svg's
+     own units (nested drawings and scaled groups included), scaled to 12, never wider than it was drawn. */
+  var SIDE_MIN = 340;
+  function sideGap() {
+    return 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gut')) || 18);
+  }
+  function drawW(fig) {
+    var l = Infinity, r = -Infinity;
+    [].forEach.call(fig.querySelectorAll('svg'), function (sv) {
+      if (sv.parentNode.closest('svg')) return;
+      var b = sv.getBoundingClientRect();
+      if (b.height > 40 && b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); }
+    });
+    return r > l ? r - l : 0;
+  }
+  function sideNeed(fig, px) {
+    /* Measured on what is painted: the drawings' joint width (panels side by side share it) scaled by how far
+       the smallest label is from `px`. A label's size is its font-size through its own transform to the screen;
+       text authored under 11 units (sub- and superscripts) is not a label. 0 when nothing is painted. */
+    px = px || 12;
+    var svs = [].filter.call(fig.querySelectorAll('svg'), function (sv) {
+      return !sv.parentNode.closest('svg') && sv.getBoundingClientRect().height > 40;
+    });
+    var left = Infinity, right = -Infinity, ratio = 0;
+    svs.forEach(function (sv) {
+      var outer = sv.getScreenCTM(), r = sv.getBoundingClientRect();
+      if (!outer || !r.width) return;
+      var base = Math.sqrt(Math.abs(outer.a * outer.d - outer.b * outer.c));
+      if (!base) return;
+      left = Math.min(left, r.left); right = Math.max(right, r.right);
+      var min = Infinity;
+      [].forEach.call(sv.querySelectorAll('text'), function (t) {
+        if (!(t.textContent || '').trim()) return;
+        var m = t.getScreenCTM();
+        if (!m) return;
+        var k = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)), fs = parseFloat(getComputedStyle(t).fontSize);
+        if (fs * k / base < 11) return;          /* authored under 11: a sub- or superscript */
+        if (fs * k < min) min = fs * k;
+      });
+      if (min < Infinity) ratio = Math.max(ratio, px / min);
+    });
+    if (!ratio || !(right > left)) return 0;
+    return Math.ceil((right - left) * ratio);
+  }
+
   function fitBlock(b, body) {
     var svg = b.querySelector('svg');
     if (!svg) return false;
@@ -5660,9 +6040,94 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     return b.getBoundingClientRect().height <= cap(body);
   }
 
-  /* A figure is a drawing, a key and a caption in one element. When all of it is too tall for the page even with
-     the drawing clamped, the parts after the drawing are shed into a continuation figure that flows on, so the
-     drawing is never split and never cropped. */
+  /* A figure: the atlas's numbered <figure class="fig">, drawing, key and caption in one element. */
+  function isFigure(b) { return !!(b && b.tagName === 'FIGURE' && b.classList.contains('fig')); }
+  function drawingsOf(b) {
+    return [].filter.call(b.querySelectorAll('svg'), function (sv) {
+      return !sv.parentNode.closest('svg') && sv.closest('.scroll, .struct, .cols, .fig') && sv.getBoundingClientRect().height > 40;
+    });
+  }
+  function unsqueeze(b) { drawingsOf(b).forEach(function (sv) { sv.style.maxHeight = ''; }); }
+  /* PLATE (2026-11-29). A figure laid across a two-page spread: each panel keeps the width it was drawn at, the
+     panels sit side by side where the spread has room, and the key and caption go into one legend column that
+     takes the width left over. Still one element: the legend is inside the figure. `unplate()` undoes it. */
+  function plate(b) {
+    if (b.classList.contains('plate')) return;
+    var leg = document.createElement('div');
+    leg.className = 'legend';
+    [].slice.call(b.children).forEach(function (c) {
+      if (c.matches('.scroll')) {
+        /* never wider than drawn: a panel without --vbw was laid out at the spread's whole width (1,843 px) */
+        var sv = c.querySelector('svg'), vb = sv && (sv.getAttribute('viewBox') || '').split(/[ ,]+/).map(parseFloat);
+        var w = (sv || c).getBoundingClientRect().width;
+        if (vb && vb[2] > 0) w = Math.min(w, vb[2]);
+        c.style.flex = '0 1 ' + Math.ceil(w) + 'px';
+        /* and never narrower than its labels allow: side by side on a 1,400 px spread, panel B of Figure 2
+           shrank to paint at 6.8 px; a panel that cannot keep 11 px wraps to the next row instead */
+        var floorW = sv ? sideNeed(c, 11) : 0;
+        if (floorW) c.style.minWidth = Math.min(floorW, Math.ceil(w)) + 'px';
+      }
+    });
+    /* a panel that is not a scroll box (Figure 2's three tiles in one row) gets the same floor */
+    [].slice.call(b.children).forEach(function (c) {
+      if (c.matches('.scroll, figcaption, .fkey, .k, dl, .figtitle') || !c.querySelector('svg')) return;
+      var fw0 = sideNeed(c, 11);
+      if (fw0) c.style.minWidth = Math.min(fw0, b.getBoundingClientRect().width) + 'px';
+    });
+    [].slice.call(b.children).forEach(function (c) {
+      if (c.matches('figcaption, .fkey, .k, dl')) leg.appendChild(c);
+    });
+    b.appendChild(leg);
+    b.classList.add('plate');
+    /* a panel's label floor was measured at the width it had before; it has its drawn width now */
+    [].forEach.call(b.querySelectorAll('svg'), function (sv) { sv.__floorKey = null; });
+    /* the legend goes where it makes the plate shortest: after the first panel, the second, ... */
+    var kids = [].slice.call(b.children).filter(function (c) { return c !== leg; });
+    kids.forEach(function (c, i) { c.style.order = 2 * i; });
+    var best = 0, bestH = Infinity;
+    for (var k = 0; k < kids.length; k++) {
+      leg.style.order = 2 * k + 1;
+      var h = b.getBoundingClientRect().height;
+      if (h < bestH - 1) { bestH = h; best = k; }
+    }
+    leg.style.order = 2 * best + 1;
+  }
+  function unplate(b) {
+    var leg = b.querySelector(':scope > .legend');
+    if (leg) { while (leg.firstChild) b.insertBefore(leg.firstChild, leg); leg.remove(); }
+    [].forEach.call(b.children, function (c) { c.style.flex = ''; c.style.order = ''; c.style.minWidth = ''; });
+    [].forEach.call(b.querySelectorAll('svg'), function (sv) { sv.__floorKey = null; });
+    b.classList.remove('plate');
+  }
+  /* SQUEEZE (2026-11-29). Shrink every drawing in a block together until the page `body` fits, each drawing only
+     as far as its own label floor (floorOf: its smallest painted label stays at 12 px). The height to give is
+     shared out in proportion to what each drawing can still give, so a two-panel figure does not take it all from
+     panel A. Returns whether the page fits; leaves the drawings at the size it reached either way. */
+  function squeeze(b, body) {
+    var svs = drawingsOf(b);
+    svs.forEach(function (sv) { sv.style.maxHeight = ''; });
+    if (fits(body)) return true;
+    var nat = svs.map(function (sv) { return sv.getBoundingClientRect().height; });
+    var low = svs.map(function (sv, i) { return nat[i] * floorOf(sv); });
+    for (var pass = 0; pass < 4; pass++) {
+      var over = body.scrollHeight - cap(body);
+      if (over <= 0) return true;
+      var cur = svs.map(function (sv) { return sv.getBoundingClientRect().height; });
+      var give = cur.reduce(function (a, h, i) { return a + Math.max(0, h - low[i]); }, 0);
+      if (give < 1) break;
+      var need = Math.min(give, over + 2);
+      svs.forEach(function (sv, i) {
+        var g = Math.max(0, cur[i] - low[i]);
+        if (g > 0) sv.style.maxHeight = Math.max(low[i], cur[i] - need * g / give) + 'px';
+      });
+      if (need >= give) break;
+    }
+    return fits(body);
+  }
+
+  /* A block with a drawing that is NOT a figure (a vial-drawer card row, a box with a scroll table): when all of
+     it is too tall for the page even with the drawing clamped, the parts after the drawing are shed into a
+     continuation that flows on. Never used on a figure (see A FIGURE IS ONE ELEMENT). */
   function shed(b, body) {
     if (fitBlock(b, body)) return null;
     var moved = [];
