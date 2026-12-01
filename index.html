@@ -567,6 +567,7 @@ footer{padding:96px 0 120px; font-size:var(--s2); color:var(--muted)}
   .pgin.figslot { display: flex; align-items: center; }
     .sidewrap { display: flex; flex-flow: row nowrap; align-items: stretch; gap: calc(var(--gut) * 2); height: 100%; }
   .sidewrap > .sidecol { flex: 1 1 0; min-width: 0; }
+  .sidewrap.titled { flex-direction: row-reverse; }
   .sidewrap > .figcol { flex: 0 0 auto; min-width: 0; display: flex; flex-flow: column nowrap; }
   .sidewrap > .figcol > .figslot { width: 100%; flex: none; }
   .sidewrap > .figcol > .undercols.flexu { flex: 1 1 0; min-height: 0; }
@@ -1017,6 +1018,7 @@ want=true; say(); arm();
  <div class="read">
  <p>Those messages have had a name since 1902, when Emil Fischer joined two glycines and called the product a <i>peptide</i>, after <i>peptone</i>, digested protein, from the Greek for "cooked" (standard history, not retrieved here). Read literally, the name is already a definition: a piece of protein the size digestion leaves behind.</p>
  <p>Digestion cuts one kind of link, the one every peptide is built from. Join the acid end of one amino acid to the amine end of the next and a water molecule leaves; that link is the peptide bond. Each amino acid is now a residue, a bead on a string (bond and term: standard chemistry, not retrieved here). Chemists use <i>peptide</i> loosely for any short chain, while the FDA draws its line at 40 residues: one more and the same kind of molecule is a biological product, under a different law.<sup class="ref"><a href="#r2">2</a></sup> With twenty kinds of bead, a 15-bead chain like <span data-p style="--c:var(--bpc)">BPC-157</span> is one of <math display="inline"><msup><mn>20</mn><mn>15</mn></msup><mo>≈</mo><mn>3.3</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></math> possible messages.</p>
+<p>Size is the reason to bother. Many of the body&#8217;s pathways run through one protein gripping another, across a face too large and too flat for a small molecule to cover, and a peptide can copy the stretch of protein that does the gripping.<sup class="ref"><a href="#r155">155</a></sup> What a short chain does badly is last: proteases cut it and cell membranes keep it out, which is why chemists now often close a chain into a ring to hold its shape against both.<sup class="ref"><a href="#r155">155</a></sup> Nor is the search finished. In 2019, chemists from an industry green-chemistry roundtable counted about 170 peptides in clinical trials and more than 200 in preclinical development,<sup class="ref"><a href="#r156">156</a></sup> and a 2021 review traced the hunt from human hormones to venoms and display libraries.<sup class="ref"><a href="#r1">1</a></sup></p>
  </div>
  </div></section><section class="ch chap" id="map" data-num="01" data-name="Each peptide’s effect begins at its own address in the cell"><div class="wrap">
  <h2><span class="chnum">01</span>Each peptide&#8217;s effect begins<br>at its own address in the cell</h2>
@@ -1235,6 +1237,7 @@ want=true; say(); arm();
  <div class="fkey"><span class="key"><i class="sw" data-s="ring" style="--c:var(--muted);background:color-mix(in srgb,var(--ink) 6%,var(--paper))"></i><i class="sw" data-s="ring" style="--c:var(--muted);background:color-mix(in srgb,var(--ink) 21%,var(--paper))"></i><i class="sw" data-s="ring" style="--c:var(--muted);background:color-mix(in srgb,var(--ink) 36%,var(--paper))"></i>N-terminus to C-terminus, faint to strong</span> <span class="key"><i class="sw" data-s="ring" style="--c:var(--ink);background:var(--paper);border-style:dashed;outline:3px solid var(--mark)"></i>Aib, non-natural</span> <span class="key"><i class="sw" data-s="ring" style="--c:var(--muted);background:var(--paper);outline:3px solid var(--mark)"></i>substituted or lipidated</span> <span class="key"><i class="sw" data-s="box" style="--b:var(--mark)"></i>linker</span></div>
  <figcaption><span class="k">Figure 4</span> <b>An Aib substitution at residue 8 and a C18 diacid tail raise GLP-1 half-life from about 1.5 minutes to a week.</b> Here the residue is Aib, aminoisobutyric acid, and the enzyme is dipeptidyl peptidase 4 (DPP-4).<sup class="ref"><a href="#r95">95</a></sup> GLP-1 numbering 7&#8288;–&#8288;37, one bead per residue. The tail reaches the chain through a &#947;-glutamate and two ethylene-glycol spacer units (OEG), read from semaglutide&#8217;s PubChem record (CID 56843331); no source read for this page writes the abbreviation out in words. Semaglutide from Lau et al. 2015, where the handle costs a threefold drop in receptor affinity against liraglutide and buys 46 hours of half-life in mini-pigs;<sup class="ref"><a href="#r18">18</a></sup> tirzepatide from Coskun et al. 2018 and Sun et al. 2022;<sup class="ref"><a href="#r21">21</a>,<a href="#r22">22</a></sup> native half-life from Knudsen &amp; Lau 2019.<sup class="ref"><a href="#r95">95</a></sup> Tirzepatide&#8217;s letters are omitted; they were not verified for this page.</figcaption>
 </figure>
+<p>Weight was not all it moved. SELECT randomised 17,604 people aged 45 or over with heart disease and overweight but no diabetes, one to one, to <span data-p style="--c:var(--glp)">semaglutide</span> or placebo, and followed them for a mean of 39.8 months. A non-fatal heart attack or stroke, or death from cardiovascular causes, came to 569/8,803 on the drug (6.5%) and 701/8,801 on placebo (8.0%), a hazard ratio of 0.80 whose 95% interval ran from 0.72 to 0.90. Novo Nordisk paid for the trial.<sup class="ref"><a href="#r148">148</a></sup></p>
  <figure class="fig" id="fig13" style="--capw:93.5%">
  <div class="scroll"><svg viewBox="-2 0 894 756" role="img" aria-label="Three panels on one scale. A: semaglutide held in the groove of the GLP-1 receptor in the membrane, its Gs protein below, an arrow to adenylyl cyclase, ATP going in and cyclic AMP coming out, with cAMP magnified beside it. B: cyclic AMP bound to protein kinase A and to EPAC2. C: glucose crossing GLUT1, the KATP channel shutting, calcium entering and a granule of insulin hexamers fusing with the membrane" style="--vbw:894px;">
 <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
@@ -1318,6 +1321,7 @@ want=true; say(); arm();
  <div class="fkey"><span class="key"><i class="sw" style="--c:var(--glp)"></i>GLP-1 agonist, and the cAMP it raises</span> <span class="key"><i class="sw" data-s="ring" style="--c:var(--ink);background:var(--paper)"></i>protein, traced from its structure</span> <span class="key"><i class="sw" style="--c:var(--ink)"></i>molecule, at the same scale</span></div>
  <figcaption><span class="k">Figure 5</span> <b>GLP-1 agonists raise cAMP in the beta&nbsp;cell, and cAMP amplifies a release of insulin that glucose itself gates.</b> A: semaglutide in the receptor&#8217;s groove, one bead a residue, and the Gs protein it works through<sup class="ref"><a href="#r115">115</a></sup>; the G&#945;s subunit holds adenylyl cyclase, which makes cAMP from ATP.<sup class="ref"><a href="#r118">118</a></sup> B: cAMP binds the regulatory subunits of protein kinase A, which lets its catalytic subunits go,<sup class="ref"><a href="#r119">119</a></sup> and binds EPAC2.<sup class="ref"><a href="#r120">120</a></sup> C: glucose crosses on GLUT1;<sup class="ref"><a href="#r121">121</a></sup> the ATP it yields shuts the K<sub>ATP</sub> channel,<sup class="ref"><a href="#r122">122</a></sup> the cell depolarises, calcium enters, and a granule of insulin hexamers<sup class="ref"><a href="#r123">123</a></sup> fuses with the membrane. Signalling after Drucker 2018 and Rowlands et al. 2018.<sup class="ref"><a href="#r19">19</a>,<a href="#r20">20</a></sup> Every protein is traced from the deposited coordinates named above and drawn at one unit per &#197;ngstr&#246;m, so the sizes can be read against each other and against the bar; the bilayers are at the thickness the OPM database fits each structure in.<sup class="ref"><a href="#r114">114</a></sup> Cyclic AMP, ATP and glucose are drawn from their PubChem structures at that same scale, with cAMP magnified &#215;&#8239;14 so its atoms can be read. The granule, the membranes and the calcium channel the ion enters through are schematic: the channel itself is not drawn. Insulin leaving only while glucose is high is what the gate means; on the clinical side, warning 5.5 of the Ozempic label gives the hypoglycaemia caution only for patients also taking insulin or an insulin secretagogue.<sup class="ref"><a href="#r98">98</a></sup></figcaption>
 </figure>
+<p>Stopping undoes much of the weight. In an extension of the 68-week trial above, 327 people were followed for a year after the drug and the diet-and-exercise support both ended; those who had been on <span data-p style="--c:var(--glp)">semaglutide</span> regained about two-thirds of the weight they had lost, and most of their cardiometabolic gains drifted back toward where they started.<sup class="ref"><a href="#r149">149</a></sup></p>
  <figure class="fig" id="figtrials" style="--capw:93.6%; --keyx:27.361%">
  <div class="scroll"><svg viewBox="24 0 826 304" role="img" aria-label="A bar chart of body weight lost: oral semaglutide 16.6% against 2.7% on placebo, retatrutide 25 to 28% against 3.9% on placebo, on one axis running to 30%" data-keyx="250" style="--vbw:826px;">
 <g font-size="14">
@@ -2558,6 +2562,7 @@ L 186.2 78.6
 </figure>
  <div class="fkey" data-print><span><b><span class="term" tabindex="0">Tyr8<span class="tc">tyrosine, residue 8</span></span>, <span class="term" tabindex="0">Ile9<span class="tc">isoleucine, residue 9</span></span>, <span class="term" tabindex="0">Phe10<span class="tc">phenylalanine, residue 10</span></span>, <span class="term" tabindex="0">Tyr11<span class="tc">tyrosine, residue 11</span></span></b> hydrophobic core. The hydrophobic core. Swap it for alanines and the peptide stays out of the nucleus. <span class="mu">measured, Kim 2018</span></span> <span><b><span class="term" tabindex="0">Lys14<span class="tc">lysine, residue 14</span></span> &#8594; Gln</b> longevity variant. One base swapped (m.1382A&gt;C) and the change is predicted to matter, though no retrieved study measures a weaker effect; the variant is enriched in long-lived Japanese. <span class="mu">association, Fuku 2015</span></span> <span><b><span class="term" tabindex="0">Arg2<span class="tc">arginine, residue 2</span></span>, <span class="term" tabindex="0">Arg13<span class="tc">arginine, residue 13</span></span>, <span class="term" tabindex="0">Lys14<span class="tc">lysine, residue 14</span></span>, <span class="term" tabindex="0">Arg16<span class="tc">arginine, residue 16</span></span></b> net +3, NLS-like. Net +3; the 13&#8211;16 run resembles a nuclear localisation signal (NLS), though MOTS-c has no known one. <span class="mu">chemistry; swapping this cluster did not block nuclear entry</span></span></div>
  <p>Old mice give the clearest result: at 22 months, treated ones ran 2.16 times as far on a treadmill as untreated, 19 animals against 18.<sup class="ref"><a href="#r37">37</a>,<a href="#r38">38</a></sup> People have had one trial, and of a close copy rather than the peptide itself: CB4211. Four weeks in 20 adults with obesity and fatty liver cut alanine aminotransferase (ALT), the enzyme a damaged liver leaks, by 21%, which is 25 points better than placebo, on 11 treated against 9 on placebo; weight only trended down.<sup class="ref"><a href="#r40">40</a></sup> Twenty people is a hint at a direction, not a result.</p>
+<p>Around that one trial, the human record is thin. A 2026 review of the published work found no pharmacokinetic or toxicology study of <span data-p style="--c:var(--mots)">MOTS-c</span> in any species; the only finished human trial used an engineered analog, and a trial of the unmodified sequence began enrolling in 2026 with no results yet. Blood levels measured with antibody kits, it adds, have not been confirmed by mass spectrometry.<sup class="ref"><a href="#r150">150</a></sup> People carry a natural experiment instead. An East Asian variant swaps lysine 14 for glutamine, K14Q, and makes a less active peptide.<sup class="ref"><a href="#r151">151</a></sup> It is commoner in Japanese sprint and power athletes than in endurance athletes, 6.5% against 2.9%,<sup class="ref"><a href="#r151">151</a></sup> and men who carry it run a higher risk of muscle loss and of type 2 diabetes, depending on their age and how active they are.<sup class="ref"><a href="#r152">152</a></sup> For now the strongest hint in people comes from genetics, not from a drug.</p>
  <p>Even so, <span data-p style="--c:var(--mots)">MOTS-c</span> matters. It is the clearest case of mitochondria talking back to the nucleus with peptides, the one shown to enter it,<sup class="ref"><a href="#r52">52</a>,<a href="#r53">53</a></sup> and it turns exercise into a drug target with a messenger the body already makes. For now that&#8217;s a research programme, not yet a product.</p>
  </div></section><section class="ch chap" id="bpc157" data-num="04" data-name="BPC-157 is a stomach-protein fragment tested almost only in rats"><div class="wrap">
  <h2><span class="chnum">04</span>BPC-157 is a stomach-protein fragment tested almost only in rats</h2>
@@ -3046,6 +3051,7 @@ L 186.2 78.6
  <h2><span class="chnum">05</span>On the skin or up&nbsp;the&nbsp;nose,<br>a&nbsp;peptide is read only&nbsp;where&nbsp;it&nbsp;lands</h2>
  <p>Tendon or gut, a needle is the usual price of a peptide. <span data-p style="--c:var(--smx)">Semax</span> skips it up the nose, <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide on the skin; they barely reach the blood and need not: each is read where it lands. <span data-p style="--c:var(--smx)">Semax</span> is a fragment of the stress hormone ACTH, and in rat hippocampus it raises the brain-growth factor BDNF about 1.4-fold;<sup class="ref"><a href="#r57">57</a></sup> its one human study retrieved here measured brain connectivity in 52 healthy adults against placebo, which is a long way from a stroke trial.<sup class="ref"><a href="#r102">102</a></sup> <span data-p style="--c:var(--mtx)">Matrixyl</span> and copper peptide work on the fibroblasts that make collagen.</p>
 <p>Oral <span data-p style="--c:var(--glp)">semaglutide</span> gets past the gut with a helper. It is pressed into a tablet with an absorption enhancer, SNAC, and in people and in dogs it crosses into the blood from the stomach itself, in a small zone around the dissolving tablet, where most small-molecule drugs cross further down, in the intestine. SNAC buffers the stomach around the tablet, which shields the peptide from its enzymes, and opens the way only for a while; the drug passes through the cells of the stomach lining, not between them, by a route the authors found specific to this compound.<sup class="ref"><a href="#r23">23</a></sup> A tablet, in other words, is a feat of formulation for one molecule, not a door that opens for every peptide.</p>
+<p>Octreotide made the same trip by a different door. A copy of the hormone somatostatin, it was approved in the United States as a capsule in June 2020, for people with acromegaly who already respond to octreotide or lanreotide injections, built on a transient permeation enhancer.<sup class="ref"><a href="#r153">153</a></sup> In four trials, patients switched from injections kept their disease under control with a similar run of side effects.<sup class="ref"><a href="#r153">153</a></sup> That door asks for a strict fast around each capsule and works by briefly loosening the seals between intestinal cells,<sup class="ref"><a href="#r154">154</a></sup> where <span data-p style="--c:var(--glp)">semaglutide</span>&#8217;s helper takes it through the cells of the stomach lining.<sup class="ref"><a href="#r23">23</a></sup></p>
  <figure class="fig" id="figroute" style="--capw:93.5%; --keyx:24.725%">
   <div class="scroll"><svg data-keyx="200" viewBox="-2 0 817 466" role="group" aria-label="Horizontal bars on a log scale, one row per route with its symbol: intravenous 100%; subcutaneous about 90%; intranasal about 1–10%; oral, with SNAC about 1%; oral, bare peptide about 0; topical about 0; rectal enema about 0" style="--vbw:817px;">
   <g font-size="14">
@@ -3293,7 +3299,7 @@ L 186.2 78.6
  
  </div></section><section class="ch chap" id="supply" data-num="07" data-name="Made in days, a peptide chain leaves the factory in different envelopes"><div class="wrap">
  <h2><span class="chnum">07</span>Made in days, a peptide chain leaves the factory <br class="w">in different&nbsp;envelopes</h2>
- <p>Vials sold online typically start life as a necklace. Chemists thread amino acids one at a time onto a plastic bead in a tank, then cut the chain loose, wash it and freeze-dry it;<sup class="ref"><a href="#r107">107</a>,<a href="#r108">108</a></sup> a 15-bead peptide is fifteen turns of the loop. Biology has a second way, the one used for human insulin: hand the gene to a living cell and let it brew.<sup class="ref"><a href="#r107">107</a></sup> A pharmacy pen is usually brewed, then finished by chemistry. Either way the chain is done in days (typical times, marked as estimates in Figure 15). What differs is the envelope: the same kind of molecule can leave the factory as a branded pen, a pharmacist&#8217;s vial or a website&#8217;s &#8220;research only&#8221; vial. Which envelope is the vial in the post?</p>
+ <p>Vials sold online typically start life as a necklace. Chemists thread amino acids one at a time onto a plastic bead in a tank, then cut the chain loose, wash it and freeze-dry it;<sup class="ref"><a href="#r107">107</a>,<a href="#r108">108</a></sup> a 15-bead peptide is fifteen turns of the loop. Each turn has a cost in waste: chemists from a pharmaceutical green-chemistry roundtable wrote in 2019 that the method still runs mostly on legacy technology, with large amounts of highly hazardous reagents and solvents.<sup class="ref"><a href="#r156">156</a></sup> Biology has a second way, the one used for human insulin: hand the gene to a living cell and let it brew.<sup class="ref"><a href="#r107">107</a></sup> A pharmacy pen is usually brewed, then finished by chemistry. Either way the chain is done in days (typical times, marked as estimates in Figure 15). What differs is the envelope: the same kind of molecule can leave the factory as a branded pen, a pharmacist&#8217;s vial or a website&#8217;s &#8220;research only&#8221; vial. Which envelope is the vial in the post?</p>
  <figure class="fig" id="figtime" style="--capw:93.5%">
   <div class="scroll"><svg class="wide" viewBox="18 0 842 306" role="img" aria-label="A log time axis from one hour to one hundred thousand hours. Chemistry: one coupling, 1 to 3 hours; a 15 to 31-mer chain, 1 to 4 days. Quality and release: a tested vial, 1 to 3 weeks; a released GMP batch, months. Clinical development: a medicine, about a decade; semaglutide, from its synthesis in 2007 to 2008: first in human 2010 to 2012, SUSTAIN phase 3 2014 to 2016, approved 5 December 2017" style="--vbw:842px;">
     <g font-size="14">
@@ -3911,6 +3917,7 @@ io.observe(f);
  <div class="fkey"><span class="key"><i class="sw" data-s="bar" style="background:color-mix(in srgb,var(--green) 30%,var(--paper))"></i>cost-based range</span> <span class="key"><i class="sw" data-s="ring"></i>negotiated US price</span> <span class="key"><i class="sw"></i>US list price</span></div>
  <figcaption><span class="k">Figure 23</span> <b>Semaglutide&#8217;s US list price is 285&nbsp;to&nbsp;1,500&nbsp;times its modelled production cost.</b> Cost-based prices from Barber et al. 2024, modelling the active pharmaceutical ingredient (API), formulation, logistics and a profit allowance;<sup class="ref"><a href="#r8">8</a></sup> TrumpRx and Medicare prices as announced 6 November 2025;<sup class="ref"><a href="#r9">9</a></sup> the $1,349 list price, for 28 days, is Novo Nordisk&#8217;s own, from its price page.<sup class="ref"><a href="#r134">134</a></sup></figcaption>
 </figure>
+<p>A second estimate lands in the same place. A 2023 study found a 30-day course of <span data-p style="--c:var(--glp)">semaglutide</span> priced at $804 in the United States and $95 in Turkey, against an estimated minimum price of $40 that covers its ingredients, formulation, tax and a 10% profit margin; <span data-p style="--c:var(--glp)">liraglutide</span>, the older <span data-p style="--c:var(--glp)">GLP-1</span> drug, ran from $1,418 in the United States to $252 in Norway, against $50.<sup class="ref"><a href="#r157">157</a></sup></p>
  </div>
   <div class="unfold appx"><h3 class="foldhead">one turn of the synthesis cycle</h3>
   
@@ -4222,7 +4229,7 @@ io.observe(f);
  </div>
  </div></section><section class="ch chap" id="refs" data-num="R" data-name="References"><div class="wrap">
  <h2><span class="chnum">R</span>References</h2>
- <p class="k">147 references, retrieved 2026-11-05 to 2026-11-22, DOIs checked against Crossref, web sources dated</p>
+ <p class="k">157 references, retrieved 2026-11-05 to 2026-11-22, DOIs checked against Crossref, web sources dated</p>
  <ol class="refs">
   <li id="r1">Muttenthaler M, King GF, Adams DJ, Alewood PF (2021). Trends in peptide drug discovery. <i>Nat Rev Drug Discov</i>, 20(4), 309–325. <a href="https://doi.org/10.1038/s41573-020-00135-8">doi:10.1038/s41573-020-00135-8</a>. &#8220;Since the introduction of insulin almost a century ago, more than 80 peptide drugs have reached the market for a wide range of diseases&#8221;.</li>
   <li id="r2">US Food and Drug Administration (2020). Definition of the term "biological product": final rule, 21 CFR 600.3(h); effective 21 Feb 2020. <a href="https://www.fda.gov/media/123882/download">fda.gov/media/123882</a>. &#8220;FDA considers any amino acid polymer composed of 40 or fewer amino acids to be a peptide and not a protein&#8221;.</li>
@@ -4371,6 +4378,16 @@ io.observe(f);
   <li id="r145">Lee E, Burgess K (2025). Safety of intravenous infusion of BPC157 in humans: a pilot study. <i>Altern Ther Health Med</i>, 31(5), 20&#8211;24. PMID 40131143. <a href="https://pubmed.ncbi.nlm.nih.gov/40131143/">pubmed.ncbi.nlm.nih.gov/40131143</a>. &#8220;Two patients participated&#8221;; &#8220;each of whom had received intravenous BPC-157 before this trial&#8221;.</li>
   <li id="r146">J&#243;zwiak M, Bauer M, Kamysz W, Kleczkowska P (2025). Multifunctionality and possible medical application of the BPC 157 peptide: literature and patent review. <i>Pharmaceuticals (Basel)</i>, 18(2), 185. <a href="https://doi.org/10.3390/ph18020185">doi:10.3390/ph18020185</a>. &#8220;BPC 157 has been offered for sale on many websites&#8221;; &#8220;a number of patent applications and granted patents&#8221;.</li>
   <li id="r147">Wilding JPH, Batterham RL, Calanna S, Davies M, Van Gaal LF, Lingvay I, et al. (2021). Once-weekly semaglutide in adults with overweight or obesity. <i>N Engl J Med</i>, 384(11), 989&#8211;1002. <a href="https://doi.org/10.1056/NEJMoa2032183">doi:10.1056/NEJMoa2032183</a>. &#8220;The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo&#8221;.</li>
+  <li id="r148">Lincoff AM, Brown-Frandsen K, Colhoun HM, Deanfield J, Emerson SS, Esbjerg S, et al. (2023). Semaglutide and cardiovascular outcomes in obesity without diabetes. <i>N Engl J Med</i>, 389(24), 2221&#8211;2232. <a href="https://doi.org/10.1056/NEJMoa2307563">doi:10.1056/NEJMoa2307563</a>. &#8220;A total of 17,604 patients were enrolled; 8803 were assigned to receive semaglutide and 8801 to receive placebo&#8221;; &#8220;A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90&#8221;.</li>
+  <li id="r149">Wilding JPH, Batterham RL, Davies M, Van Gaal LF, Kandler K, Konakli K, et al. (2022). Weight regain and cardiometabolic effects after withdrawal of semaglutide: the STEP 1 trial extension. <i>Diabetes Obes Metab</i>, 24(8), 1553&#8211;1564. <a href="https://doi.org/10.1111/dom.14725">doi:10.1111/dom.14725</a>. &#8220;At week 68, treatments (including lifestyle intervention) were discontinued&#8221;; &#8220;participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables&#8221;.</li>
+  <li id="r150">Gallacher DM, Jain A, Anwar AI, Yong RJ, Deer TR, Hasoon JJ, Robinson CL (2026). MOTS-c: a narrative review of cell and molecular, preclinical, clinical, and regulatory literature in regenerative, longevity, and pain medicine. <i>Biomedicines</i>, 14(11), 2698. <a href="https://doi.org/10.3390/biomedicines14112698">doi:10.3390/biomedicines14112698</a>. &#8220;No dedicated pharmacokinetic or toxicology study of MOTS-c has been published in any species, and the only completed human trial used an engineered analog rather than the peptide sequence itself&#8221;; &#8220;Circulating concentrations measured by immunoassay have not been corroborated by mass spectrometry&#8221;.</li>
+  <li id="r151">Kumagai H, Natsume T, Kim SJ, Tobina T, Miyamoto-Mikami E, Shiose K, et al. (2022). The MOTS-c K14Q polymorphism in the mtDNA is associated with muscle fiber composition and muscular performance. <i>Biochim Biophys Acta Gen Subj</i>, 1866(2), 130048. <a href="https://doi.org/10.1016/j.bbagen.2021.130048">doi:10.1016/j.bbagen.2021.130048</a>. &#8220;a variant of MOTS-c that has less biological activity&#8221;; &#8220;the C allele frequency was higher in the order of sprint/power athletes (6.5%), controls (5.1%), and endurance athletes (2.9%)&#8221;.</li>
+  <li id="r152">Kumagai H, Kim SJ, Miller B, Zempo H, Tanisawa K, Natsume T, et al. (2024). MOTS-c modulates skeletal muscle function by directly binding and activating CK2. <i>iScience</i>, 27(11), 111212. <a href="https://doi.org/10.1016/j.isci.2024.111212">doi:10.1016/j.isci.2024.111212</a>. &#8220;Male K14Q MOTS-c carriers exhibited a higher risk of sarcopenia and type 2 diabetes (T2D) in an age- and physical-activity-dependent manner&#8221;.</li>
+  <li id="r153">Uygur MM, Villanova M, Frara S, Giustina A (2024). Clinical pharmacology of oral octreotide capsules for the treatment of acromegaly. <i>touchREV Endocrinol</i>, 20(1), 37&#8211;42. <a href="https://doi.org/10.17925/EE.2024.20.1.9">doi:10.17925/EE.2024.20.1.9</a>. &#8220;In June 2020, with the integration of Transient Permeation Enhancer&#174; technology, oral octreotide capsules (OOCs) received regulatory approval from the US Food and Drug Administration&#8221;; &#8220;The trials resulted in the maintenance of biochemical control after switching from injectable SRLs to OOCs, with a comparable side-effect profile&#8221;.</li>
+  <li id="r154">Padakanti SC, Nathani A, Aare M, Bagde A, Li Y, Sun L, et al. (2026). Comprehensive design and characterization of pH-gradient-loaded donkey-milk exosomes for oral octreotide delivery: a bench-to-in silico roadmap. <i>Int J Pharm</i>, 695, 126768. <a href="https://doi.org/10.1016/j.ijpharm.2026.126768">doi:10.1016/j.ijpharm.2026.126768</a>. &#8220;its clinical utility is often constrained by strict fasting requirements and reliance on the transient disruption of intestinal tight junctions&#8221;.</li>
+  <li id="r155">Cheng J, Zhou J, Kong L, Wang H, Zhang Y, Wang X, et al. (2023). Stabilized cyclic peptides as modulators of protein&#8211;protein interactions: promising strategies and biological evaluation. <i>RSC Med Chem</i>, 14(12), 2496&#8211;2508. <a href="https://doi.org/10.1039/d3md00487b">doi:10.1039/d3md00487b</a>. &#8220;the large size and relative flatness of PPI interfaces make them challenging molecular targets for conventional drug modalities&#8221;; &#8220;their inherently poor proteolysis resistance and cell permeability inevitably hamper their biomedical applications&#8221;.</li>
+  <li id="r156">Isidro-Llobet A, Kenworthy MN, Mukherjee S, Kopach ME, Wegner K, Gallou F, et al. (2019). Sustainability challenges in peptide synthesis and purification: from R&amp;D to production. <i>J Org Chem</i>, 84(8), 4615&#8211;4628. <a href="https://doi.org/10.1021/acs.joc.8b03001">doi:10.1021/acs.joc.8b03001</a>. &#8220;approximately 170 in clinical trials, and &gt;200 in preclinical development&#8221;; &#8220;use of large amounts of highly hazardous reagents and solvents and little focus on green chemistry and engineering&#8221;.</li>
+  <li id="r157">Levi J, Wang J, Venter F, Hill A (2023). Estimated minimum prices and lowest available national prices for antiobesity medications: improving affordability and access to treatment. <i>Obesity (Silver Spring)</i>, 31(5), 1270&#8211;1279. <a href="https://doi.org/10.1002/oby.23725">doi:10.1002/oby.23725</a>. &#8220;Semaglutide 30-day course prices ranged from $804 (United States) to $95 (Turkey) while the EMP was $40&#8221;; &#8220;Liraglutide prices ranged from $1418 (United States) to $252 (Norway) while the EMP was $50&#8221;.</li>
  </ol>
  <div class="unfold boxed" id="limits"><h3 class="foldhead bx bx0">what this page does not claim, and why</h3>
   <p class="bx bx1" style="font-size:14px">GHK's "200 → 80 ng/mL" plasma decline: repeated in reviews, no primary measurement found. BPC-157 "stable in gastric juice": asserted, not measured in a retrieved study. Oral semaglutide "~1% bioavailability": commonly quoted, not confirmed in the retrieved paper. Tirzepatide's residue letters and the Selank sequence: from memory, so omitted. MOTS-c's WADA status: secondary sources only. Reference 10's WADA PDF is a national agency's hosted copy of the WADA list. Market-size figures are analyst estimates, shown as a range. Secondary reports are the only source for the 2024-12 warning-letter date and the "19 peptides" count of September 2023; FDA's own page confirms the 29 Sep 2023 date for several of them.</p>
@@ -4876,6 +4893,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         if (b.classList) b.classList.remove('figtitle');
         /* a block's place in the queue is decided afresh at every width (a plate at 1920 is not one at 1440) */
         if (b.dataset) { delete b.dataset.bkPlate; delete b.dataset.bkWait; delete b.dataset.bkWide; }
+        b.__folded = false;
         (b.__home || c.node).appendChild(b);
       });
     });
@@ -5116,6 +5134,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
     var sp = null, slot = 0, bods = [], page = 0, chapPage = {}, cuts = [];
     var tally = {wideWait: 0, wideNow: 0, wait: 0, under: 0, solo: 0, side: 0, fold: 0};
     window.__tally = tally;
+    window.__chapters = chapters;          /* the blocks in source order, for scripts/order_check.cjs */
 
     function newSpread(full, one) {
       sp = makeSpread(full, one); bods = bodies(sp); slot = 0;
@@ -5145,14 +5164,24 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
        in the outer columns of a three-column page. Reading order holds: the column comes first, the drawing is
        a float, the text under it follows. A column narrower than SIDE_MIN would read as a strip, so below it
        the drawing keeps its width and the two columns under it, as before. */
+    /* NEVER BY SHRINKING THE DRAWING (2026-12-01, later). The column first took its room from the drawing: set at
+       its 12 px width, the cell map (Figure 3) at 1280 lost a sixth of its width for a column of text beside it,
+       and the full-size drawing with nothing beside it read better. The column now opens only where the drawing
+       keeps the width and the label size it has on the spread (`drawW`, `minLabel`), and the unit fits as it
+       is; otherwise the drawing keeps the spread and the text runs under it. */
     function sideOpen(slotBox) {
       if (window.innerWidth <= DUPLEX) return false;
       var box = slotBox.parentNode, fig = slotBox.firstElementChild;
       if (!isFigure(fig) || fig.classList.contains('plate') || slotBox.children.length !== 1) return false;
-      var need = sideNeed(fig), gap = sideGap();
-      if (!need || box.clientWidth - need - gap < SIDE_MIN) return false;
+      var need = drawW(fig), m0 = minLabel(fig), gap = sideGap(), fcs = getComputedStyle(fig);
+      var inset = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .reduce(function (a, k) { return a + (parseFloat(fcs[k]) || 0); }, 0);
+      if (!need || !m0 || box.clientWidth - need - inset - gap < SIDE_MIN) return false;
       var wrap = document.createElement('div');
       wrap.className = 'sidewrap';
+      /* a drawing that opens its section (its heading rides in it) stands first, its own text to its right; where
+         a FOLD filled the column with the section before, that text stays on the left, read first */
+      if (fig.querySelector(':scope > .figtitle') && !fig.__folded) wrap.classList.add('titled');
       var col = document.createElement('div');
       col.className = 'pgin sidecol';
       var figcol = document.createElement('div');
@@ -5162,13 +5191,14 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       wrap.appendChild(col);
       wrap.appendChild(figcol);
       figcol.appendChild(slotBox);
-      /* the label floor was measured at the width the drawing had; it is narrower now */
-      [].forEach.call(fig.querySelectorAll('svg'), function (sv) { sv.__floorKey = null; sv.style.maxHeight = ''; });
       var wasSlot = slotBox.classList.contains('figslot');
       slotBox.classList.add('figslot');
-      /* narrower, the caption wraps longer: the drawing gives height within its label floor, and where the
-         unit still will not fit, the column goes and the drawing keeps the spread's width */
-      if (!fits(slotBox) && !squeeze(fig, slotBox)) {
+      /* the figure's own inset sits between the column edge and the drawing */
+      var short = need - drawW(fig);
+      if (short > 0) figcol.style.width = (need + Math.ceil(short)) + 'px';
+      /* narrower, the caption wraps longer: where the unit no longer fits, or any label paints smaller than it
+         did on the spread, the column goes and the drawing keeps the spread's width */
+      if (!fits(slotBox) || minLabel(fig) < m0 - 0.05) {
         box.insertBefore(slotBox, wrap);
         wrap.remove();
         if (!wasSlot) slotBox.classList.remove('figslot');
@@ -5270,7 +5300,11 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
            turn. It never waits past a heading, so it stays inside the section that cites it, but inside that
            section it waits as long as there is prose to finish the spread: a plate printed on the next spread
            is what a book does, and a half-empty page beside a blank one is not. */
-        if (wide && (body().children.length || slot > 0) && (+(b.dataset.bkWait || 0)) < 24) {
+        /* a drawing carrying its section's heading (`figtitle`) never waits: the prose after it would print ahead
+           of its own heading, in the section before (the appendix's price paragraph beside the figure before
+           Figure 4) */
+        var titled = !!(b.querySelector && b.querySelector(':scope > .figtitle'));
+        if (wide && !titled && (body().children.length || slot > 0) && (+(b.dataset.bkWait || 0)) < 24) {
           var j = -1;
           for (var q = 0; q < queue.length; q++) {
             var nx = queue[q];
@@ -5304,11 +5338,20 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             bods[0].children.length && bods[0].closest('.pg').dataset.ch === ch.id &&
             ![].some.call(bods[0].children, function (c) { return drawing(c) || (c.tagName === 'TABLE'); })) {
           var isPlate = b.classList.contains('plate') || b.dataset.bkPlate === '1';
-          var need0 = isPlate ? 0 : (sideNeed(b) || b.__need12 || 0);
+          /* the column is predicted as sideOpen will measure it: the drawing at its drawn width plus the
+             figure's inset (the measuring copy's width is the text column's, not the spread's) */
+          var need0 = isPlate ? 0 : drawnW(b);
           var noHead = ![].some.call(bods[0].children, function (c) {
             return /^H[1-4]$/.test(c.tagName) || c.classList.contains('k') || c.querySelector('h2, h3');
           });
-          if ((need0 && fw - need0 - sideGap() >= SIDE_MIN) || noHead) {
+          /* without a column the verso's text runs under the drawing, after it: never for a drawing that opens
+             a new section, whose heading that text would then follow */
+          var colW = need0 ? fw - need0 - sideGap() : 0;
+          /* ... and with a column, only where the verso's text fits it whole: what spills runs on under the
+             drawing, after its heading (the glossary's last rows under Figure 21's heading at 1440) */
+          var wholeCol = !titled || (colW >= SIDE_MIN &&
+            bods[0].scrollHeight * (pw / colW) * 1.08 <= cap(bods[0]));
+          if ((colW >= SIDE_MIN && wholeCol) || (noHead && !titled)) {
             var verso = bods[0];
             var movedV = [].slice.call(verso.children).filter(function (c) { return !c.classList.contains('chgap'); });
             var cs = sp.dataset.chapStart;
@@ -5318,7 +5361,28 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
             if (cs) sp.dataset.chapStart = cs;
             for (var cp in chapPage) if (chapPage[cp] === verso) chapPage[cp] = body();
             for (var mv = movedV.length - 1; mv >= 0; mv--) queue.unshift(movedV[mv]);
+            b.__folded = true;
             tally.fold++;
+          }
+          /* EVEN THE SPREAD. A drawing that opens a new section cannot take the section before into its column,
+             so the recto would print blank: the verso's last list, table or paragraph is cut so the two pages
+             carry it between them, words in order, and the drawing opens the next spread as it would have. */
+          else if (titled) {
+            var vb = bods[0], lastB = vb.lastElementChild, bdV = vb.parentNode;
+            if (lastB && !/^H[1-6]$/.test(lastB.tagName) && !drawing(lastB)) {
+              var keepTop = lastB.getBoundingClientRect().top - vb.getBoundingClientRect().top;
+              var rowsOf = lastB.matches('dl, table') || !!lastB.querySelector('table, dl'), evened = null;
+              /* half the verso first; a grid list cut only between whole rows of cells may need a deeper cut */
+              for (var fr = 0.5; fr <= 0.86 && !evened; fr += 0.12) {
+                var half = Math.ceil(vb.scrollHeight * fr) + 8;
+                if (half - keepTop <= 60) continue;
+                bdV.style.maxHeight = half + 'px';
+                evened = rowsOf ? rowCut(lastB, vb) : cut(lastB, vb, 0);
+                if (evened && !rowsOf) vb.replaceChild(evened[0], lastB);
+                bdV.style.maxHeight = '';
+              }
+              if (evened) { bods[1].appendChild(evened[1]); tally.even = (tally.even || 0) + 1; }
+            }
           }
         }
         if (wide) {
@@ -5332,7 +5396,6 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         if (isFig && !wide && window.innerWidth > PHONE && !b.classList.contains('cont')) {
           var nw = sideNeed(b, 11), cw = drawW(b);
           if (nw && cw && nw > cw + 1) {
-            b.__need12 = sideNeed(b, 12);              /* measured now: off the page it measures nothing */
             body().removeChild(b);
             b.dataset.bkWide = '1';
             queue.unshift(b);
@@ -5608,13 +5671,19 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
         var pgA = a.closest('.pg'), hadCh = !!pgA.dataset.ch;
         for (var guard = 0; guard < 12; guard++) {
           if (a.scrollHeight > 0.88 * cap(a)) break;
-          var j = i + 1, nxt = null, overFig = false;
+          var j = i + 1, nxt = null, overFig = false, overHead = false;
           /* FLOAT PAST A PLATE (2026-12-01). A drawing that takes a spread to itself is a float, the way a
              textbook sets a plate on the next opening: the text after it may come up to finish the page in
              front of it. Only text, only inside the chapter, and never a heading, so the drawing stays in
              the section that cites it and the words keep their order. */
           while (j < boxes.length && (!boxes[j].children.length || boxes[j].classList.contains('figslot'))) {
-            if (boxes[j].classList.contains('figslot') && boxes[j].children.length) overFig = true;
+            if (boxes[j].classList.contains('figslot') && boxes[j].children.length) {
+              overFig = true;
+              /* a drawing that carries its section's heading inside it (`figtitle`) opens that section: text
+                 after it belongs to it and never floats up past it (the appendix's price paragraph printed
+                 beside the figure three sections before Figure 4) */
+              if (boxes[j].querySelector('.figtitle')) overHead = true;
+            }
             j++;
           }
           if (j >= boxes.length) break;
@@ -5641,8 +5710,19 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
           /* a paragraph carries inline SVG of its own (the highlighter under a peptide's name): the test is a
              drawing in a scroll box or a figure, not "contains an svg", which kept every such paragraph down */
           if (!blk || (blk.classList && blk.classList.contains('fig')) || blk.querySelector('.scroll svg, .struct svg, .fig svg')) break;
+          if (overHead) break;
           if (overFig && (/^H[1-4]$/.test(blk.tagName) || (blk.classList && (blk.classList.contains('k') || blk.classList.contains('chgap'))))) break;
           if (blk.dataset && blk.dataset.newpage !== undefined) break;
+          /* THE LAST BLOCK OF A WHOLE PAGE stays: taken up, it leaves that page blank mid-book (1280: the
+             matrix's last rows and its note went up a page and left a blank verso before chapter 07). A column
+             under or beside a drawing may still give up its last block, since it refills or goes. */
+          if (!nxt.parentNode.classList.contains('undercols') && !nxt.classList.contains('sidecol') &&
+              [].every.call(nxt.children, function (c) { return c === blk || c.classList.contains('chgap'); }) &&
+              (function () {          /* ... only where a filled page follows it on its spread, so it would print blank */
+                var pgN = nxt.closest('.pg'), sib = pgN && pgN.nextElementSibling;
+                for (; sib; sib = sib.nextElementSibling) if (sib.classList.contains('pg') && sib.querySelector('.pgin > *')) return true;
+                return false;
+              })()) break;
           /* the next piece of the same table joins the piece already on this page, row by row, rather than
              sitting under it as a second table with its own header */
           var prevT = a.lastElementChild, pb = prevT && prevT.querySelector('tbody'), nb = blk.querySelector('tbody');
@@ -5976,7 +6056,7 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
 
   /* The width a drawing needs for its smallest label to paint at 12 px: its smallest label in the outer svg's
      own units (nested drawings and scaled groups included), scaled to 12, never wider than it was drawn. */
-  var SIDE_MIN = 340;
+  var SIDE_MIN = 290;
   function sideGap() {
     return 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gut')) || 18);
   }
@@ -5988,6 +6068,26 @@ addEventListener('load',band);document.addEventListener('toggle',band,true)})();
       if (b.height > 40 && b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); }
     });
     return r > l ? r - l : 0;
+  }
+  /* The width a figure takes at its drawn size: its widest panel's --vbw (or viewBox), plus the figure's own
+     padding and border. Read from attributes and styles, so it holds off the page too. */
+  function drawnW(fig) {
+    var w = 0;
+    [].forEach.call(fig.querySelectorAll('svg'), function (sv) {
+      if (sv.parentNode.closest('svg')) return;
+      var vb = (sv.getAttribute('viewBox') || '').split(/[ ,]+/).map(parseFloat);
+      var v = parseFloat(sv.style.getPropertyValue('--vbw')) || vb[2] || 0;
+      if (v > w) w = v;
+    });
+    if (!w) return 0;
+    var cs = getComputedStyle(fig);
+    return Math.ceil(w + ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+      .reduce(function (a, k) { return a + (parseFloat(cs[k]) || 0); }, 0));
+  }
+  /* The smallest label a drawing paints, in px (sub- and superscripts aside). */
+  function minLabel(fig) {
+    var n = sideNeed(fig, 100), w = drawW(fig);
+    return n && w ? 100 * w / n : 0;
   }
   function sideNeed(fig, px) {
     /* Measured on what is painted: the drawings' joint width (panels side by side share it) scaled by how far
